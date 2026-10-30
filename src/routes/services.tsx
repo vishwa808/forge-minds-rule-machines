@@ -2,10 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import automationImage from "@/assets/services-automation.jpg";
+import embeddedImage from "@/assets/embedded-iot.jpg";
+import labImage from "@/assets/projects-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { SERVICES } from "@/lib/content";
+
+const SERVICE_IMAGES = [automationImage, embeddedImage, labImage] as const;
 
 export const Route = createFileRoute("/services")({
   head: () => ({
