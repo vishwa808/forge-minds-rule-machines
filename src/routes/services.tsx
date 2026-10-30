@@ -59,8 +59,8 @@ function ServicesPage() {
                 className="surface-card overflow-hidden"
                 aria-labelledby={`service-${service.slug}`}
               >
-                <div className={`grid lg:grid-cols-[1fr_1.2fr] ${i % 2 === 1 ? "lg:order-last" : ""}`}>
-                  <div className="relative min-h-56 overflow-hidden lg:min-h-full">
+                <div className="grid lg:grid-cols-[1fr_1.2fr]">
+                  <div className={`relative min-h-56 overflow-hidden lg:min-h-full ${i % 2 === 1 ? "lg:order-last" : ""}`}>
                     <img
                       src={SERVICE_IMAGES[i % SERVICE_IMAGES.length]}
                       alt=""
