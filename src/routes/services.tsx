@@ -62,13 +62,7 @@ function ServicesPage() {
                 <div className={`grid lg:grid-cols-[1fr_1.2fr] ${i % 2 === 1 ? "lg:order-last" : ""}`}>
                   <div className="relative min-h-56 overflow-hidden lg:min-h-full">
                     <img
-                      src={
-                        i % 3 === 0
-                          ? automationImage
-                          : i % 3 === 1
-                            ? embeddedImage2
-                            : embeddedImage2
-                      }
+                      src={SERVICE_IMAGES[i % SERVICE_IMAGES.length]}
                       alt=""
                       aria-hidden
                       width={1280}
@@ -128,4 +122,3 @@ function ServicesPage() {
   );
 }
 
-import embeddedImage2 from "@/assets/embedded-iot.jpg";
