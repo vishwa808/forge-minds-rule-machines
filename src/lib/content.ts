@@ -141,7 +141,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     name: "Training & Lab Kits",
     icon: GraduationCap,
-    tagline: "Robust trainer boards and lab kits built for classrooms and重复 use in training batches.",
+    tagline: "Robust trainer boards and lab kits built for classrooms and repeated training use.",
     features: [
       "PLC, embedded and IoT trainer configurations",
       "Student-safe 5V/24V lab architecture",
