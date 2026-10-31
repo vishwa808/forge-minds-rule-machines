@@ -1,0 +1,94 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: [
+      { title: "Privacy Policy — A² Innovations" },
+      {
+        name: "description",
+        content:
+          "How A² Innovations collects, uses and protects information you submit through this website's contact and application forms.",
+      },
+      { property: "og:title", content: "Privacy Policy — A² Innovations" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/privacy" },
+    ],
+    links: [{ rel: "canonical", href: "/privacy" }],
+  }),
+  component: PrivacyPage,
+});
+
+const SECTIONS = [
+  {
+    title: "What we collect",
+    body: [
+      "When you use our contact or application forms, we collect only what you type into them: your name, email address, optional phone number and organisation, and the content of your message (or application details such as the role you're interested in and an optional portfolio link).",
+      "We do not collect or store your IP address, browsing history or any analytics profile through these forms.",
+    ],
+  },
+  {
+    title: "How we use it",
+    body: [
+      "Form submissions are used for one purpose: reading and responding to your inquiry or application. Relevant team members can view submissions in our secured internal database.",
+      "We do not sell, rent or share your details with third parties for marketing. We never use form data for advertising.",
+    ],
+  },
+  {
+    title: "How it is protected",
+    body: [
+      "Submissions are stored in an access-controlled cloud database. Public visitors to this website cannot read, update or delete submissions — the database only accepts new entries, and internal access is restricted to our team.",
+      "All traffic to this website is encrypted in transit.",
+    ],
+  },
+  {
+    title: "Retention and deletion",
+    body: [
+      "We keep inquiries and applications only as long as needed to handle them and any follow-up work. You may ask us at any time to correct or delete your details — send a note through the contact form and mention which submission to remove.",
+    ],
+  },
+  {
+    title: "Cookies",
+    body: [
+      "This website uses one session-level browser storage flag to remember whether you have already seen the brand introduction, so it does not replay on every page. This flag contains no personal information and is cleared when you close your browser.",
+      "We do not set advertising or tracking cookies.",
+    ],
+  },
+];
+
+function PrivacyPage() {
+  return (
+    <main id="main" className="container-site max-w-3xl py-16 sm:py-20">
+      <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
+      <p className="mt-3 text-sm text-muted-foreground">A² Innovations · applies to this website's forms and pages</p>
+
+      <div className="mt-10 space-y-8">
+        {SECTIONS.map((s) => (
+          <section key={s.title} aria-labelledby={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}>
+            <h2 id={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`} className="font-display text-xl font-semibold text-foreground">
+              {s.title}
+            </h2>
+            {s.body.map((p) => (
+              <p key={p.slice(0, 40)} className="mt-3 leading-relaxed text-muted-foreground">
+                {p}
+              </p>
+            ))}
+          </section>
+        ))}
+        <section aria-label="Contact about privacy">
+          <h2 className="font-display text-xl font-semibold text-foreground">Questions</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            For any privacy question or deletion request, use the{" "}
+            <Link to="/contact" className="text-primary underline-offset-4 hover:underline">
+              contact form
+            </Link>{" "}
+            and mention "Privacy" in the subject. See also our{" "}
+            <Link to="/terms" className="text-primary underline-offset-4 hover:underline">
+              terms of use
+            </Link>
+            .
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}
