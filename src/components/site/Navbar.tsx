@@ -119,8 +119,10 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+    </header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — rendered outside the header so its fixed positioning
+          isn't trapped by the header's backdrop-filter containing block */}
       <div
         id="mobile-menu"
         hidden={!open}
