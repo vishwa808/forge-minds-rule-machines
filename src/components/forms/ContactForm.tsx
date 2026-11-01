@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 
 import { submitContact } from "@/lib/forms.functions";
 import { contactSchema, type ContactInput } from "@/lib/form-schemas";
-import { useServerFn } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;

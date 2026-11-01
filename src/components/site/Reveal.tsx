@@ -46,7 +46,7 @@ export function Reveal({
   return (
     <Component
       ref={setRef}
-      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
+      className={`reveal min-w-0 ${visible ? "reveal-visible" : ""} ${className}`}
       style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
