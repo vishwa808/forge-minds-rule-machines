@@ -46,6 +46,7 @@ export function Navbar() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
         scrolled
@@ -119,8 +120,10 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+    </header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — rendered outside the header so its fixed positioning
+          isn't trapped by the header's backdrop-filter containing block */}
       <div
         id="mobile-menu"
         hidden={!open}
@@ -154,6 +157,6 @@ export function Navbar() {
           </li>
         </ul>
       </div>
-    </header>
+    </>
   );
 }
