@@ -156,6 +156,6 @@ export function Navbar() {
           </li>
         </ul>
       </div>
-    </header>
+    </>
   );
 }
