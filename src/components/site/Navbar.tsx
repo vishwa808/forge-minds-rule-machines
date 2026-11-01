@@ -46,6 +46,7 @@ export function Navbar() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
         scrolled
