@@ -7,7 +7,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitApplication } from "@/lib/forms.functions";
 import { applicationSchema, type ApplicationInput } from "@/lib/form-schemas";
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
     <p role="alert" className="mt-1.5 text-xs" style={{ color: "oklch(0.75 0.14 25)" }}>
