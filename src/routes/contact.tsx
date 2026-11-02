@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { subject?: string } => ({
     subject: typeof search["subject"] === "string" ? (search["subject"] as string) : undefined,
   }),
   head: () => ({
