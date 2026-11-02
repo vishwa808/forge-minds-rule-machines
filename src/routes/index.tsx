@@ -31,7 +31,9 @@ export const Route = createFileRoute("/")({
           "Industrial automation, embedded systems, IoT and software products — plus the training that builds the engineers behind them.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: HomePage,
 });
