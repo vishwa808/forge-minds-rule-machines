@@ -151,7 +151,8 @@ export const PRODUCTS: ProductItem[] = [
   {
     name: "Embedded Prototypes",
     icon: CircuitBoard,
-    tagline: "Custom PCBs and firmware prototypes, taken from breadboard to production-ready design.",
+    tagline:
+      "Custom PCBs and firmware prototypes, taken from breadboard to production-ready design.",
     features: [
       "Schematic capture and PCB layout",
       "Firmware with OTA update support",
@@ -161,7 +162,8 @@ export const PRODUCTS: ProductItem[] = [
   {
     name: "Automation Safety Add-ons",
     icon: ShieldCheck,
-    tagline: "Interlocks, e-stops and monitoring layers that bring machines closer to safe operation.",
+    tagline:
+      "Interlocks, e-stops and monitoring layers that bring machines closer to safe operation.",
     features: [
       "Emergency-stop and interlock circuits",
       "Machine status and fault indication",

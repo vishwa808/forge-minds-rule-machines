@@ -7,10 +7,14 @@ import { submitContact } from "@/lib/forms.functions";
 import { contactSchema, type ContactInput } from "@/lib/form-schemas";
 import { useServerFn } from "@tanstack/react-start";
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-1.5 text-xs text-destructive-foreground/90" style={{ color: "oklch(0.75 0.14 25)" }}>
+    <p
+      role="alert"
+      className="mt-1.5 text-xs text-destructive-foreground/90"
+      style={{ color: "oklch(0.75 0.14 25)" }}
+    >
       {message}
     </p>
   );
@@ -64,14 +68,17 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
 
   if (success) {
     return (
-      <div className="surface-card glow-emerald flex flex-col items-center p-10 text-center" role="status">
+      <div
+        className="surface-card glow-emerald flex flex-col items-center p-10 text-center"
+        role="status"
+      >
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary">
           <CheckCircle2 className="h-7 w-7" aria-hidden />
         </span>
         <h3 className="font-display mt-5 text-xl font-bold text-foreground">Message received</h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Thank you — your inquiry is saved and will be read by our team. We'll get back to you at the email address you
-          provided.
+          Thank you — your inquiry is saved and will be read by our team. We'll get back to you at
+          the email address you provided.
         </p>
         <button
           type="button"
@@ -85,11 +92,22 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="surface-card space-y-5 p-6 sm:p-8" aria-label="Contact form">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="surface-card space-y-5 p-6 sm:p-8"
+      aria-label="Contact form"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-foreground">
-            Name <span aria-hidden className="text-primary">*</span>
+          <label
+            htmlFor="contact-name"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Name{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
           <input
             id="contact-name"
@@ -102,8 +120,14 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           <FieldError message={errors.name?.message} />
         </div>
         <div>
-          <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-foreground">
-            Email <span aria-hidden className="text-primary">*</span>
+          <label
+            htmlFor="contact-email"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Email{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
           <input
             id="contact-email"
@@ -117,7 +141,10 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           <FieldError message={errors.email?.message} />
         </div>
         <div>
-          <label htmlFor="contact-phone" className="mb-1.5 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="contact-phone"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
             Phone <span className="text-muted-foreground">(optional)</span>
           </label>
           <input
@@ -132,7 +159,10 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           <FieldError message={errors.phone?.message} />
         </div>
         <div>
-          <label htmlFor="contact-company" className="mb-1.5 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="contact-company"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
             Company / College <span className="text-muted-foreground">(optional)</span>
           </label>
           <input
@@ -148,8 +178,14 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-medium text-foreground">
-          Subject <span aria-hidden className="text-primary">*</span>
+        <label
+          htmlFor="contact-subject"
+          className="mb-1.5 block text-sm font-medium text-foreground"
+        >
+          Subject{" "}
+          <span aria-hidden className="text-primary">
+            *
+          </span>
         </label>
         <input
           id="contact-subject"
@@ -162,8 +198,14 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-foreground">
-          Message <span aria-hidden className="text-primary">*</span>
+        <label
+          htmlFor="contact-message"
+          className="mb-1.5 block text-sm font-medium text-foreground"
+        >
+          Message{" "}
+          <span aria-hidden className="text-primary">
+            *
+          </span>
         </label>
         <textarea
           id="contact-message"
@@ -179,11 +221,21 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       {/* Honeypot — hidden from humans, catches bots */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="contact-website">Leave this field empty</label>
-        <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+        <input
+          id="contact-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
       </div>
 
       {serverError && (
-        <p role="alert" className="rounded-lg border px-4 py-3 text-sm" style={{ borderColor: "oklch(0.6 0.2 25 / 45%)", background: "oklch(0.6 0.2 25 / 10%)" }}>
+        <p
+          role="alert"
+          className="rounded-lg border px-4 py-3 text-sm"
+          style={{ borderColor: "oklch(0.6 0.2 25 / 45%)", background: "oklch(0.6 0.2 25 / 10%)" }}
+        >
           {serverError}
         </p>
       )}
@@ -200,7 +252,10 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           </>
         ) : (
           <>
-            <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            <Send
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden
+            />
             Send Message
           </>
         )}

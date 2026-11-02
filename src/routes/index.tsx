@@ -31,7 +31,9 @@ export const Route = createFileRoute("/")({
           "Industrial automation, embedded systems, IoT and software products — plus the training that builds the engineers behind them.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: HomePage,
 });
@@ -75,8 +77,9 @@ function HomePage() {
               <span className="text-foreground">Rule the Machine.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A² Innovations builds the systems that run modern industry — automation, embedded electronics, IoT and
-              software — and trains the engineers who create them. One team, from first sketch to working machine.
+              A² Innovations builds the systems that run modern industry — automation, embedded
+              electronics, IoT and software — and trains the engineers who create them. One team,
+              from first sketch to working machine.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <CtaPrimary to="/services">Explore Our Services</CtaPrimary>
@@ -84,7 +87,10 @@ function HomePage() {
             </div>
           </Reveal>
         </div>
-        <div aria-hidden className="absolute right-6 bottom-6 hidden items-center gap-2 text-xs text-muted-foreground lg:flex">
+        <div
+          aria-hidden
+          className="absolute right-6 bottom-6 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
+        >
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           Scroll to explore
         </div>
@@ -110,11 +116,18 @@ function HomePage() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25 transition-colors group-hover:bg-primary/20">
                     <service.icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <h3 className="font-display mt-5 text-lg font-semibold text-foreground">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+                  <h3 className="font-display mt-5 text-lg font-semibold text-foreground">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {service.summary}
+                  </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                     Learn more
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden
+                    />
                   </span>
                 </Link>
               </Reveal>
@@ -124,16 +137,25 @@ function HomePage() {
       </section>
 
       {/* ---------------- Split feature: R&D lab ---------------- */}
-      <section className="relative border-y border-border bg-surface py-20 sm:py-24" aria-labelledby="home-lab-title">
+      <section
+        className="relative border-y border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="home-lab-title"
+      >
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">Inside the lab</p>
-            <h2 id="home-lab-title" className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+              Inside the lab
+            </p>
+            <h2
+              id="home-lab-title"
+              className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Ideas become machines on our bench first
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Our lab is where uncertain ideas get tested before they reach your production floor — prototypes printed,
-              boards soldered, firmware flashed and control logic simulated. If it can fail, we'd rather it fail here.
+              Our lab is where uncertain ideas get tested before they reach your production floor —
+              prototypes printed, boards soldered, firmware flashed and control logic simulated. If
+              it can fail, we'd rather it fail here.
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -187,12 +209,16 @@ function HomePage() {
             <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Connected hardware
             </p>
-            <h2 id="home-iot-title" className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="home-iot-title"
+              className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Machines that sense, report and think
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              We design the electronics and firmware that turn ordinary equipment into intelligent, connected systems —
-              monitoring conditions, streaming telemetry and alerting you before small faults become downtime.
+              We design the electronics and firmware that turn ordinary equipment into intelligent,
+              connected systems — monitoring conditions, streaming telemetry and alerting you before
+              small faults become downtime.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaPrimary to="/products">See our products</CtaPrimary>
@@ -203,27 +229,38 @@ function HomePage() {
       </section>
 
       {/* ---------------- Training ---------------- */}
-      <section className="relative border-y border-border bg-surface py-20 sm:py-24" aria-labelledby="home-training-title">
+      <section
+        className="relative border-y border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="home-training-title"
+      >
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Forge the mind
             </p>
-            <h2 id="home-training-title" className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="home-training-title"
+              className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               We don't just teach theory — we build engineers
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Every training track runs on real hardware and real projects. Learners leave with working builds they can
-              demo, defend and show employers — not just certificates.
+              Every training track runs on real hardware and real projects. Learners leave with
+              working builds they can demo, defend and show employers — not just certificates.
             </p>
             <ul className="mt-8 space-y-4">
               {TRAINING_TRACKS.slice(0, 4).map((track) => (
-                <li key={track.title} className="flex items-center gap-4 rounded-xl border border-border bg-card/60 p-4">
+                <li
+                  key={track.title}
+                  className="flex items-center gap-4 rounded-xl border border-border bg-card/60 p-4"
+                >
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <track.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-display truncate font-semibold text-foreground">{track.title}</p>
+                    <p className="font-display truncate font-semibold text-foreground">
+                      {track.title}
+                    </p>
                     <p className="truncate text-sm text-muted-foreground">{track.duration}</p>
                   </div>
                 </li>
@@ -259,8 +296,13 @@ function HomePage() {
                   >
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </p>
-                  <span aria-hidden className="mx-auto mt-4 block h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent" />
-                  <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{stat.label}</p>
+                  <span
+                    aria-hidden
+                    className="mx-auto mt-4 block h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent"
+                  />
+                  <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                    {stat.label}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -269,16 +311,23 @@ function HomePage() {
       </section>
 
       {/* ---------------- CTA band ---------------- */}
-      <section className="relative overflow-hidden border-t border-border py-20" aria-labelledby="home-cta-title">
+      <section
+        className="relative overflow-hidden border-t border-border py-20"
+        aria-labelledby="home-cta-title"
+      >
         <div aria-hidden className="absolute inset-0 bg-ambient-glow" />
         <div aria-hidden className="absolute inset-0 bg-grid opacity-40" />
         <div className="container-site relative text-center">
           <Reveal>
-            <h2 id="home-cta-title" className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="home-cta-title"
+              className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Have a machine, a product idea, or a team to train?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Tell us what you're building. We'll respond with a practical plan, an honest timeline and a clear quote.
+              Tell us what you're building. We'll respond with a practical plan, an honest timeline
+              and a clear quote.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <CtaPrimary to="/contact">Get a Quote</CtaPrimary>

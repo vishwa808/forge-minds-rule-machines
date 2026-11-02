@@ -20,7 +20,10 @@ export function PageHero({
       <div aria-hidden className="absolute inset-0 bg-grid opacity-60" />
       <div className="container-site relative py-16 sm:py-20 lg:py-24">
         <Reveal>
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-xs text-muted-foreground">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-1 text-xs text-muted-foreground"
+          >
             <Link to="/" className="transition-colors hover:text-primary">
               Home
             </Link>
@@ -31,7 +34,9 @@ export function PageHero({
             {title}
           </h1>
           {description && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {description}
+            </p>
           )}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </Reveal>

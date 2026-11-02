@@ -20,7 +20,8 @@ export const Route = createFileRoute("/projects")({
       { property: "og:title", content: "Projects — A² Innovations" },
       {
         property: "og:description",
-        content: "Automation, connected devices and student engineering builds from the A² Innovations lab.",
+        content:
+          "Automation, connected devices and student engineering builds from the A² Innovations lab.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/projects" },
@@ -74,7 +75,9 @@ function ProjectsPage() {
           {PROJECT_AREAS.map((area, i) => (
             <Reveal key={area.title}>
               <article className="surface-card grid overflow-hidden lg:grid-cols-2">
-                <div className={`relative min-h-64 lg:min-h-[22rem] ${i % 2 === 1 ? "lg:order-last" : ""}`}>
+                <div
+                  className={`relative min-h-64 lg:min-h-[22rem] ${i % 2 === 1 ? "lg:order-last" : ""}`}
+                >
                   <img
                     src={area.image}
                     alt=""
@@ -93,7 +96,9 @@ function ProjectsPage() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
                     <area.icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <h2 className="font-display mt-5 text-2xl font-bold text-foreground">{area.title}</h2>
+                  <h2 className="font-display mt-5 text-2xl font-bold text-foreground">
+                    {area.title}
+                  </h2>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{area.text}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {area.tags.map((tag) => (
@@ -114,7 +119,9 @@ function ProjectsPage() {
 
       <section className="border-t border-border bg-surface py-16">
         <div className="container-site flex flex-col items-center gap-5 text-center">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Your project could be next</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            Your project could be next
+          </h2>
           <p className="max-w-xl text-muted-foreground">
             Whether it's one machine, one board or one batch of students — bring it to the bench.
           </p>

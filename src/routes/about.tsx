@@ -19,7 +19,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About Us — A² Innovations" },
       {
         property: "og:description",
-        content: "Practical innovation, engineering craft and technical education — the story behind A² Innovations.",
+        content:
+          "Practical innovation, engineering craft and technical education — the story behind A² Innovations.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/about" },
@@ -72,18 +73,23 @@ function AboutPage() {
       <section className="py-20 sm:py-24" aria-labelledby="about-overview">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <h2 id="about-overview" className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="about-overview"
+              className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Who we are
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              A² Innovations is a technology and engineering company delivering industrial automation, control systems,
-              embedded electronics, IoT devices and custom software. Alongside client work, we run structured training
-              programs that take students and technicians from fundamentals to industry-ready practice.
+              A² Innovations is a technology and engineering company delivering industrial
+              automation, control systems, embedded electronics, IoT devices and custom software.
+              Alongside client work, we run structured training programs that take students and
+              technicians from fundamentals to industry-ready practice.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              The name says it: <strong className="text-foreground">A²</strong> — the square of ambition and ability.
-              We believe capability multiplies when sharp minds meet the right tools. That's why our lab doubles as a
-              classroom, and every project we ship doubles as a lesson in what good engineering looks like.
+              The name says it: <strong className="text-foreground">A²</strong> — the square of
+              ambition and ability. We believe capability multiplies when sharp minds meet the right
+              tools. That's why our lab doubles as a classroom, and every project we ship doubles as
+              a lesson in what good engineering looks like.
             </p>
           </Reveal>
           <Reveal delay={120}>
@@ -100,10 +106,16 @@ function AboutPage() {
       </section>
 
       {/* Mission / Vision */}
-      <section className="border-y border-border bg-surface py-20 sm:py-24" aria-labelledby="about-mission">
+      <section
+        className="border-y border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="about-mission"
+      >
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow="Direction" title={<span id="about-mission">Mission &amp; Vision</span>} />
+            <SectionHeading
+              eyebrow="Direction"
+              title={<span id="about-mission">Mission &amp; Vision</span>}
+            />
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <Reveal>
@@ -111,10 +123,13 @@ function AboutPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
                   <Compass className="h-5 w-5" aria-hidden />
                 </span>
-                <h3 className="font-display mt-5 text-xl font-semibold text-foreground">Our Mission</h3>
+                <h3 className="font-display mt-5 text-xl font-semibold text-foreground">
+                  Our Mission
+                </h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  To engineer reliable, intelligent systems for industry and to forge engineers who can build, question
-                  and improve them — turning practical technology education into real careers and real products.
+                  To engineer reliable, intelligent systems for industry and to forge engineers who
+                  can build, question and improve them — turning practical technology education into
+                  real careers and real products.
                 </p>
               </article>
             </Reveal>
@@ -123,10 +138,13 @@ function AboutPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
                   <Eye className="h-5 w-5" aria-hidden />
                 </span>
-                <h3 className="font-display mt-5 text-xl font-semibold text-foreground">Our Vision</h3>
+                <h3 className="font-display mt-5 text-xl font-semibold text-foreground">
+                  Our Vision
+                </h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  A generation of engineers who treat machines as collaborators — and a region where world-class
-                  automation, electronics and software are designed and built locally, by people trained here.
+                  A generation of engineers who treat machines as collaborators — and a region where
+                  world-class automation, electronics and software are designed and built locally,
+                  by people trained here.
                 </p>
               </article>
             </Reveal>
@@ -162,7 +180,10 @@ function AboutPage() {
       </section>
 
       {/* Engagement modes */}
-      <section className="border-t border-border bg-surface py-20 sm:py-24" aria-labelledby="about-engage">
+      <section
+        className="border-t border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="about-engage"
+      >
         <div className="container-site">
           <Reveal>
             <SectionHeading

@@ -19,7 +19,8 @@ export const Route = createFileRoute("/products")({
       { property: "og:title", content: "Products — A² Innovations" },
       {
         property: "og:description",
-        content: "Hardware and software products engineered in our lab, configured for your machines and teams.",
+        content:
+          "Hardware and software products engineered in our lab, configured for your machines and teams.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/products" },
@@ -69,12 +70,19 @@ function ProductsPage() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25 transition-colors group-hover:bg-primary/20">
                     <product.icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <h2 className="font-display mt-5 text-lg font-semibold text-foreground">{product.name}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.tagline}</p>
+                  <h2 className="font-display mt-5 text-lg font-semibold text-foreground">
+                    {product.name}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {product.tagline}
+                  </p>
                   <ul className="mt-4 flex-1 space-y-2">
                     {product.features.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-sm text-foreground/85">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                          aria-hidden
+                        />
                         {f}
                       </li>
                     ))}
@@ -85,7 +93,10 @@ function ProductsPage() {
                     className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-primary/35 bg-primary/5 px-4 py-2.5 text-sm font-semibold text-primary transition-all hover:border-primary/60 hover:bg-primary/12"
                   >
                     Enquire
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden
+                    />
                   </Link>
                 </article>
               </Reveal>
@@ -98,7 +109,8 @@ function ProductsPage() {
         <div className="container-site flex flex-col items-center gap-5 text-center">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Need something custom?</h2>
           <p className="max-w-xl text-muted-foreground">
-            Most of our product work starts as a custom requirement. Bring us the specification — or just the problem.
+            Most of our product work starts as a custom requirement. Bring us the specification — or
+            just the problem.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <CtaPrimary to="/contact">Start a custom build</CtaPrimary>

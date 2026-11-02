@@ -24,7 +24,12 @@ export const contactSchema = z.object({
     .regex(/^[+\d()\-\s]*$/, "Phone can only contain digits and + ( ) - characters.")
     .optional()
     .or(z.literal("")),
-  company: z.string().trim().max(120, "Company must be under 120 characters.").optional().or(z.literal("")),
+  company: z
+    .string()
+    .trim()
+    .max(120, "Company must be under 120 characters.")
+    .optional()
+    .or(z.literal("")),
   subject: z
     .string()
     .trim()

@@ -19,7 +19,8 @@ export const Route = createFileRoute("/training")({
       { property: "og:title", content: "Training Programs — A² Innovations" },
       {
         property: "og:description",
-        content: "Real hardware, real projects, real outcomes. Training tracks for students, technicians and teams.",
+        content:
+          "Real hardware, real projects, real outcomes. Training tracks for students, technicians and teams.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/training" },
@@ -49,14 +50,20 @@ function TrainingPage() {
         <div className="container-site space-y-8">
           {TRAINING_TRACKS.map((track, i) => (
             <Reveal key={track.title}>
-              <article className="surface-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr]" aria-labelledby={`track-${i}`}>
+              <article
+                className="surface-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr]"
+                aria-labelledby={`track-${i}`}
+              >
                 <div>
                   <div className="flex items-center gap-4">
                     <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
                       <track.icon className="h-6 w-6" aria-hidden />
                     </span>
                     <div>
-                      <h2 id={`track-${i}`} className="font-display text-xl font-bold text-foreground sm:text-2xl">
+                      <h2
+                        id={`track-${i}`}
+                        className="font-display text-xl font-bold text-foreground sm:text-2xl"
+                      >
                         {track.title}
                       </h2>
                       <p className="mt-1 text-sm font-medium text-primary">{track.duration}</p>
@@ -77,7 +84,10 @@ function TrainingPage() {
                   <ul className="mt-4 space-y-3">
                     {track.outcomes.map((o) => (
                       <li key={o} className="flex items-start gap-2.5 text-sm text-foreground/90">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                          aria-hidden
+                        />
                         {o}
                       </li>
                     ))}
@@ -92,13 +102,17 @@ function TrainingPage() {
       <section className="border-y border-border bg-surface py-20" aria-labelledby="training-cta">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <h2 id="training-cta" className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="training-cta"
+              className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Batches, schedules &amp; fees
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              We keep batch sizes small and publish schedules as cohorts open, so every learner gets bench time.
-              Upcoming batch dates, seat availability and program fees are shared directly during your enquiry — ask us
-              and we'll send the current schedule for your track.
+              We keep batch sizes small and publish schedules as cohorts open, so every learner gets
+              bench time. Upcoming batch dates, seat availability and program fees are shared
+              directly during your enquiry — ask us and we'll send the current schedule for your
+              track.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <CtaPrimary to="/contact">Request batch details</CtaPrimary>

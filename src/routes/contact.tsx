@@ -5,9 +5,10 @@ import { PageHero } from "@/components/site/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    subject: typeof search.subject === "string" ? search.subject : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { subject?: string } => {
+    const subject = search["subject"];
+    return typeof subject === "string" ? { subject } : {};
+  },
   head: () => ({
     meta: [
       { title: "Contact — A² Innovations" },
@@ -69,17 +70,21 @@ function ContactPage() {
                 },
               ].map((item) => (
                 <li key={item.step} className="flex gap-4">
-                  <span className="font-display shrink-0 text-sm font-bold text-primary">{item.step}</span>
+                  <span className="font-display shrink-0 text-sm font-bold text-primary">
+                    {item.step}
+                  </span>
                   <div>
                     <h3 className="font-display font-semibold text-foreground">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {item.text}
+                    </p>
                   </div>
                 </li>
               ))}
             </ol>
             <p className="mt-8 rounded-xl border border-border bg-card/60 p-5 text-sm leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">Privacy:</span> we use your details only to respond to
-              this inquiry. See our{" "}
+              <span className="font-semibold text-foreground">Privacy:</span> we use your details
+              only to respond to this inquiry. See our{" "}
               <a href="/privacy" className="text-primary underline-offset-4 hover:underline">
                 privacy policy
               </a>

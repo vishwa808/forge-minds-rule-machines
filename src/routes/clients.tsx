@@ -69,7 +69,10 @@ function ClientsPage() {
       <section className="py-20 sm:py-24" aria-labelledby="clients-who">
         <div className="container-site">
           <Reveal>
-            <h2 id="clients-who" className="font-display text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2
+              id="clients-who"
+              className="font-display text-center text-3xl font-bold tracking-tight sm:text-4xl"
+            >
               Who we build for
             </h2>
           </Reveal>
@@ -91,7 +94,10 @@ function ClientsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface py-20" aria-labelledby="clients-partner">
+      <section
+        className="border-t border-border bg-surface py-20"
+        aria-labelledby="clients-partner"
+      >
         <div className="container-site">
           <Reveal>
             <div className="surface-card glow-emerald mx-auto max-w-3xl p-8 text-center sm:p-12">
@@ -99,8 +105,9 @@ function ClientsPage() {
                 Become a client or partner
               </h2>
               <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
-                We partner on turnkey builds, co-developed products, campus programs and white-label engineering. Tell
-                us who you are and what you need — we reply with a concrete proposal.
+                We partner on turnkey builds, co-developed products, campus programs and white-label
+                engineering. Tell us who you are and what you need — we reply with a concrete
+                proposal.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <CtaPrimary to="/contact">Start a partnership</CtaPrimary>
