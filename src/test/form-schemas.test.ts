@@ -38,7 +38,9 @@ describe("contact form validation rules", () => {
   });
 
   it("rejects a honeypot-filled submission (bot)", () => {
-    expect(contactSchema.safeParse({ ...valid, website: "http://spam.example" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...valid, website: "http://spam.example" }).success).toBe(
+      false,
+    );
   });
 
   it("rejects messages above 2000 characters", () => {
@@ -66,11 +68,15 @@ describe("application form validation rules", () => {
   });
 
   it("rejects a non-URL portfolio link", () => {
-    expect(applicationSchema.safeParse({ ...valid, portfolioUrl: "github.com/me" }).success).toBe(false);
+    expect(applicationSchema.safeParse({ ...valid, portfolioUrl: "github.com/me" }).success).toBe(
+      false,
+    );
   });
 
   it("accepts a valid portfolio URL", () => {
-    expect(applicationSchema.safeParse({ ...valid, portfolioUrl: "https://github.com/me" }).success).toBe(true);
+    expect(
+      applicationSchema.safeParse({ ...valid, portfolioUrl: "https://github.com/me" }).success,
+    ).toBe(true);
   });
 
   it("rejects a honeypot-filled submission (bot)", () => {

@@ -59,12 +59,20 @@ function PrivacyPage() {
   return (
     <main id="main" className="container-site max-w-3xl py-16 sm:py-20">
       <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-muted-foreground">A² Innovations · applies to this website's forms and pages</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        A² Innovations · applies to this website's forms and pages
+      </p>
 
       <div className="mt-10 space-y-8">
         {SECTIONS.map((s) => (
-          <section key={s.title} aria-labelledby={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}>
-            <h2 id={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`} className="font-display text-xl font-semibold text-foreground">
+          <section
+            key={s.title}
+            aria-labelledby={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}
+          >
+            <h2
+              id={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}
+              className="font-display text-xl font-semibold text-foreground"
+            >
               {s.title}
             </h2>
             {s.body.map((p) => (
@@ -78,7 +86,11 @@ function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-foreground">Questions</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             For any privacy question or deletion request, use the{" "}
-            <Link to="/contact" search={{}} className="text-primary underline-offset-4 hover:underline">
+            <Link
+              to="/contact"
+              search={{}}
+              className="text-primary underline-offset-4 hover:underline"
+            >
               contact form
             </Link>{" "}
             and mention "Privacy" in the subject. See also our{" "}

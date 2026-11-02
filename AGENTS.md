@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,9 +8,11 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
 <!-- LOVABLE:BEGIN project rules -->
+
 ## Project rules
 
 - Full brand site for A² Innovations on TanStack Start; routes live in `src/routes/*.tsx`, shared page copy/data in `src/lib/content.ts`. Never create `src/pages/`.

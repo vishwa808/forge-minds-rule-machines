@@ -11,10 +11,17 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-border bg-[oklch(0.11_0.016_165)]">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+      />
       <div className="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-16">
         <div className="min-w-0">
-          <Link to="/" className="inline-flex items-center gap-3 rounded-md" aria-label="A² Innovations — home">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-3 rounded-md"
+            aria-label="A² Innovations — home"
+          >
             <img
               src={logoMark}
               alt="A² Innovations logo"
@@ -28,12 +35,15 @@ export function Footer() {
             Forge the Mind. Rule the Machine.
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Industrial automation, embedded systems, software and technical training — engineered end to end.
+            Industrial automation, embedded systems, software and technical training — engineered
+            end to end.
           </p>
         </div>
 
         <nav aria-label="Footer navigation (first half)" className="min-w-0">
-          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">Explore</h2>
+          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">
+            Explore
+          </h2>
           <ul className="mt-4 space-y-2.5">
             {colA.map((link) => (
               <li key={link.to}>
@@ -49,7 +59,9 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Footer navigation (second half)" className="min-w-0">
-          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">Company</h2>
+          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">
+            Company
+          </h2>
           <ul className="mt-4 space-y-2.5">
             {colB.map((link) => (
               <li key={link.to}>
@@ -65,11 +77,16 @@ export function Footer() {
         </nav>
 
         <div className="min-w-0">
-          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">Legal</h2>
+          <h2 className="font-display text-xs font-semibold tracking-[0.22em] text-foreground uppercase">
+            Legal
+          </h2>
           <ul className="mt-4 space-y-2.5">
             {LEGAL_LINKS.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link
+                  to={link.to}
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -77,7 +94,11 @@ export function Footer() {
           </ul>
           <p className="mt-6 text-sm text-muted-foreground">
             Prefer to write directly? Use the{" "}
-            <Link to="/contact" search={{}} className="text-primary underline-offset-4 hover:underline">
+            <Link
+              to="/contact"
+              search={{}}
+              className="text-primary underline-offset-4 hover:underline"
+            >
               contact form
             </Link>
             .

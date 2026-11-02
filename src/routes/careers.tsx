@@ -17,7 +17,8 @@ export const Route = createFileRoute("/careers")({
       { property: "og:title", content: "Join Us — Careers & Internships — A² Innovations" },
       {
         property: "og:description",
-        content: "Build real machines and software with us. Careers, internships and collaborations.",
+        content:
+          "Build real machines and software with us. Careers, internships and collaborations.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/careers" },
@@ -61,7 +62,10 @@ function CareersPage() {
       <section className="py-20 sm:py-24" aria-labelledby="careers-paths">
         <div className="container-site">
           <Reveal>
-            <h2 id="careers-paths" className="font-display text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2
+              id="careers-paths"
+              className="font-display text-center text-3xl font-bold tracking-tight sm:text-4xl"
+            >
               Three ways in
             </h2>
           </Reveal>
@@ -81,20 +85,26 @@ function CareersPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface py-20 sm:py-24" aria-labelledby="careers-apply">
+      <section
+        className="border-t border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="careers-apply"
+      >
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
-            <h2 id="careers-apply" className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2
+              id="careers-apply"
+              className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
               Apply — it goes straight to the team
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Use the form to introduce yourself. Every application is stored securely and read by a human — no
-              portals, no black holes. If your profile fits an opening, an internship batch or a collaboration, we'll
-              contact you on the details you provide.
+              Use the form to introduce yourself. Every application is stored securely and read by a
+              human — no portals, no black holes. If your profile fits an opening, an internship
+              batch or a collaboration, we'll contact you on the details you provide.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Tip: a link to something you've built — a GitHub repo, a video of your machine, a portfolio — says more
-              than any résumé line.
+              Tip: a link to something you've built — a GitHub repo, a video of your machine, a
+              portfolio — says more than any résumé line.
             </p>
           </Reveal>
           <Reveal delay={120}>

@@ -6,7 +6,8 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms of Use — A² Innovations" },
       {
         name: "description",
-        content: "Terms governing the use of the A² Innovations website and the information published on it.",
+        content:
+          "Terms governing the use of the A² Innovations website and the information published on it.",
       },
       { property: "og:title", content: "Terms of Use — A² Innovations" },
       { property: "og:type", content: "website" },
@@ -57,7 +58,11 @@ function TermsPage() {
           <h2 className="font-display text-xl font-semibold text-foreground">Questions</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             Reach us through the{" "}
-            <Link to="/contact" search={{}} className="text-primary underline-offset-4 hover:underline">
+            <Link
+              to="/contact"
+              search={{}}
+              className="text-primary underline-offset-4 hover:underline"
+            >
               contact form
             </Link>
             . See also our{" "}

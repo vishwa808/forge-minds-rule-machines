@@ -169,7 +169,9 @@ export function Intro() {
           className="relative"
           style={{
             opacity: showLogo ? undefined : 0,
-            animation: showLogo ? "intro-logo-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both" : undefined,
+            animation: showLogo
+              ? "intro-logo-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both"
+              : undefined,
           }}
         >
           {!imgFailed ? (
@@ -194,7 +196,10 @@ export function Intro() {
             </>
           ) : (
             /* Safe fallback if the logo asset fails to load */
-            <div className="font-display text-6xl font-bold text-emerald-bright text-glow" aria-hidden={false}>
+            <div
+              className="font-display text-6xl font-bold text-emerald-bright text-glow"
+              aria-hidden={false}
+            >
               A²
             </div>
           )}
@@ -204,7 +209,9 @@ export function Intro() {
           className="font-display mt-6 text-xl font-bold tracking-[0.14em] text-foreground text-glow uppercase sm:text-2xl"
           style={{
             opacity: showBrandText ? undefined : 0,
-            animation: showBrandText ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" : undefined,
+            animation: showBrandText
+              ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) both"
+              : undefined,
           }}
         >
           A² INNOVATIONS
@@ -220,7 +227,9 @@ export function Intro() {
           className="mt-4 text-[0.65rem] font-semibold tracking-[0.34em] text-primary/90 uppercase sm:text-xs"
           style={{
             opacity: showBrandText ? undefined : 0,
-            animation: showBrandText ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both" : undefined,
+            animation: showBrandText
+              ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both"
+              : undefined,
           }}
         >
           Forge the Mind. Rule the Machine.

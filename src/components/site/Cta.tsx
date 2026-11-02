@@ -23,7 +23,10 @@ export function CtaPrimary({
     return (
       <Link to={to} search={to === "/contact" ? {} : undefined} className={cls}>
         {children}
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden
+        />
       </Link>
     );
   }
@@ -31,7 +34,10 @@ export function CtaPrimary({
     <button type={type ?? "button"} onClick={onClick} disabled={disabled} className={cls}>
       {children}
       {type !== "submit" && (
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden
+        />
       )}
     </button>
   );
@@ -70,14 +76,19 @@ export function SectionHeading({
   description?: ReactNode;
   align?: "center" | "left";
 }) {
-  const alignCls = align === "center" ? "mx-auto text-center items-center" : "text-left items-start";
+  const alignCls =
+    align === "center" ? "mx-auto text-center items-center" : "text-left items-start";
   return (
     <div className={`flex max-w-2xl flex-col ${alignCls}`}>
-      <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">{eyebrow}</p>
+      <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+        {eyebrow}
+      </p>
       <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
         {title}
       </h2>
-      {description && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p>}
+      {description && (
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p>
+      )}
     </div>
   );
 }

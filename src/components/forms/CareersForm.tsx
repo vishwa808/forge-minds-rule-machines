@@ -31,7 +31,15 @@ export function CareersForm() {
     formState: { errors, isSubmitting },
   } = useForm<ApplicationInput>({
     resolver: zodResolver(applicationSchema),
-    defaultValues: { name: "", email: "", phone: "", role: "", portfolioUrl: "", message: "", website: "" },
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      role: "",
+      portfolioUrl: "",
+      message: "",
+      website: "",
+    },
   });
 
   const onSubmit = handleSubmit(async (values) => {
@@ -40,7 +48,15 @@ export function CareersForm() {
       const result = await submitFn({ data: values });
       if (result.ok) {
         setSuccess(true);
-        reset({ name: "", email: "", phone: "", role: "", portfolioUrl: "", message: "", website: "" });
+        reset({
+          name: "",
+          email: "",
+          phone: "",
+          role: "",
+          portfolioUrl: "",
+          message: "",
+          website: "",
+        });
       } else {
         setServerError(result.error);
       }
@@ -55,14 +71,19 @@ export function CareersForm() {
 
   if (success) {
     return (
-      <div className="surface-card glow-emerald flex flex-col items-center p-10 text-center" role="status">
+      <div
+        className="surface-card glow-emerald flex flex-col items-center p-10 text-center"
+        role="status"
+      >
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary">
           <CheckCircle2 className="h-7 w-7" aria-hidden />
         </span>
-        <h3 className="font-display mt-5 text-xl font-bold text-foreground">Application received</h3>
+        <h3 className="font-display mt-5 text-xl font-bold text-foreground">
+          Application received
+        </h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Thank you — your details are with our team. If your profile matches an opening, internship or collaboration,
-          we'll reach out on the contact details you provided.
+          Thank you — your details are with our team. If your profile matches an opening, internship
+          or collaboration, we'll reach out on the contact details you provided.
         </p>
         <button
           type="button"
@@ -76,34 +97,80 @@ export function CareersForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="surface-card space-y-5 p-6 sm:p-8" aria-label="Application form">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="surface-card space-y-5 p-6 sm:p-8"
+      aria-label="Application form"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="app-name" className="mb-1.5 block text-sm font-medium text-foreground">
-            Full name <span aria-hidden className="text-primary">*</span>
+            Full name{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
-          <input id="app-name" {...register("name")} autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} className={inputCls} />
+          <input
+            id="app-name"
+            {...register("name")}
+            autoComplete="name"
+            placeholder="Your name"
+            aria-invalid={!!errors.name}
+            className={inputCls}
+          />
           <FieldError message={errors.name?.message} />
         </div>
         <div>
           <label htmlFor="app-email" className="mb-1.5 block text-sm font-medium text-foreground">
-            Email <span aria-hidden className="text-primary">*</span>
+            Email{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
-          <input id="app-email" type="email" {...register("email")} autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} className={inputCls} />
+          <input
+            id="app-email"
+            type="email"
+            {...register("email")}
+            autoComplete="email"
+            placeholder="you@example.com"
+            aria-invalid={!!errors.email}
+            className={inputCls}
+          />
           <FieldError message={errors.email?.message} />
         </div>
         <div>
           <label htmlFor="app-phone" className="mb-1.5 block text-sm font-medium text-foreground">
-            Phone <span aria-hidden className="text-primary">*</span>
+            Phone{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
-          <input id="app-phone" type="tel" {...register("phone")} autoComplete="tel" placeholder="+91 98765 43210" aria-invalid={!!errors.phone} className={inputCls} />
+          <input
+            id="app-phone"
+            type="tel"
+            {...register("phone")}
+            autoComplete="tel"
+            placeholder="+91 98765 43210"
+            aria-invalid={!!errors.phone}
+            className={inputCls}
+          />
           <FieldError message={errors.phone?.message} />
         </div>
         <div>
           <label htmlFor="app-role" className="mb-1.5 block text-sm font-medium text-foreground">
-            Role / track <span aria-hidden className="text-primary">*</span>
+            Role / track{" "}
+            <span aria-hidden className="text-primary">
+              *
+            </span>
           </label>
-          <input id="app-role" {...register("role")} placeholder="e.g. Embedded engineer, internship, collaboration" aria-invalid={!!errors.role} className={inputCls} />
+          <input
+            id="app-role"
+            {...register("role")}
+            placeholder="e.g. Embedded engineer, internship, collaboration"
+            aria-invalid={!!errors.role}
+            className={inputCls}
+          />
           <FieldError message={errors.role?.message} />
         </div>
       </div>
@@ -112,13 +179,23 @@ export function CareersForm() {
         <label htmlFor="app-portfolio" className="mb-1.5 block text-sm font-medium text-foreground">
           Portfolio / GitHub / LinkedIn <span className="text-muted-foreground">(optional)</span>
         </label>
-        <input id="app-portfolio" type="url" {...register("portfolioUrl")} placeholder="https://…" aria-invalid={!!errors.portfolioUrl} className={inputCls} />
+        <input
+          id="app-portfolio"
+          type="url"
+          {...register("portfolioUrl")}
+          placeholder="https://…"
+          aria-invalid={!!errors.portfolioUrl}
+          className={inputCls}
+        />
         <FieldError message={errors.portfolioUrl?.message} />
       </div>
 
       <div>
         <label htmlFor="app-message" className="mb-1.5 block text-sm font-medium text-foreground">
-          About you <span aria-hidden className="text-primary">*</span>
+          About you{" "}
+          <span aria-hidden className="text-primary">
+            *
+          </span>
         </label>
         <textarea
           id="app-message"
@@ -133,7 +210,13 @@ export function CareersForm() {
 
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="app-website">Leave this field empty</label>
-        <input id="app-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+        <input
+          id="app-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
       </div>
 
       {serverError && (
@@ -158,7 +241,10 @@ export function CareersForm() {
           </>
         ) : (
           <>
-            <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            <Send
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden
+            />
             Submit Application
           </>
         )}

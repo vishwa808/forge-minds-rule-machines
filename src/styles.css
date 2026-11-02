@@ -163,7 +163,12 @@
 }
 
 @utility text-gradient-emerald {
-  background: linear-gradient(100deg, oklch(0.985 0.002 155) 20%, oklch(0.82 0.21 152) 60%, oklch(0.58 0.13 160) 95%);
+  background: linear-gradient(
+    100deg,
+    oklch(0.985 0.002 155) 20%,
+    oklch(0.82 0.21 152) 60%,
+    oklch(0.58 0.13 160) 95%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -326,7 +331,8 @@
   border-radius: 9999px;
   background: var(--color-emerald-bright);
   box-shadow: 0 0 10px oklch(0.82 0.21 152 / 80%);
-  animation: intro-particle-drift var(--particle-duration, 4s) ease-in-out var(--particle-delay, 0s) infinite;
+  animation: intro-particle-drift var(--particle-duration, 4s) ease-in-out var(--particle-delay, 0s)
+    infinite;
 }
 
 /* ---------- Stats counter ---------- */
