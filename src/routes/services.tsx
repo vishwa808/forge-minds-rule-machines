@@ -47,7 +47,7 @@ function ServicesPage() {
         }
         description="Six engineering disciplines, one accountable team. Every service below is delivered in-house: designed, prototyped, tested and documented in our lab before it reaches yours."
       >
-        <CtaPrimary to="/contact" search={{}}>
+        <CtaPrimary to="/contact">
           Request a quote
         </CtaPrimary>
         <CtaSecondary to="/projects">See our work</CtaSecondary>
@@ -135,7 +135,7 @@ function ServicesPage() {
             Describe your machine, product or problem in plain words — we'll map it to the right
             approach in our first reply.
           </p>
-          <CtaPrimary to="/contact" search={{}}>
+          <CtaPrimary to="/contact">
             Get in touch
           </CtaPrimary>
         </div>
