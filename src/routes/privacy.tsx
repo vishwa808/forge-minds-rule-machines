@@ -78,7 +78,7 @@ function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-foreground">Questions</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             For any privacy question or deletion request, use the{" "}
-            <Link to="/contact" className="text-primary underline-offset-4 hover:underline">
+            <Link to="/contact" search={{}} className="text-primary underline-offset-4 hover:underline">
               contact form
             </Link>{" "}
             and mention "Privacy" in the subject. See also our{" "}

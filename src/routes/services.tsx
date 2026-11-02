@@ -46,7 +46,7 @@ function ServicesPage() {
         }
         description="Six engineering disciplines, one accountable team. Every service below is delivered in-house: designed, prototyped, tested and documented in our lab before it reaches yours."
       >
-        <CtaPrimary to="/contact">Request a quote</CtaPrimary>
+        <CtaPrimary to="/contact" search={{}}>Request a quote</CtaPrimary>
         <CtaSecondary to="/projects">See our work</CtaSecondary>
       </PageHero>
 
@@ -93,7 +93,7 @@ function ServicesPage() {
                     </ul>
                     <div className="mt-8">
                       <Link
-                        to="/contact"
+                        to="/contact" search={{}}
                         className="group inline-flex items-center gap-2 rounded-lg border border-primary/35 bg-primary/5 px-5 py-2.5 text-sm font-semibold text-primary transition-all hover:border-primary/60 hover:bg-primary/12"
                       >
                         Discuss this service
@@ -115,7 +115,7 @@ function ServicesPage() {
             Describe your machine, product or problem in plain words — we'll map it to the right approach in our first
             reply.
           </p>
-          <CtaPrimary to="/contact">Get in touch</CtaPrimary>
+          <CtaPrimary to="/contact" search={{}}>Get in touch</CtaPrimary>
         </div>
       </section>
     </main>

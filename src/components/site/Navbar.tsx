@@ -101,7 +101,7 @@ export function Navbar() {
           </ul>
 
           <Link
-            to="/contact"
+            to="/contact" search={{}}
             className="hidden rounded-lg bg-primary/10 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 transition-all hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
           >
             Get a Quote
@@ -149,7 +149,7 @@ export function Navbar() {
           ))}
           <li className="pt-6 pb-8">
             <Link
-              to="/contact"
+              to="/contact" search={{}}
               className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.12em] text-primary-foreground uppercase transition-colors hover:bg-primary/90"
             >
               Get a Quote

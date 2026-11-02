@@ -77,7 +77,7 @@ export function Footer() {
           </ul>
           <p className="mt-6 text-sm text-muted-foreground">
             Prefer to write directly? Use the{" "}
-            <Link to="/contact" className="text-primary underline-offset-4 hover:underline">
+            <Link to="/contact" search={{}} className="text-primary underline-offset-4 hover:underline">
               contact form
             </Link>
             .
