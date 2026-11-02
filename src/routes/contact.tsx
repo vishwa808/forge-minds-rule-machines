@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>) => ({
-    subject: typeof search.subject === "string" ? search.subject : undefined,
+    subject: typeof search["subject"] === "string" ? (search["subject"] as string) : undefined,
   }),
   head: () => ({
     meta: [
