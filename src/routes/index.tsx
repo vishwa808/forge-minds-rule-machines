@@ -14,26 +14,64 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "A² Innovations — Industrial Automation, Embedded Systems & Tech Training",
+        title: "A² Innovations Chennai — Industrial Automation, IoT, Software & Tech Training",
       },
       {
         name: "description",
         content:
-          "A² Innovations delivers industrial automation, embedded systems, IoT, software development and hands-on technical training. Forge the Mind. Rule the Machine.",
+          "Chennai-based A² Innovations delivers industrial automation, embedded systems, IoT, software development, R&D and hands-on technical training across Tamil Nadu.",
       },
       {
         property: "og:title",
-        content: "A² Innovations — Forge the Mind. Rule the Machine.",
+        content: "A² Innovations Chennai — Forge the Mind. Rule the Machine.",
       },
       {
         property: "og:description",
         content:
-          "Industrial automation, embedded systems, IoT and software products — plus the training that builds the engineers behind them.",
+          "Chennai technology company for industrial automation, embedded systems, IoT, software and engineering training.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary" },
+      { name: "geo.region", content: "IN-TN" },
+      { name: "geo.placename", content: "Chennai" },
     ],
     links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "A² Innovations",
+          legalName: "A Square Innovations",
+          slogan: "Forge the Mind. Rule the Machine.",
+          founder: { "@type": "Person", name: "Vishwa M" },
+          telephone: "+91-7708259562",
+          email: "vishwas6m@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Chennai",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+          areaServed: [
+            { "@type": "City", name: "Chennai" },
+            { "@type": "City", name: "Tirunelveli" },
+            { "@type": "State", name: "Tamil Nadu" },
+          ],
+          identifier: { "@type": "PropertyValue", name: "Udyam Registration", value: "UDYAM-TN-18-0100597" },
+          knowsAbout: [
+            "Industrial automation",
+            "PLC and SCADA",
+            "Embedded systems",
+            "IoT",
+            "Software development",
+            "Technical training",
+          ],
+        }),
+      },
+    ],
   }),
   component: HomePage,
 });
