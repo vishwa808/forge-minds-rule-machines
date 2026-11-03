@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Compass, Eye, Hammer, HeartHandshake, Lightbulb, ShieldCheck } from "lucide-react";
 
+import founderImage from "@/assets/founder-vishwa.jpg.asset.json";
 import labImage from "@/assets/projects-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
@@ -149,6 +150,50 @@ function AboutPage() {
               </article>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section className="py-20 sm:py-24" aria-labelledby="about-leadership-title">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <figure className="surface-card glow-emerald mx-auto max-w-sm overflow-hidden rounded-2xl p-2.5">
+              <img
+                src={founderImage.url}
+                alt="Vishwa M, Founder and Director of A² Innovations"
+                width={1024}
+                height={1536}
+                loading="lazy"
+                className="aspect-[2/3] w-full rounded-xl object-cover object-top"
+              />
+            </figure>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+              Leadership
+            </p>
+            <h2
+              id="about-leadership-title"
+              className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
+              The mind behind <span className="text-gradient-emerald">the machine</span>.
+            </h2>
+            <p className="mt-8 inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Founder protocol
+            </p>
+            <h3 className="font-display mt-6 text-2xl font-semibold text-foreground">
+              Vishwa M
+            </h3>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Founder &amp; Director
+            </p>
+            <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
+              A dedicated technologist and strategic planner driven by a commitment to
+              excellence. Vishwa founded <strong className="text-foreground">A² Innovations</strong> to
+              architect reliable corporate tech solutions while empowering the next
+              generation of IT professionals.
+            </p>
+          </Reveal>
         </div>
       </section>
 
