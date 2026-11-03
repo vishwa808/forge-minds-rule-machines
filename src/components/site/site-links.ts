@@ -2,6 +2,7 @@ export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
+  { label: "AI Advisor", to: "/advisor" },
   { label: "Products", to: "/products" },
   { label: "Training", to: "/training" },
   { label: "Projects", to: "/projects" },
