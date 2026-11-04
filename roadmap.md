@@ -1,3 +1,4 @@
 # Roadmap
-- [ ] AI Solution Advisor page (/advisor) — verify end-to-end
-- [ ] Chennai-focused SEO: titles/descriptions, LocalBusiness JSON-LD (Chennai service area), sitemap after publish
+- [x] AI Solution Advisor page (/advisor)
+- [x] Chennai-focused SEO on home page (titles, business data)
+- [ ] Sitemap + Google Search Console — blocked until site is published
