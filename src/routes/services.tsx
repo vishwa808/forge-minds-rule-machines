@@ -1,33 +1,36 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bot, CircuitBoard, Cpu, FlaskConical, GraduationCap, MonitorCog, Network } from "lucide-react";
 
 import automationImage from "@/assets/services-automation.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import labImage from "@/assets/projects-lab.jpg";
+import productsImage from "@/assets/products-device.jpg";
+import trainingImage from "@/assets/training-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { SERVICES } from "@/lib/content";
 
-const SERVICE_IMAGES = [automationImage, embeddedImage, labImage] as const;
+const SERVICE_IMAGES = [embeddedImage, labImage, trainingImage, trainingImage, productsImage, productsImage] as const;
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — A² Innovations" },
+      { title: "Technology Services in Chennai — A² Innovations" },
       {
         name: "description",
         content:
-          "Industrial automation and control systems, software and product development, embedded systems and IoT, R&D, technical training and student project support — delivered end to end by A² Innovations.",
+          "Explore A² Innovations services in Chennai, mapped to Udyam-listed activities: software and IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and e-commerce.",
       },
-      { property: "og:title", content: "Services — A² Innovations" },
+      { property: "og:title", content: "Technology Services in Chennai — A² Innovations" },
       {
         property: "og:description",
         content:
-          "Automation, embedded systems, IoT, software, R&D and technical training — one engineering team, end to end.",
+          "Software and IT consultancy, engineering research, technical education, placement, software publishing, hosting and online retail in Chennai.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/services" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "/services" }],
   }),
@@ -41,15 +44,25 @@ function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            From control panel to cloud —{" "}
-            <span className="text-gradient-emerald">we build it all</span>
+            Technology services, mapped to our{" "}
+            <span className="text-gradient-emerald">registered activities</span>
           </>
         }
-        description="Six engineering disciplines, one accountable team. Every service below is delivered in-house: designed, prototyped, tested and documented in our lab before it reaches yours."
+        description="Our Udyam certificate records activities in software and IT, scientific research, education, placement, software publishing and e-commerce. The services below reflect those activity categories and are offered subject to project scope and applicable requirements."
       >
         <CtaPrimary to="/contact">Request a quote</CtaPrimary>
         <CtaSecondary to="/projects">See our work</CtaSecondary>
       </PageHero>
+
+      <section className="border-b border-border bg-surface py-6" aria-label="Registration scope note">
+        <div className="container-site flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:gap-4">
+          <span className="shrink-0 font-semibold text-primary">Scope note</span>
+          <p>
+            Udyam registration records business activities; it is not, by itself, a sector-specific
+            license or a guarantee of approval for regulated work.
+          </p>
+        </div>
+      </section>
 
       <section className="py-20 sm:py-24" aria-label="Service details">
         <div className="container-site space-y-16">
@@ -92,6 +105,9 @@ function ServicesPage() {
                       {service.title}
                     </h2>
                     <p className="mt-3 leading-relaxed text-muted-foreground">{service.summary}</p>
+                    <p className="mt-3 text-xs font-medium text-primary">
+                      Certificate activity codes: {service.registrationCodes.join(", ")}
+                    </p>
                     <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                       {service.details.map((d) => (
                         <li key={d} className="flex items-start gap-2.5 text-sm text-foreground/90">

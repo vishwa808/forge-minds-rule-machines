@@ -17,86 +17,93 @@ export interface ServiceItem {
   icon: LucideIcon;
   summary: string;
   details: string[];
+  registrationCodes: string[];
 }
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "industrial-automation",
-    title: "Industrial Automation & Control",
-    icon: MonitorCog,
-    summary:
-      "PLC and SCADA-based control systems, panel design and machine retrofits that make production lines reliable, measurable and safe.",
-    details: [
-      "PLC programming and HMI/SCADA development",
-      "Control panel design, assembly and wiring",
-      "Machine automation and retrofit of legacy equipment",
-      "Sensors, actuators and industrial networking integration",
-    ],
-  },
-  {
-    slug: "software-product-development",
-    title: "Software & Product Development",
+    slug: "software-it-consultancy",
+    title: "Software Engineering & IT Consultancy",
     icon: Cpu,
     summary:
-      "From concept to working product: desktop, web and mobile software engineered around your process, not the other way around.",
+      "Custom software, IT systems consultancy and related support for business processes and technology products.",
     details: [
-      "Custom web and desktop applications",
-      "Product prototyping and MVP development",
-      "Dashboards, reporting and data tooling",
-      "Maintenance, upgrades and long-term support",
+      "Custom business and enterprise software",
+      "IT systems analysis and consultancy",
+      "Software maintenance and related support",
+      "Digital workflows and process-focused tools",
     ],
-  },
-  {
-    slug: "embedded-iot-electronics",
-    title: "Embedded Systems, IoT & Electronics",
-    icon: CircuitBoard,
-    summary:
-      "Firmware, PCB design and connected devices — from a single smart sensor to a fleet of networked machines.",
-    details: [
-      "Microcontroller firmware (ESP32, STM32, Arduino platforms)",
-      "PCB design and prototype fabrication",
-      "IoT gateways, telemetry and cloud dashboards",
-      "Sensor integration and signal conditioning",
-    ],
+    registrationCodes: ["62013", "62020", "62099"],
   },
   {
     slug: "research-development",
-    title: "Research & Development",
+    title: "Scientific Research & Engineering R&D",
     icon: FlaskConical,
     summary:
-      "A structured lab for turning uncertain ideas into tested, documented and manufacturable engineering solutions.",
+      "Research and experimental development in science and engineering, from feasibility exploration to proof-of-concept work.",
     details: [
-      "Feasibility studies and proof-of-concept builds",
-      "Rapid prototyping and iterative testing",
-      "Technical documentation and design reports",
-      "Applied research for Industry 4.0 adoption",
+      "Applied scientific and engineering research",
+      "Feasibility studies and proof-of-concept prototypes",
+      "Experimental development and evaluation",
+      "Technical reports and project documentation",
     ],
+    registrationCodes: ["72100"],
   },
   {
-    slug: "technical-training",
-    title: "Technical Training & Skill Development",
+    slug: "technical-education",
+    title: "Technical Education & Workshops",
     icon: GraduationCap,
     summary:
-      "Hands-on programs that take learners from fundamentals to industry-ready practice in automation, electronics and software.",
+      "Technical instruction and educational support for learners, institutions and teams, with practical project-based learning.",
     details: [
-      "Structured tracks with real lab hardware",
-      "Industry-aligned curricula and projects",
-      "Corporate and college batch programs",
-      "Mentored capstone builds",
+      "Technology workshops and short courses",
+      "Guided student engineering projects",
+      "Institutional and corporate training programs",
+      "Learning materials and project-based instruction",
     ],
+    registrationCodes: ["85499", "85500"],
   },
   {
-    slug: "student-projects",
-    title: "Student Projects & Practical Solutions",
-    icon: Bot,
+    slug: "internship-placement",
+    title: "Internship & Career Placement Support",
+    icon: Network,
     summary:
-      "Guided engineering projects for students and practical solutions for small industry — built properly, not just for marks.",
+      "Placement-related support that helps connect candidates with internship and employment opportunities.",
     details: [
-      "Final-year and hobby project mentoring",
-      "Hardware + software project builds",
-      "Documentation, viva preparation and demos",
-      "Practical solutions for small industrial needs",
+      "Internship opportunity coordination",
+      "Candidate and employer matching support",
+      "Recruitment and placement assistance",
+      "Career-readiness guidance related to placements",
     ],
+    registrationCodes: ["78100"],
+  },
+  {
+    slug: "software-publishing-hosting",
+    title: "Software Publishing & Hosting Services",
+    icon: MonitorCog,
+    summary:
+      "Software products, web-based applications and hosting or data-processing services shaped to project requirements.",
+    details: [
+      "Publishing business and other application software",
+      "Digital tools and software products",
+      "Hosting and related data-processing services",
+      "Web-based software delivery support",
+    ],
+    registrationCodes: ["58202", "63119"],
+  },
+  {
+    slug: "ecommerce-retail",
+    title: "E-commerce & Online Retail",
+    icon: CircuitBoard,
+    summary:
+      "Online retail of technology and educational products, with enquiries and orders handled through digital channels.",
+    details: [
+      "Online product catalogue and enquiries",
+      "Technology and learning-product retail",
+      "Order handling through e-commerce channels",
+      "Product information and customer support",
+    ],
+    registrationCodes: ["47912"],
   },
 ];
 
