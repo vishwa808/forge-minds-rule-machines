@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, CircuitBoard, Cpu, FlaskConical, GraduationCap, MonitorCog, Network } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import automationImage from "@/assets/services-automation.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import labImage from "@/assets/projects-lab.jpg";
 import productsImage from "@/assets/products-device.jpg";

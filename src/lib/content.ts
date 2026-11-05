@@ -1,5 +1,4 @@
 import {
-  Bot,
   CircuitBoard,
   Cpu,
   FlaskConical,
