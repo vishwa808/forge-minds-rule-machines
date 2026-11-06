@@ -14,21 +14,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "A² Innovations Chennai — Industrial Automation, IoT, Software & Tech Training",
+        title: "A² Innovations Chennai & Tamil Nadu — Software and Technology Services",
       },
       {
         name: "description",
         content:
-          "Chennai-based A² Innovations delivers industrial automation, embedded systems, IoT, software development, R&D and hands-on technical training across Tamil Nadu.",
+          "Chennai-based A² Innovations offers software engineering, IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and e-commerce services across Tamil Nadu.",
       },
       {
         property: "og:title",
-        content: "A² Innovations Chennai — Forge the Mind. Rule the Machine.",
+        content: "A² Innovations Chennai & Tamil Nadu — Forge the Mind. Rule the Machine.",
       },
       {
         property: "og:description",
         content:
-          "Chennai technology company for industrial automation, embedded systems, IoT, software and engineering training.",
+          "Chennai and Tamil Nadu services in software, IT consultancy, engineering research, technical education, placement support, software publishing and online retail.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -62,12 +62,12 @@ export const Route = createFileRoute("/")({
           ],
           identifier: { "@type": "PropertyValue", name: "Udyam Registration", value: "UDYAM-TN-18-0100597" },
           knowsAbout: [
-            "Industrial automation",
-            "PLC and SCADA",
-            "Embedded systems",
-            "IoT",
-            "Software development",
-            "Technical training",
+            "Software engineering and IT consultancy",
+            "Scientific research and engineering R&D",
+            "Technical education and workshops",
+            "Internship and career placement support",
+            "Software publishing and hosting",
+            "E-commerce and online retail",
           ],
         }),
       },
@@ -171,6 +171,60 @@ function HomePage() {
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ---------------- Chennai & Tamil Nadu services ---------------- */}
+      <section
+        className="border-y border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="chennai-services-title"
+      >
+        <div className="container-site">
+          <Reveal>
+            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+              Chennai · Tamil Nadu
+            </p>
+            <h2
+              id="chennai-services-title"
+              className="font-display mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
+              Technology services for Chennai and Tamil Nadu
+            </h2>
+            <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
+              A² Innovations operates from Chennai and welcomes enquiries from across Tamil Nadu.
+              Services are organized around the activities recorded in the company’s Udyam
+              registration.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.slice(0, 3).map((service, i) => (
+              <Reveal key={service.slug} delay={i * 70}>
+                <article className="h-full border-t border-primary/35 pt-5">
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {service.summary}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-8 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+            The registered activity list also includes internship and placement support, software
+            publishing and hosting, and online retail. Availability and requirements are confirmed
+            for each enquiry.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <CtaPrimary to="/services">View all services</CtaPrimary>
+            <Link
+              to="/chennai-services-faq"
+              className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Chennai service FAQs
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
