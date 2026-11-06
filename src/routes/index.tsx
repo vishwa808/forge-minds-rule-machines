@@ -14,21 +14,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "A² Innovations Chennai & Tamil Nadu — Software and Technology Services",
+        title: "Software Development in Chennai & Tamil Nadu | A² Innovations",
       },
       {
         name: "description",
         content:
-          "Chennai-based A² Innovations offers software engineering, IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and e-commerce services across Tamil Nadu.",
+          "Chennai-based A² Innovations provides software development and IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and online retail across Tamil Nadu.",
       },
       {
         property: "og:title",
-        content: "A² Innovations Chennai & Tamil Nadu — Forge the Mind. Rule the Machine.",
+        content: "Software Development in Chennai & Tamil Nadu | A² Innovations",
       },
       {
         property: "og:description",
         content:
-          "Chennai and Tamil Nadu services in software, IT consultancy, engineering research, technical education, placement support, software publishing and online retail.",
+          "Software development, IT consultancy, engineering research, technical education, placement support, software publishing and online retail in Chennai and Tamil Nadu.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },

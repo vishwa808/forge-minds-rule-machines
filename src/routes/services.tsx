@@ -22,13 +22,13 @@ const SERVICE_IMAGES = [
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Technology Services in Chennai — A² Innovations" },
+      { title: "Software, IT & Technology Services in Chennai — A² Innovations" },
       {
         name: "description",
         content:
           "Explore A² Innovations services in Chennai, mapped to Udyam-listed activities: software and IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and e-commerce.",
       },
-      { property: "og:title", content: "Technology Services in Chennai — A² Innovations" },
+      { property: "og:title", content: "Software, IT & Technology Services in Chennai — A² Innovations" },
       {
         property: "og:description",
         content:
