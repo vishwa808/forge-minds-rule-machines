@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdvisorRouteImport } from './routes/advisor'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ChennaiServicesFaqRouteImport } from './routes/chennai-services-faq'
 import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -40,6 +41,11 @@ const AdvisorRoute = AdvisorRouteImport.update({
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChennaiServicesFaqRoute = ChennaiServicesFaqRouteImport.update({
+  id: '/chennai-services-faq',
+  path: '/chennai-services-faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientsRoute = ClientsRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
+  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
+  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
+  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisor'
     | '/careers'
+    | '/chennai-services-faq'
     | '/clients'
     | '/contact'
     | '/privacy'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisor'
     | '/careers'
+    | '/chennai-services-faq'
     | '/clients'
     | '/contact'
     | '/privacy'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisor'
     | '/careers'
+    | '/chennai-services-faq'
     | '/clients'
     | '/contact'
     | '/privacy'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdvisorRoute: typeof AdvisorRoute
   CareersRoute: typeof CareersRoute
+  ChennaiServicesFaqRoute: typeof ChennaiServicesFaqRoute
   ClientsRoute: typeof ClientsRoute
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chennai-services-faq': {
+      id: '/chennai-services-faq'
+      path: '/chennai-services-faq'
+      fullPath: '/chennai-services-faq'
+      preLoaderRoute: typeof ChennaiServicesFaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clients': {
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdvisorRoute: AdvisorRoute,
   CareersRoute: CareersRoute,
+  ChennaiServicesFaqRoute: ChennaiServicesFaqRoute,
   ClientsRoute: ClientsRoute,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,

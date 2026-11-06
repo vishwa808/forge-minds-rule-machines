@@ -181,17 +181,15 @@ function AboutPage() {
             <p className="mt-8 inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               Founder protocol
             </p>
-            <h3 className="font-display mt-6 text-2xl font-semibold text-foreground">
-              Vishwa M
-            </h3>
+            <h3 className="font-display mt-6 text-2xl font-semibold text-foreground">Vishwa M</h3>
             <p className="mt-1 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Founder &amp; Director
             </p>
             <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
-              A dedicated technologist and strategic planner driven by a commitment to
-              excellence. Vishwa founded <strong className="text-foreground">A² Innovations</strong> to
-              architect reliable corporate tech solutions while empowering the next
-              generation of IT professionals.
+              A dedicated technologist and strategic planner driven by a commitment to excellence.
+              Vishwa founded <strong className="text-foreground">A² Innovations</strong> to
+              architect reliable corporate tech solutions while empowering the next generation of IT
+              professionals.
             </p>
           </Reveal>
         </div>

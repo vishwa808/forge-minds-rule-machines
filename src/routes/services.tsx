@@ -10,18 +10,25 @@ import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { SERVICES } from "@/lib/content";
 
-const SERVICE_IMAGES = [embeddedImage, labImage, trainingImage, trainingImage, productsImage, productsImage] as const;
+const SERVICE_IMAGES = [
+  embeddedImage,
+  labImage,
+  trainingImage,
+  trainingImage,
+  productsImage,
+  productsImage,
+] as const;
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Technology Services in Chennai — A² Innovations" },
+      { title: "Software, IT & Technology Services in Chennai — A² Innovations" },
       {
         name: "description",
         content:
           "Explore A² Innovations services in Chennai, mapped to Udyam-listed activities: software and IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and e-commerce.",
       },
-      { property: "og:title", content: "Technology Services in Chennai — A² Innovations" },
+      { property: "og:title", content: "Software, IT & Technology Services in Chennai — A² Innovations" },
       {
         property: "og:description",
         content:
@@ -53,7 +60,10 @@ function ServicesPage() {
         <CtaSecondary to="/projects">See our work</CtaSecondary>
       </PageHero>
 
-      <section className="border-b border-border bg-surface py-6" aria-label="Registration scope note">
+      <section
+        className="border-b border-border bg-surface py-6"
+        aria-label="Registration scope note"
+      >
         <div className="container-site flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:gap-4">
           <span className="shrink-0 font-semibold text-primary">Scope note</span>
           <p>

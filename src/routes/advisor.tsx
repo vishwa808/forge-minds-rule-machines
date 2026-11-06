@@ -68,7 +68,10 @@ function AdvisorPage() {
       />
       <section className="py-16 sm:py-20">
         <div className="container-site grid max-w-4xl gap-10">
-          <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl border border-border bg-card p-6">
+          <form
+            onSubmit={onSubmit}
+            className="grid gap-4 rounded-2xl border border-border bg-card p-6"
+          >
             <label htmlFor="need" className="font-display text-sm font-semibold tracking-wide">
               What do you want to build, automate or learn?
             </label>
@@ -99,7 +102,11 @@ function AdvisorPage() {
                 disabled={loading}
                 className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase transition hover:opacity-90 disabled:opacity-60"
               >
-                {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+                {loading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Sparkles className="size-4" />
+                )}
                 {loading ? "Analysing…" : "Get recommendations"}
               </button>
             </div>
@@ -124,7 +131,10 @@ function AdvisorPage() {
                     if (!s) return null;
                     const Icon = s.icon;
                     return (
-                      <div key={r.slug} className="rounded-2xl border border-primary/30 bg-card p-5">
+                      <div
+                        key={r.slug}
+                        className="rounded-2xl border border-primary/30 bg-card p-5"
+                      >
                         <Icon className="size-6 text-primary" />
                         <h3 className="mt-3 font-display font-bold">{s.title}</h3>
                         <p className="mt-2 text-sm text-muted-foreground">{r.reason}</p>
