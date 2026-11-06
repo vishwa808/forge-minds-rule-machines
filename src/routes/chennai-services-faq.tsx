@@ -60,11 +60,7 @@ function ChennaiServicesFaqPage() {
     <main id="main">
       <PageHero
         eyebrow="Chennai · Tamil Nadu"
-        title={
-          <>
-            Chennai services, clearly explained
-          </>
-        }
+        title={<>Chennai services, clearly explained</>}
         description="Answers about A² Innovations’ services, Tamil Nadu coverage and the business activities listed on its Udyam certificate."
       />
       <section className="py-16 sm:py-20">

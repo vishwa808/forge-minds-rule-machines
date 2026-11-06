@@ -10,7 +10,14 @@ import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { SERVICES } from "@/lib/content";
 
-const SERVICE_IMAGES = [embeddedImage, labImage, trainingImage, trainingImage, productsImage, productsImage] as const;
+const SERVICE_IMAGES = [
+  embeddedImage,
+  labImage,
+  trainingImage,
+  trainingImage,
+  productsImage,
+  productsImage,
+] as const;
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -53,7 +60,10 @@ function ServicesPage() {
         <CtaSecondary to="/projects">See our work</CtaSecondary>
       </PageHero>
 
-      <section className="border-b border-border bg-surface py-6" aria-label="Registration scope note">
+      <section
+        className="border-b border-border bg-surface py-6"
+        aria-label="Registration scope note"
+      >
         <div className="container-site flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:gap-4">
           <span className="shrink-0 font-semibold text-primary">Scope note</span>
           <p>

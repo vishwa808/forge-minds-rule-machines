@@ -60,7 +60,11 @@ export const Route = createFileRoute("/")({
             { "@type": "City", name: "Tirunelveli" },
             { "@type": "State", name: "Tamil Nadu" },
           ],
-          identifier: { "@type": "PropertyValue", name: "Udyam Registration", value: "UDYAM-TN-18-0100597" },
+          identifier: {
+            "@type": "PropertyValue",
+            name: "Udyam Registration",
+            value: "UDYAM-TN-18-0100597",
+          },
           knowsAbout: [
             "Software engineering and IT consultancy",
             "Scientific research and engineering R&D",
