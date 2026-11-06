@@ -119,9 +119,9 @@ function HomePage() {
               <span className="text-foreground">Rule the Machine.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A² Innovations builds the systems that run modern industry — automation, embedded
-              electronics, IoT and software — and trains the engineers who create them. One team,
-              from first sketch to working machine.
+              A² Innovations offers software engineering, IT consultancy, engineering research,
+              technical education and related services from Chennai, with enquiries welcome across
+              Tamil Nadu.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <CtaPrimary to="/services">Explore Our Services</CtaPrimary>
@@ -144,8 +144,8 @@ function HomePage() {
           <Reveal>
             <SectionHeading
               eyebrow="What we do"
-              title={<span id="home-services-title">Six disciplines, one engineering team</span>}
-              description="Every engagement is handled end to end — design, build, test and support — by the same people who will train your team or maintain your system."
+              title={<span id="home-services-title">Six service areas recorded in our registration</span>}
+              description="Explore our software and IT services, research and development, technical education, placement support, software publishing and online retail."
             />
           </Reveal>
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -246,18 +246,17 @@ function HomePage() {
               id="home-lab-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Ideas become machines on our bench first
+              Research begins with a clear question
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Our lab is where uncertain ideas get tested before they reach your production floor —
-              prototypes printed, boards soldered, firmware flashed and control logic simulated. If
-              it can fail, we'd rather it fail here.
+              We take on scientific and engineering research and development work, helping clarify
+              the question, explore a practical approach and document findings for the next stage.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Rapid prototyping with 3D printing and PCB fabrication",
-                "Instrumented testing with scopes, loads and loggers",
-                "Documented results you can take to your stakeholders",
+                "Discuss the research question and intended outcome",
+                "Scope a suitable exploratory or experimental approach",
+                "Review findings and practical next steps together",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-foreground/90">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
@@ -285,7 +284,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Embedded / IoT feature ---------------- */}
+      {/* ---------------- Software products feature ---------------- */}
       <section className="py-20 sm:py-24" aria-labelledby="home-iot-title">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal delay={120} className="order-last lg:order-first">
@@ -309,16 +308,16 @@ function HomePage() {
               id="home-iot-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Machines that sense, report and think
+              Software tools shaped around real needs
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              We design the electronics and firmware that turn ordinary equipment into intelligent,
-              connected systems — monitoring conditions, streaming telemetry and alerting you before
-              small faults become downtime.
+              Our registered activities include software publishing and web-based hosting. Tell us
+              what the software needs to do, who it serves and how people will use it; we can discuss
+              a suitable product or digital-service approach.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <CtaPrimary to="/products">See our products</CtaPrimary>
-              <CtaSecondary to="/projects">Project portfolio</CtaSecondary>
+              <CtaPrimary to="/products">Explore products</CtaPrimary>
+              <CtaSecondary to="/contact">Discuss software needs</CtaSecondary>
             </div>
           </Reveal>
         </div>
@@ -338,11 +337,12 @@ function HomePage() {
               id="home-training-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              We don't just teach theory — we build engineers
+              Technical learning with practical goals
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Every training track runs on real hardware and real projects. Learners leave with
-              working builds they can demo, defend and show employers — not just certificates.
+              We provide technical education, workshops and educational support for learners,
+              institutions and teams. Share your audience and learning goals to discuss a suitable
+              program.
             </p>
             <ul className="mt-8 space-y-4">
               {TRAINING_TRACKS.slice(0, 4).map((track) => (
