@@ -201,7 +201,7 @@ function HomePage() {
             </p>
           </Reveal>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.slice(0, 3).map((service, i) => (
+            {SERVICES.map((service, i) => (
               <Reveal key={service.slug} delay={i * 70}>
                 <article className="h-full border-t border-primary/35 pt-5">
                   <h3 className="font-display text-lg font-semibold text-foreground">
