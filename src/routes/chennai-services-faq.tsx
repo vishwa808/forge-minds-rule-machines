@@ -62,4 +62,40 @@ function ChennaiServicesFaqPage() {
         eyebrow="Chennai · Tamil Nadu"
         title={
           <>
-            Chennai services,{
+            Chennai services, clearly explained
+          </>
+        }
+        description="Answers about A² Innovations’ services, Tamil Nadu coverage and the business activities listed on its Udyam certificate."
+      />
+      <section className="py-16 sm:py-20">
+        <div className="container-site max-w-4xl">
+          <div className="divide-y divide-border border-y border-border">
+            {FAQS.map((faq) => (
+              <details key={faq.question} className="group py-6">
+                <summary className="font-display flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-foreground marker:hidden">
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-primary transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <CtaPrimary to="/contact">Ask about a requirement</CtaPrimary>
+            <Link
+              to="/services"
+              className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              View registered-scope services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
