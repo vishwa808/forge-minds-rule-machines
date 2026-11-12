@@ -144,7 +144,9 @@ function HomePage() {
           <Reveal>
             <SectionHeading
               eyebrow="What we do"
-              title={<span id="home-services-title">Six service areas recorded in our registration</span>}
+              title={
+                <span id="home-services-title">Six service areas recorded in our registration</span>
+              }
               description="Explore our software and IT services, research and development, technical education, placement support, software publishing and online retail."
             />
           </Reveal>
@@ -312,8 +314,8 @@ function HomePage() {
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Our registered activities include software publishing and web-based hosting. Tell us
-              what the software needs to do, who it serves and how people will use it; we can discuss
-              a suitable product or digital-service approach.
+              what the software needs to do, who it serves and how people will use it; we can
+              discuss a suitable product or digital-service approach.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaPrimary to="/products">Explore products</CtaPrimary>
