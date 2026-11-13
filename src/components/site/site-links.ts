@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Chennai FAQ", to: "/chennai-services-faq" },
+  { label: "Tamil Nadu FAQ", to: "/tamil-nadu-services-faq" },
   { label: "AI Advisor", to: "/advisor" },
   { label: "Products", to: "/products" },
   { label: "Training", to: "/training" },

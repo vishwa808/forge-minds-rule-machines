@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   "/about",
   "/services",
   "/chennai-services-faq",
+  "/tamil-nadu-services-faq",
   "/products",
   "/training",
   "/projects",
