@@ -14,21 +14,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Software Development in Chennai & Tamil Nadu | A² Innovations",
+        title: "Software & IT Services in Chennai and Tamil Nadu | A² Innovations",
       },
       {
         name: "description",
         content:
-          "Chennai-based A² Innovations provides software development and IT consultancy, engineering R&D, technical education, placement support, software publishing, hosting and online retail across Tamil Nadu.",
+          "Chennai-based A² Innovations offers software development, IT consultancy, engineering R&D and technical training for clients across Tamil Nadu.",
       },
       {
         property: "og:title",
-        content: "Software Development in Chennai & Tamil Nadu | A² Innovations",
+        content: "Software & IT Services in Chennai and Tamil Nadu | A² Innovations",
       },
       {
         property: "og:description",
         content:
-          "Software development, IT consultancy, engineering research, technical education, placement support, software publishing and online retail in Chennai and Tamil Nadu.",
+          "Tamil Nadu technology services from Chennai: software development, IT consultancy, engineering R&D and technical education.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -180,26 +180,28 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Chennai & Tamil Nadu services ---------------- */}
+      {/* ---------------- Tamil Nadu services ---------------- */}
       <section
         className="border-y border-border bg-surface py-20 sm:py-24"
-        aria-labelledby="chennai-services-title"
+        aria-labelledby="tamil-nadu-services-title"
       >
         <div className="container-site">
           <Reveal>
             <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-              Chennai · Tamil Nadu
+              Tamil Nadu · Chennai-based
             </p>
             <h2
-              id="chennai-services-title"
+              id="tamil-nadu-services-title"
               className="font-display mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Technology services for Chennai and Tamil Nadu
+              Technology services for businesses and learners across Tamil Nadu
             </h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-              A² Innovations operates from Chennai and welcomes enquiries from across Tamil Nadu.
-              Services are organized around the activities recorded in the company’s Udyam
-              registration.
+              A² Innovations is based in Chennai and welcomes enquiries from across Tamil Nadu,
+              including Tirunelveli. Ask about software development, IT consultancy, engineering
+              research and development, or technical training. Services are aligned with the
+              activities recorded in the company’s Udyam registration; each request is confirmed
+              individually.
             </p>
           </Reveal>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -228,6 +230,13 @@ function HomePage() {
               className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
               Chennai service FAQs
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              to="/tamil-nadu-services-faq"
+              className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Tamil Nadu service FAQs
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
