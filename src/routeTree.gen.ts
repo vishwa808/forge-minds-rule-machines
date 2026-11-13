@@ -20,6 +20,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TamilNaduServicesFaqRouteImport } from './routes/tamil-nadu-services-faq'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrainingRouteImport } from './routes/training'
 
@@ -78,6 +79,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TamilNaduServicesFaqRoute = TamilNaduServicesFaqRouteImport.update({
+  id: '/tamil-nadu-services-faq',
+  path: '/tamil-nadu-services-faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
 }
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
 }
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
 }
@@ -149,6 +158,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/projects'
     | '/services'
+    | '/tamil-nadu-services-faq'
     | '/terms'
     | '/training'
   fileRoutesByTo: FileRoutesByTo
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/projects'
     | '/services'
+    | '/tamil-nadu-services-faq'
     | '/terms'
     | '/training'
   id:
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/projects'
     | '/services'
+    | '/tamil-nadu-services-faq'
     | '/terms'
     | '/training'
   fileRoutesById: FileRoutesById
@@ -195,6 +207,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
+  TamilNaduServicesFaqRoute: typeof TamilNaduServicesFaqRoute
   TermsRoute: typeof TermsRoute
   TrainingRoute: typeof TrainingRoute
 }
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tamil-nadu-services-faq': {
+      id: '/tamil-nadu-services-faq'
+      path: '/tamil-nadu-services-faq'
+      fullPath: '/tamil-nadu-services-faq'
+      preLoaderRoute: typeof TamilNaduServicesFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -307,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
+  TamilNaduServicesFaqRoute: TamilNaduServicesFaqRoute,
   TermsRoute: TermsRoute,
   TrainingRoute: TrainingRoute,
 }
