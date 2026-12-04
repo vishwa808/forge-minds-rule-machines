@@ -25,6 +25,7 @@ export type Database = {
           portfolio_url: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -58,6 +59,7 @@ export type Database = {
           phone: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
