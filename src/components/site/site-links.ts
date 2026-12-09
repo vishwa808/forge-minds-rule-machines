@@ -7,7 +7,7 @@ export const NAV_LINKS = [
   { label: "AI Advisor", to: "/advisor" },
   { label: "Products", to: "/products" },
   { label: "Training", to: "/training" },
-  { label: "Projects", to: "/projects" },
+  { label: "Gallery", to: "/projects" },
   { label: "Clients", to: "/clients" },
   { label: "Careers", to: "/careers" },
   { label: "Contact", to: "/contact" },
