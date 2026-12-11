@@ -1,8 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
 
 import { contactSchema, applicationSchema } from "./form-schemas";
-import type { Database } from "@/integrations/supabase/types";
 
 /**
  * Server-side form submission handlers.
@@ -11,39 +9,20 @@ import type { Database } from "@/integrations/supabase/types";
  *  1. Re-validates the payload with the shared zod schema (the server is the
  *     source of truth — client validation is convenience only).
  *  2. Rejects honeypot-filled submissions silently (spam).
- *  3. Inserts one row through the publishable-key client; RLS on the table
- *     only allows INSERT, never read/update/delete, for anonymous callers.
+ *  3. Inserts through the server-only privileged client; direct public table
+ *     inserts are denied by RLS.
  *
  * Returns a plain DTO: { ok: true } or { ok: false, error } so the UI can
  * show a useful message without leaking internals.
  */
-
-function createSubmitClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  const url = process.env["SUPABASE_URL"];
-  if (!key || !url) throw new Error("Backend configuration missing");
-  return createClient<Database>(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
-    // Opaque sb_ keys aren't JWTs; send only apikey, not the default bearer.
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
-          h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
-}
 
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((data) => contactSchema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true as const };
     try {
-      const supabase = createSubmitClient();
-      const { error } = await supabase.from("contact_submissions").insert({
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("contact_submissions").insert({
         name: data.name,
         email: data.email,
         phone: data.phone || null,
@@ -70,8 +49,8 @@ export const submitApplication = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.website) return { ok: true as const };
     try {
-      const supabase = createSubmitClient();
-      const { error } = await supabase.from("career_applications").insert({
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("career_applications").insert({
         name: data.name,
         email: data.email,
         phone: data.phone,

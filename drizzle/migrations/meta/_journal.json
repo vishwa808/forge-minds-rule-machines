@@ -8,6 +8,13 @@
       "when": 1793325554334,
       "tag": "0000_create_form_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796976961444,
+      "tag": "0001_remove_public_form_insert_policies",
+      "breakpoints": true
     }
   ]
 }

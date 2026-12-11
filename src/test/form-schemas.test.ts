@@ -1,6 +1,13 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { contactSchema, applicationSchema } from "@/lib/form-schemas";
+
+const formAccessMigration = readFileSync(
+  resolve("drizzle/migrations/0001_remove_public_form_insert_policies.sql"),
+  "utf8",
+);
 
 describe("contact form validation rules", () => {
   const valid = {
@@ -81,5 +88,19 @@ describe("application form validation rules", () => {
 
   it("rejects a honeypot-filled submission (bot)", () => {
     expect(applicationSchema.safeParse({ ...valid, website: "bot was here" }).success).toBe(false);
+  });
+});
+
+describe("form table access rules", () => {
+  it("removes direct public inserts from career applications", () => {
+    expect(formAccessMigration).toContain(
+      'DROP POLICY IF EXISTS "visitors can submit job applications" ON public.career_applications;',
+    );
+  });
+
+  it("removes direct public inserts from contact submissions", () => {
+    expect(formAccessMigration).toContain(
+      'DROP POLICY IF EXISTS "visitors can submit contact inquiries" ON public.contact_submissions;',
+    );
   });
 });
