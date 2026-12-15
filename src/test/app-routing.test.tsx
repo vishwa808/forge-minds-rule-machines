@@ -8,12 +8,7 @@ const PUBLIC_ROUTES = [
   "/",
   "/about",
   "/services",
-  "/chennai-services-faq",
-  "/tamil-nadu-services-faq",
-  "/products",
-  "/training",
   "/projects",
-  "/clients",
   "/careers",
   "/contact",
   "/privacy",
@@ -37,5 +32,19 @@ describe("App routing", () => {
     const matches = router.matchRoutes(path);
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it.each([
+    "/chennai-services-faq",
+    "/tamil-nadu-services-faq",
+    "/products",
+    "/training",
+    "/clients",
+  ])("does not keep a separate %s page", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).toBe(rootRouteId);
   });
 });

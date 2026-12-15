@@ -13,16 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdvisorRouteImport } from './routes/advisor'
 import { Route as CareersRouteImport } from './routes/careers'
-import { Route as ChennaiServicesFaqRouteImport } from './routes/chennai-services-faq'
-import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as TamilNaduServicesFaqRouteImport } from './routes/tamil-nadu-services-faq'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TrainingRouteImport } from './routes/training'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -44,16 +39,6 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChennaiServicesFaqRoute = ChennaiServicesFaqRouteImport.update({
-  id: '/chennai-services-faq',
-  path: '/chennai-services-faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClientsRoute = ClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -62,11 +47,6 @@ const ContactRoute = ContactRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -79,19 +59,9 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TamilNaduServicesFaqRoute = TamilNaduServicesFaqRouteImport.update({
-  id: '/tamil-nadu-services-faq',
-  path: '/tamil-nadu-services-faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrainingRoute = TrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -100,32 +70,22 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
-  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
-  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
-  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
-  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
-  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
-  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -133,16 +93,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/advisor': typeof AdvisorRoute
   '/careers': typeof CareersRoute
-  '/chennai-services-faq': typeof ChennaiServicesFaqRoute
-  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
-  '/tamil-nadu-services-faq': typeof TamilNaduServicesFaqRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,48 +106,33 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisor'
     | '/careers'
-    | '/chennai-services-faq'
-    | '/clients'
     | '/contact'
     | '/privacy'
-    | '/products'
     | '/projects'
     | '/services'
-    | '/tamil-nadu-services-faq'
     | '/terms'
-    | '/training'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/advisor'
     | '/careers'
-    | '/chennai-services-faq'
-    | '/clients'
     | '/contact'
     | '/privacy'
-    | '/products'
     | '/projects'
     | '/services'
-    | '/tamil-nadu-services-faq'
     | '/terms'
-    | '/training'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/advisor'
     | '/careers'
-    | '/chennai-services-faq'
-    | '/clients'
     | '/contact'
     | '/privacy'
-    | '/products'
     | '/projects'
     | '/services'
-    | '/tamil-nadu-services-faq'
     | '/terms'
-    | '/training'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -200,16 +140,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdvisorRoute: typeof AdvisorRoute
   CareersRoute: typeof CareersRoute
-  ChennaiServicesFaqRoute: typeof ChennaiServicesFaqRoute
-  ClientsRoute: typeof ClientsRoute
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProductsRoute: typeof ProductsRoute
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
-  TamilNaduServicesFaqRoute: typeof TamilNaduServicesFaqRoute
   TermsRoute: typeof TermsRoute
-  TrainingRoute: typeof TrainingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -242,20 +177,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/chennai-services-faq': {
-      id: '/chennai-services-faq'
-      path: '/chennai-services-faq'
-      fullPath: '/chennai-services-faq'
-      preLoaderRoute: typeof ChennaiServicesFaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clients': {
-      id: '/clients'
-      path: '/clients'
-      fullPath: '/clients'
-      preLoaderRoute: typeof ClientsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -268,13 +189,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -291,25 +205,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tamil-nadu-services-faq': {
-      id: '/tamil-nadu-services-faq'
-      path: '/tamil-nadu-services-faq'
-      fullPath: '/tamil-nadu-services-faq'
-      preLoaderRoute: typeof TamilNaduServicesFaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training': {
-      id: '/training'
-      path: '/training'
-      fullPath: '/training'
-      preLoaderRoute: typeof TrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -320,16 +220,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdvisorRoute: AdvisorRoute,
   CareersRoute: CareersRoute,
-  ChennaiServicesFaqRoute: ChennaiServicesFaqRoute,
-  ClientsRoute: ClientsRoute,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
-  ProductsRoute: ProductsRoute,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
-  TamilNaduServicesFaqRoute: TamilNaduServicesFaqRoute,
   TermsRoute: TermsRoute,
-  TrainingRoute: TrainingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

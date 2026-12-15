@@ -7,4 +7,8 @@
 - [x] Add Tamil Nadu services homepage section and dedicated Tamil Nadu FAQ page
 - [x] Create a gallery page with representative service-area imagery and details
 - [x] Add the verified ASI FORGE 2026 project photos and event details
+- [x] Remove Chennai and Tamil Nadu FAQ pages while preserving homepage local copy and metadata
+- [x] Merge confirmed product categories—control panels, IoT monitoring nodes, HMI / SCADA, and training / lab kits—into Services and remove the Products page
+- [x] Remove Training and Clients pages and navigation links
+- [x] Remove representative visuals below the ASI FORGE gallery
 - [ ] Sitemap + Google Search Console — blocked until site is published

@@ -8,7 +8,7 @@ import trainingImage from "@/assets/training-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
-import { SERVICES } from "@/lib/content";
+import { PRODUCT_CATEGORIES, SERVICES } from "@/lib/content";
 
 const SERVICE_IMAGES = [
   embeddedImage,
@@ -149,6 +149,48 @@ function ServicesPage() {
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section
+        className="border-y border-border bg-surface py-16 sm:py-20"
+        aria-labelledby="service-products-title"
+      >
+        <div className="container-site">
+          <Reveal>
+            <h2
+              id="service-products-title"
+              className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
+              Product categories
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+              These confirmed product categories are part of our services. Specifications and scope
+              are discussed for each enquiry.
+            </p>
+          </Reveal>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PRODUCT_CATEGORIES.map((product, i) => (
+              <Reveal as="li" key={product.name} delay={i * 70}>
+                <article className="surface-card flex h-full flex-col p-6">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
+                    <product.icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className="font-display mt-5 text-lg font-semibold text-foreground">
+                    {product.name}
+                  </h3>
+                  <Link
+                    to="/contact"
+                    search={{ subject: `Product enquiry — ${product.name}` }}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    Discuss this category
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </article>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

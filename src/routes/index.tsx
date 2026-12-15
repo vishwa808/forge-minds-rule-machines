@@ -225,20 +225,6 @@ function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <CtaPrimary to="/services">View all services</CtaPrimary>
-            <Link
-              to="/chennai-services-faq"
-              className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              Chennai service FAQs
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link
-              to="/tamil-nadu-services-faq"
-              className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              Tamil Nadu service FAQs
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
           </div>
         </div>
       </section>
@@ -327,7 +313,7 @@ function HomePage() {
               discuss a suitable product or digital-service approach.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <CtaPrimary to="/products">Explore products</CtaPrimary>
+              <CtaPrimary to="/services">Browse product categories</CtaPrimary>
               <CtaSecondary to="/contact">Discuss software needs</CtaSecondary>
             </div>
           </Reveal>
@@ -374,7 +360,7 @@ function HomePage() {
               ))}
             </ul>
             <div className="mt-8">
-              <CtaPrimary to="/training">View training programs</CtaPrimary>
+              <CtaPrimary to="/services">Explore learning services</CtaPrimary>
             </div>
           </Reveal>
           <Reveal delay={120}>
