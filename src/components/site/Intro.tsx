@@ -1,23 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import logoMark from "@/assets/logo-mark.webp";
+import { getPerfTier, type PerfTier } from "@/lib/device-tier";
 import { BRAND } from "./site-links";
 
 const SESSION_KEY = "a2-intro-played";
-const EXIT_AT_MS = 1850;
-const DONE_AT_MS = 2350;
+
+const TIER_TIMING: Record<PerfTier, { exitAt: number; doneAt: number }> = {
+  high: { exitAt: 1850, doneAt: 2350 },
+  balanced: { exitAt: 1300, doneAt: 1750 },
+  lite: { exitAt: 520, doneAt: 800 },
+};
 
 /**
- * Royal 4-beat opening sequence (~2.35s total, once per tab session):
- * 1) Champagne-gold (#C9A96E) 1px corner brackets draw in
- * 2) Official logo-mark settles (0.93 -> 1) with a soft diagonal sheen sweep
- * 3) Wordmark + tagline settle (<p>, never <h1>) as progress hairline completes
- * 4) Smooth upward curtain wipe revealing the live Hero beneath
- *
- * Bypasses immediately on prefers-reduced-motion and never hides SSR HTML.
+ * Adaptive Intro:
+ * - high: Royal 4-beat sequence (~2.35s) with gold corner brackets & diagonal sheen sweep
+ * - balanced: Crisp GPU sequence (~1.75s) without sheen sweep
+ * - lite: Ultra-snappy ~0.8s simple opacity fade (bypassed immediately on reduced-motion)
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
+  const [tier, setTier] = useState<PerfTier>("balanced");
   const timers = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -52,10 +55,14 @@ export function Intro() {
       return;
     }
 
+    const currentTier = getPerfTier();
+    setTier(currentTier);
+    const { exitAt, doneAt } = TIER_TIMING[currentTier];
+
     setPhase("play");
     timers.current.push(
-      window.setTimeout(() => setPhase("exit"), EXIT_AT_MS),
-      window.setTimeout(() => finish(true), DONE_AT_MS),
+      window.setTimeout(() => setPhase("exit"), exitAt),
+      window.setTimeout(() => finish(true), doneAt),
     );
 
     return clearTimers;
@@ -72,6 +79,10 @@ export function Intro() {
 
   if (phase === "hidden") return null;
 
+  const isLite = tier === "lite";
+  const isHigh = tier === "high";
+  const { exitAt } = TIER_TIMING[tier];
+
   return (
     <div
       aria-label={`${BRAND.legalName} introduction`}
@@ -81,30 +92,39 @@ export function Intro() {
       style={{
         willChange: "transform, opacity",
         animation:
-          phase === "exit" ? "intro-curtain-up 500ms var(--ease-royal) forwards" : undefined,
+          phase === "exit"
+            ? isLite
+              ? "intro-curtain-up 260ms ease-out forwards"
+              : "intro-curtain-up 480ms var(--ease-royal) forwards"
+            : undefined,
       }}
     >
       {/* Subtle static ambient radial behind emblem */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,oklch(0.71_0.175_153/12%),transparent_55%)]"
-      />
+      {!isLite && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,oklch(0.71_0.175_153/12%),transparent_55%)]"
+        />
+      )}
 
-      {/* Beat 1: Whisper-thin champagne-gold 1px corner brackets */}
+      {/* Corner brackets + emblem + wordmark */}
       <div
         aria-hidden="true"
         className="pointer-events-none relative flex flex-col items-center px-8 py-10 sm:px-14 sm:py-12"
-        style={{ animation: "intro-bracket-in 520ms var(--ease-royal) both" }}
+        style={isLite ? undefined : { animation: "intro-bracket-in 480ms var(--ease-royal) both" }}
       >
         <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-[var(--gold)]/70" />
         <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-[var(--gold)]/70" />
         <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[var(--gold)]/70" />
         <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-[var(--gold)]/70" />
 
-        {/* Beat 2: Official emblem + single diagonal sheen sweep */}
         <div
           className="relative overflow-hidden"
-          style={{ animation: "intro-logo-settle 650ms var(--ease-royal) 140ms both" }}
+          style={
+            isLite
+              ? undefined
+              : { animation: "intro-logo-settle 600ms var(--ease-royal) 120ms both" }
+          }
         >
           <img
             src={logoMark}
@@ -114,23 +134,32 @@ export function Intro() {
             height={93}
             className="h-auto w-[min(48vw,200px)]"
           />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-            style={{ animation: "intro-sheen-sweep 850ms var(--ease-royal) 520ms both" }}
-          />
+          {isHigh && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              style={{ animation: "intro-sheen-sweep 820ms var(--ease-royal) 480ms both" }}
+            />
+          )}
         </div>
 
-        {/* Beat 3: Wordmark & tagline (<p>, never <h1>) */}
         <p
           className="font-display mt-6 text-center text-lg font-bold tracking-[0.2em] text-foreground uppercase sm:text-xl"
-          style={{ animation: "intro-wordmark-in 560ms var(--ease-royal) 480ms both" }}
+          style={
+            isLite
+              ? undefined
+              : { animation: "intro-wordmark-in 500ms var(--ease-royal) 380ms both" }
+          }
         >
           {BRAND.name}
         </p>
         <p
           className="mt-2 text-center text-xs font-semibold tracking-[0.24em] text-[var(--gold)] uppercase"
-          style={{ animation: "intro-wordmark-in 560ms var(--ease-royal) 640ms both" }}
+          style={
+            isLite
+              ? undefined
+              : { animation: "intro-wordmark-in 500ms var(--ease-royal) 520ms both" }
+          }
         >
           {BRAND.tagline}
         </p>
@@ -146,7 +175,7 @@ export function Intro() {
           <div
             className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] to-primary"
             style={{
-              animation: `intro-progress-bar ${EXIT_AT_MS}ms var(--ease-royal) both`,
+              animation: `intro-progress-bar ${exitAt}ms var(--ease-royal) both`,
             }}
           />
         </div>
@@ -157,7 +186,7 @@ export function Intro() {
         type="button"
         onClick={() => finish(true)}
         aria-label="Skip brand introduction"
-        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border/80 bg-card/80 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
+        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border/80 bg-card/85 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
         Skip

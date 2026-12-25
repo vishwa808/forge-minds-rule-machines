@@ -19,6 +19,7 @@ import { Intro } from "@/components/site/Intro";
 import { BackToTop } from "@/components/site/BackToTop";
 import { Toaster } from "@/components/ui/sonner";
 import { absoluteUrl, BRAND } from "@/components/site/site-links";
+import { initPerfTier } from "@/lib/device-tier";
 
 function NotFoundComponent() {
   return (
@@ -124,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-perf="balanced">
       <head>
         <HeadContent />
       </head>
@@ -141,6 +142,8 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const initialPathname = useRef(pathname);
   const [hasNavigated, setHasNavigated] = useState(false);
+
+  useEffect(() => initPerfTier(), []);
 
   useEffect(() => {
     if (pathname !== initialPathname.current) {

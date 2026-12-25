@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { getPerfTier, type PerfTier } from "@/lib/device-tier";
+
 // Shared module-level IntersectionObserver pool to avoid per-element observer overhead.
 const observerCallbacks = new WeakMap<Element, () => void>();
 let sharedObserver: IntersectionObserver | null = null;
@@ -28,6 +30,12 @@ function getSharedObserver(): IntersectionObserver | null {
   return sharedObserver;
 }
 
+function getTierDelay(delay: number, tier: PerfTier): number {
+  if (tier === "lite") return Math.min(Math.round(delay * 0.35), 80);
+  if (tier === "balanced") return Math.min(Math.round(delay * 0.7), 200);
+  return Math.min(delay, 320);
+}
+
 /**
  * Progressive scroll-reveal wrapper using a single shared IntersectionObserver.
  * SSR and above-the-fold elements render immediately at opacity: 1.
@@ -48,6 +56,7 @@ export function Reveal({
   const ref = useRef<HTMLElement | null>(null);
   const [animatePending, setAnimatePending] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [effectiveDelay, setEffectiveDelay] = useState(0);
 
   useEffect(() => {
     if (immediate) return;
@@ -60,6 +69,7 @@ export function Reveal({
     const rect = el.getBoundingClientRect();
     if (rect.top <= window.innerHeight * 0.96) return;
 
+    setEffectiveDelay(getTierDelay(delay, getPerfTier()));
     setAnimatePending(true);
     setVisible(false);
 
@@ -70,9 +80,8 @@ export function Reveal({
       observerCallbacks.delete(el);
       observer.unobserve(el);
     };
-  }, [immediate]);
+  }, [delay, immediate]);
 
-  const cappedDelay = Math.min(delay, 320);
   const Component = Tag as "div";
   const revealCls = animatePending ? `reveal-animate ${visible ? "reveal-visible" : ""}` : "";
 
@@ -82,7 +91,7 @@ export function Reveal({
       className={`min-w-0 ${revealCls} ${className}`}
       style={
         animatePending
-          ? ({ "--reveal-delay": `${cappedDelay}ms` } as React.CSSProperties)
+          ? ({ "--reveal-delay": `${effectiveDelay}ms` } as React.CSSProperties)
           : undefined
       }
     >

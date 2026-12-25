@@ -123,6 +123,7 @@ function ServicesPage() {
                       width={1280}
                       height={960}
                       loading="lazy"
+                      decoding="async"
                       className="media-zoom absolute inset-0 h-full w-full object-cover opacity-75"
                     />
                     <div

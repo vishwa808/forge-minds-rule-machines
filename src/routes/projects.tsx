@@ -124,6 +124,7 @@ function ProjectsPage() {
                       width={1920}
                       height={1280}
                       loading="lazy"
+                      decoding="async"
                       className="media-zoom aspect-[3/2] w-full object-cover"
                     />
                   </div>

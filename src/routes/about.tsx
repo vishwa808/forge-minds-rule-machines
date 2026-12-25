@@ -128,6 +128,7 @@ function AboutPage() {
               width={1280}
               height={960}
               loading="lazy"
+              decoding="async"
               className="glow-emerald aspect-[4/3] w-full rounded-2xl object-cover"
             />
           </Reveal>
@@ -192,6 +193,7 @@ function AboutPage() {
                 width={1024}
                 height={1536}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[2/3] w-full rounded-xl object-cover object-top"
               />
             </figure>

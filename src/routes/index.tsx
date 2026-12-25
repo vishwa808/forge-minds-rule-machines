@@ -291,6 +291,7 @@ function HomePage() {
                 width={1280}
                 height={960}
                 loading="lazy"
+                decoding="async"
                 className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <div
@@ -316,6 +317,7 @@ function HomePage() {
                 width={1280}
                 height={960}
                 loading="lazy"
+                decoding="async"
                 className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <div
@@ -393,6 +395,7 @@ function HomePage() {
                 width={1280}
                 height={960}
                 loading="lazy"
+                decoding="async"
                 className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
               />
             </div>

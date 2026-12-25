@@ -44,6 +44,7 @@ export function Footer() {
               width={112}
               height={52}
               loading="lazy"
+              decoding="async"
               className="h-12 w-auto"
             />
           </Link>
