@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
@@ -32,6 +32,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -45,6 +46,12 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       website: "",
     },
   });
+
+  useEffect(() => {
+    if (defaultSubject) {
+      setValue("subject", defaultSubject);
+    }
+  }, [defaultSubject, setValue]);
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);

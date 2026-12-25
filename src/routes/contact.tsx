@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  Copy,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { Reveal } from "@/components/site/Reveal";
@@ -22,7 +32,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Get a quote, ask about AI, industrial automation, IoT systems, R&D or training batches — contact A Square Innovations in Oddanchatram, Tamil Nadu.",
+          "Get a quote, book a free 20-min discovery call or website audit, or ask about AI, automation, IoT, R&D or training — contact A Square Innovations in Tamil Nadu.",
       },
       {
         property: "og:title",
@@ -90,11 +100,49 @@ function ContactPage() {
       <section className="py-20 sm:py-24" aria-labelledby="contact-form-title">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
+            {/* Compact Discovery Call & Audit Entry Card */}
+            <div className="surface-card mb-6 border-[var(--gold)]/35 p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)]/12 text-[var(--gold)]">
+                  <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-display text-xs font-semibold tracking-[0.16em] text-[var(--gold)] uppercase">
+                    Free 20-Min Discovery Call
+                  </p>
+                  <h2 className="font-display mt-1 text-lg font-bold text-foreground">
+                    Website, Performance &amp; Workflow Audit
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    Not sure where to start? Request a free 20-minute call or site/workflow review
+                    with an engineer — zero obligation.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2.5">
+                    <Link
+                      to="/contact"
+                      search={{ subject: "Free Discovery Call & Audit" }}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--gold)]/45 bg-[var(--gold)]/10 px-3.5 text-xs font-semibold text-[var(--gold)] transition-colors hover:bg-[var(--gold)]/20"
+                    >
+                      Pre-fill audit request
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to="/services"
+                      hash="faq"
+                      className="inline-flex min-h-10 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                    >
+                      Read FAQs
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <h2 id="contact-form-title" className="font-display text-2xl font-bold sm:text-3xl">
-              Direct channels &amp; next steps
+              Direct channels
             </h2>
 
-            <div className="surface-card mt-6 space-y-4 p-5 sm:p-6">
+            <div className="surface-card mt-5 space-y-4 p-5 sm:p-6">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div>
@@ -180,39 +228,27 @@ function ContactPage() {
               </div>
             </div>
 
-            <ol className="mt-8 space-y-6">
+            {/* 3 crisp trust reminders */}
+            <ul className="mt-6 space-y-2.5">
               {[
-                {
-                  step: "01",
-                  title: "You send the form",
-                  text: "Your inquiry is validated and stored securely — nothing is lost in a spam folder.",
-                },
-                {
-                  step: "02",
-                  title: "An engineer reads it",
-                  text: "An engineer from the relevant discipline reviews your requirement, not a sales script.",
-                },
-                {
-                  step: "03",
-                  title: "We reply with specifics",
-                  text: "A practical plan, honest timelines and a clear quote — or a straight answer if we're not the right fit.",
-                },
+                "NDA available on request before sharing proprietary specs",
+                "Full source-code handover upon final milestone completion",
+                "Remote & on-site engagements across Tamil Nadu",
               ].map((item) => (
-                <li key={item.step} className="flex gap-4">
-                  <span className="font-display shrink-0 text-sm font-bold text-primary">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {item.text}
-                    </p>
-                  </div>
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground"
+                >
+                  <ShieldCheck
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
 
-            <p className="mt-8 rounded-xl border border-border bg-card/60 p-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-6 rounded-xl border border-border bg-card/60 p-4 text-xs leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">Privacy:</span> we use your details
               only to respond to this inquiry. See our{" "}
               <Link to="/privacy" className="text-primary underline-offset-4 hover:underline">

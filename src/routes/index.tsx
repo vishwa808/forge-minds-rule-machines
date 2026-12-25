@@ -8,7 +8,12 @@ import trainingImage from "@/assets/training-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
-import { ENGINEERING_PROCESS, SERVICES, TRAINING_TRACKS } from "@/lib/content";
+import {
+  ENGAGEMENT_MODELS,
+  ENGINEERING_PROCESS,
+  SERVICE_PILLARS,
+  TRAINING_TRACKS,
+} from "@/lib/content";
 
 const PAGE_URL = absoluteUrl("/");
 const OG_IMAGE = absoluteUrl("/og-image.jpg");
@@ -170,39 +175,44 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Core Capabilities ---------------- */}
+      {/* ---------------- Core Capabilities (5 IT Pillars) ---------------- */}
       <section className="relative py-20 sm:py-24" aria-labelledby="home-services-title">
         <div className="container-site">
           <Reveal>
             <SectionHeading
-              eyebrow="Core Capabilities"
+              eyebrow="Core Divisions"
               title={
                 <span id="home-services-title">
-                  Intelligent systems, hardware &amp; engineering education
+                  Five IT &amp; engineering pillars under one roof
                 </span>
               }
-              description="Six integrated practice areas aligned with our Udyam registration, built to take projects from lab feasibility to production deployment."
+              description="Software platforms, AI workflow automation, IoT & smart industrial systems, cloud consulting, and technical education — aligned with our Udyam registration."
             />
           </Reveal>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, i) => (
-              <Reveal as="li" key={service.slug} delay={i * 60}>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {SERVICE_PILLARS.map((pillar, i) => (
+              <Reveal
+                as="li"
+                key={pillar.slug}
+                delay={i * 60}
+                className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+              >
                 <Link
                   to="/services"
-                  hash={service.slug}
+                  hash={pillar.slug}
                   className="surface-card card-interactive group flex h-full flex-col p-6"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25 transition-colors group-hover:bg-primary/20">
-                    <service.icon className="h-5 w-5" aria-hidden="true" />
+                    <pillar.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="font-display mt-5 text-lg font-semibold text-foreground">
-                    {service.title}
+                    {pillar.title}
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {service.summary}
+                    {pillar.summary}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                    View scope
+                    Explore pillar
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                       aria-hidden="true"
@@ -403,27 +413,86 @@ function HomePage() {
         </div>
       </section>
 
+      {/* ---------------- Compact Engagement Models ---------------- */}
+      <section
+        className="border-t border-border bg-surface py-16 sm:py-20"
+        aria-labelledby="home-engagement-title"
+      >
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Engagement Models"
+              title={<span id="home-engagement-title">Flexible ways to start</span>}
+              description="Work with us on a fixed-scope build, a monthly maintenance retainer, or an institutional training partnership."
+            />
+          </Reveal>
+          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+            {ENGAGEMENT_MODELS.map((model, i) => (
+              <Reveal as="li" key={model.title} delay={i * 60}>
+                <Link
+                  to="/contact"
+                  search={{ subject: model.subject }}
+                  className="surface-card card-interactive group flex h-full flex-col p-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <model.icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-foreground">
+                      {model.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {model.bestFor}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    {model.ctaLabel}
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ---------------- CTA band ---------------- */}
       <section
-        className="relative overflow-hidden border-t border-border bg-surface py-20"
+        className="relative overflow-hidden border-t border-border py-20"
         aria-labelledby="home-cta-title"
       >
         <div aria-hidden="true" className="absolute inset-0 bg-ambient-glow" />
         <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-40" />
         <div className="container-site relative text-center">
           <Reveal>
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-[var(--gold)] uppercase">
+              Free 20-Min Discovery Call &amp; AI Scope Check
+            </p>
             <h2
               id="home-cta-title"
-              className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+              className="font-display mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
               Have a machine to automate, a system to prototype, or a team to train?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Reach our engineering team in Oddanchatram directly or use the AI Solution Advisor to
-              scope your requirement in seconds.
+              Book a free 20-minute discovery call and website/workflow audit, or use the AI
+              Solution Advisor to scope your requirement in seconds.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <CtaPrimary to="/contact">Get a Quote</CtaPrimary>
+              <Link
+                to="/contact"
+                search={{ subject: "Free Discovery Call & Audit" }}
+                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase hover:bg-emerald-bright"
+              >
+                Book Discovery Call
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
               <CtaSecondary to="/advisor">Launch AI Advisor</CtaSecondary>
             </div>
           </Reveal>

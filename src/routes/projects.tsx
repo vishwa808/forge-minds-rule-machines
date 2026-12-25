@@ -1,34 +1,45 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Cpu } from "lucide-react";
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import prizeDistributionPhotoOne from "@/assets/asi-forge-2026-prize-distribution-01.jpg.asset.json";
 import prizeDistributionPhotoTwo from "@/assets/asi-forge-2026-prize-distribution-02.jpg.asset.json";
 import prizeDistributionPhotoThree from "@/assets/asi-forge-2026-prize-distribution-03.jpg.asset.json";
-import { CtaPrimary, CtaSecondary } from "@/components/site/Cta";
+import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { absoluteUrl } from "@/components/site/site-links";
+import { CASE_STUDIES, type CaseStudy } from "@/lib/content";
 
 const PAGE_URL = absoluteUrl("/projects");
 const OG_IMAGE = absoluteUrl("/og-image.jpg");
 
+type CategoryFilter = "All" | CaseStudy["category"];
+const CATEGORIES: CategoryFilter[] = [
+  "All",
+  "Business Software",
+  "AI & Web",
+  "IoT & R&D",
+  "Events",
+];
+
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "ASI FORGE 2026 Gallery & Projects — A Square Innovations" },
+      { title: "Solution Architectures, Case Studies & Events — A Square Innovations" },
       {
         name: "description",
         content:
-          "Photos from A Square Innovations’ participation in ASI FORGE 2026 at Loyola Institute of Technology & Science, Kanyakumari, including the prize distribution with participants and Principal Dr. J. D. Darwin.",
+          "Explore A Square Innovations solution architectures across business software, AI workflows, IoT systems, and our ASI FORGE 2026 engineering event gallery in Tamil Nadu.",
       },
       {
         property: "og:title",
-        content: "ASI FORGE 2026 Gallery & Projects — A Square Innovations",
+        content: "Solution Architectures, Case Studies & Events — A Square Innovations",
       },
       {
         property: "og:description",
         content:
-          "See moments from ASI FORGE 2026 at Loyola Institute of Technology & Science, Kanyakumari, including the prize distribution with participants and the institute principal.",
+          "Problem-to-architecture engineering breakdowns and photos from ASI FORGE 2026 at Loyola Institute of Technology & Science, Kanyakumari.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
@@ -42,7 +53,7 @@ export const Route = createFileRoute("/projects")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Gallery & Projects — A Square Innovations",
+          name: "Solution Architectures & Events — A Square Innovations",
           url: PAGE_URL,
           breadcrumb: {
             "@type": "BreadcrumbList",
@@ -74,27 +85,160 @@ const ASI_FORGE_PHOTOS = [
 ];
 
 function ProjectsPage() {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
+
+  const filteredStudies =
+    activeCategory === "All"
+      ? CASE_STUDIES
+      : CASE_STUDIES.filter((study) => study.category === activeCategory);
+
   return (
     <main id="main">
       <PageHero
-        eyebrow="Gallery"
+        eyebrow="Gallery & Architectures"
         title={
           <>
-            ASI FORGE 2026, <span className="text-gradient-emerald">Kanyakumari</span>
+            Solution architectures &amp;{" "}
+            <span className="text-gradient-emerald">engineering events</span>
           </>
         }
-        description="A Square Innovations’ participation in ASI FORGE 2026 at Loyola Institute of Technology & Science, with photos from the prize distribution."
+        description="NDA-safe engineering breakdowns across business software, AI workflows, and IoT systems — alongside our completed ASI FORGE 2026 hackathon gallery."
       >
         <CtaPrimary to="/contact">Discuss a project</CtaPrimary>
         <CtaSecondary to="/services">Explore services</CtaSecondary>
       </PageHero>
 
-      <section className="py-16 sm:py-20" aria-labelledby="asi-forge-title">
+      {/* ---------------- Section 1: Solution Architectures & Case Studies ---------------- */}
+      <section className="py-16 sm:py-20" aria-labelledby="architectures-title">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              align="left"
+              eyebrow="Solution Architectures"
+              title={<span id="architectures-title">How we structure real builds</span>}
+              description="Client specifics are kept confidential under NDA; representative architectures show how we approach problem, system design, and stack."
+            />
+          </Reveal>
+
+          {/* Category filter chips (>= 44px tap height) */}
+          <div
+            role="group"
+            aria-label="Filter architectures by category"
+            className="mt-8 flex flex-wrap gap-2.5"
+          >
+            {CATEGORIES.map((category) => {
+              const selected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`inline-flex min-h-11 items-center rounded-xl border px-4 text-sm font-semibold transition-colors active:scale-[0.985] ${
+                    selected
+                      ? "border-primary/60 bg-primary/15 text-primary"
+                      : "border-border bg-card/60 text-muted-foreground hover:border-primary/35 hover:text-foreground"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <ul
+            key={activeCategory}
+            className="page-transition mt-8 grid gap-6 lg:grid-cols-2"
+            aria-live="polite"
+          >
+            {filteredStudies.map((study) => (
+              <li key={study.id}>
+                <article className="surface-card card-interactive flex h-full flex-col p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                      {study.category}
+                    </span>
+                    <span
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase ${
+                        study.status === "published"
+                          ? "border-[var(--gold)]/40 bg-[var(--gold)]/10 text-[var(--gold)]"
+                          : "border-border bg-background/60 text-muted-foreground"
+                      }`}
+                    >
+                      {study.status === "published"
+                        ? "Completed Initiative"
+                        : "Representative Architecture"}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display mt-4 text-xl font-bold text-foreground">
+                    {study.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted-foreground">{study.context}</p>
+
+                  <dl className="mt-5 flex-1 space-y-3 text-sm">
+                    <div>
+                      <dt className="font-display text-xs font-semibold tracking-wider text-primary uppercase">
+                        Problem
+                      </dt>
+                      <dd className="mt-1 leading-relaxed text-muted-foreground">
+                        {study.problem}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-display text-xs font-semibold tracking-wider text-primary uppercase">
+                        Architecture
+                      </dt>
+                      <dd className="mt-1 leading-relaxed text-muted-foreground">
+                        {study.architecture}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-display text-xs font-semibold tracking-wider text-primary uppercase">
+                        Outcome / Status
+                      </dt>
+                      <dd className="mt-1 leading-relaxed text-foreground/90">{study.outcome}</dd>
+                    </div>
+                  </dl>
+
+                  <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-border/60 pt-4">
+                    {study.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5">
+                    <Link
+                      to="/contact"
+                      search={{ subject: `Architecture enquiry — ${study.title}` }}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      Discuss a similar build
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------------- Section 2: Events & Hackathons ---------------- */}
+      <section
+        className="border-t border-border bg-surface py-16 sm:py-20"
+        aria-labelledby="asi-forge-title"
+      >
         <div className="container-site">
           <div className="mb-10 grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-end">
             <div>
               <p className="font-display text-xs font-semibold tracking-[0.22em] text-primary uppercase">
-                Completed event · Kanyakumari
+                Events &amp; Hackathons · Kanyakumari
               </p>
               <h2
                 id="asi-forge-title"
@@ -135,39 +279,22 @@ function ProjectsPage() {
               </Reveal>
             ))}
           </ul>
-
-          <div className="surface-card mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-            <div className="flex items-start gap-4">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
-                <Cpu className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Upcoming R&amp;D &amp; Industrial Case Studies
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Additional automation, IoT telemetry, and lab prototype builds from Oddanchatram
-                  and partner campuses will be published here as documentation clears.
-                </p>
-              </div>
-            </div>
-            <CtaSecondary to="/contact" className="shrink-0">
-              Request a demo
-            </CtaSecondary>
-          </div>
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface py-16">
+      <section className="border-t border-border py-16">
         <div className="container-site flex flex-col items-center gap-5 text-center">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">
             Have a project to discuss?
           </h2>
           <p className="max-w-xl text-muted-foreground">
-            Share your goals and we can discuss a suitable AI, automation, IoT, R&amp;D or learning
-            engagement.
+            Share your goals and we can discuss a suitable AI, software, automation, IoT, or
+            learning engagement.
           </p>
-          <CtaPrimary to="/contact">Start an enquiry</CtaPrimary>
+          <div className="flex flex-wrap justify-center gap-3">
+            <CtaPrimary to="/contact">Start an enquiry</CtaPrimary>
+            <CtaSecondary to="/advisor">Try AI Advisor</CtaSecondary>
+          </div>
         </div>
       </section>
     </main>
