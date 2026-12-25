@@ -68,7 +68,7 @@ export function detectPerfTier(env?: {
 
 export function getPerfTier(): PerfTier {
   if (typeof document === "undefined") return "balanced";
-  const current = document.documentElement.dataset.perf;
+  const current = document.documentElement.dataset["perf"];
   if (current === "high" || current === "balanced" || current === "lite") {
     return current;
   }
@@ -76,7 +76,7 @@ export function getPerfTier(): PerfTier {
 }
 
 /**
- * Sets document.documentElement.dataset.perf once on client hydration and
+ * Sets document.documentElement.dataset["perf"] once on client hydration and
  * updates only if the user toggles OS prefers-reduced-motion.
  */
 export function initPerfTier(): () => void {
@@ -85,7 +85,7 @@ export function initPerfTier(): () => void {
   }
 
   const apply = () => {
-    document.documentElement.dataset.perf = detectPerfTier();
+    document.documentElement.dataset["perf"] = detectPerfTier();
   };
 
   apply();

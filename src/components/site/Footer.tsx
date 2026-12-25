@@ -118,10 +118,10 @@ export function Footer() {
             Direct Contact
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/50 px-3 py-1.5">
+            <li className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/50 py-1 pr-1 pl-3">
               <a
                 href={CONTACT.phoneHref}
-                className="flex min-h-8 min-w-0 items-center gap-2 text-foreground transition-colors hover:text-primary"
+                className="flex min-h-11 min-w-0 items-center gap-2 text-foreground transition-colors hover:text-primary"
               >
                 <Phone className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                 <span className="truncate">{CONTACT.phoneDisplay}</span>
@@ -130,19 +130,19 @@ export function Footer() {
                 type="button"
                 onClick={() => copyValue("phone", CONTACT.phoneDisplay)}
                 aria-label="Copy phone number"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
               >
                 {copied === "phone" ? (
-                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-primary" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
             </li>
-            <li className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/50 px-3 py-1.5">
+            <li className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/50 py-1 pr-1 pl-3">
               <a
                 href={`mailto:${CONTACT.emailGeneral}`}
-                className="flex min-h-8 min-w-0 items-center gap-2 text-foreground transition-colors hover:text-primary"
+                className="flex min-h-11 min-w-0 items-center gap-2 text-foreground transition-colors hover:text-primary"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                 <span className="truncate">{CONTACT.emailGeneral}</span>
@@ -151,12 +151,12 @@ export function Footer() {
                 type="button"
                 onClick={() => copyValue("email", CONTACT.emailGeneral)}
                 aria-label="Copy general email address"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
               >
                 {copied === "email" ? (
-                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-primary" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
             </li>

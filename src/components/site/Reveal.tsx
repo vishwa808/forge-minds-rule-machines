@@ -53,7 +53,7 @@ export function Reveal({
   as?: "div" | "section" | "li" | "article" | "span";
   immediate?: boolean;
 }) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const [animatePending, setAnimatePending] = useState(false);
   const [visible, setVisible] = useState(true);
   const [effectiveDelay, setEffectiveDelay] = useState(0);

@@ -121,7 +121,7 @@ function ContactPage() {
                     <Link
                       to="/contact"
                       search={{ subject: "Free Discovery Call & Audit" }}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--gold)]/45 bg-[var(--gold)]/10 px-3.5 text-xs font-semibold text-[var(--gold)] transition-colors hover:bg-[var(--gold)]/20"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--gold)]/45 bg-[var(--gold)]/10 px-3.5 text-xs font-semibold text-[var(--gold)] transition-colors hover:bg-[var(--gold)]/20"
                     >
                       Pre-fill audit request
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +129,7 @@ function ContactPage() {
                     <Link
                       to="/services"
                       hash="faq"
-                      className="inline-flex min-h-10 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                     >
                       Read FAQs
                     </Link>
@@ -167,7 +167,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => copyValue("phone", CONTACT.phoneDisplay)}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground active:scale-95"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground active:scale-95"
                 >
                   {copied === "phone" ? (
                     <>
@@ -194,7 +194,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => copyValue("email", CONTACT.emailGeneral)}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground active:scale-95"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground active:scale-95"
                 >
                   {copied === "email" ? (
                     <>
