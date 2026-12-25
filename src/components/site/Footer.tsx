@@ -26,7 +26,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative border-t border-border bg-[oklch(0.095_0.014_162)]">
+    <footer className="relative border-t border-border bg-surface">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent"

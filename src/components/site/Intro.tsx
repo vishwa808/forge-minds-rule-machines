@@ -13,7 +13,7 @@ const TIER_TIMING: Record<PerfTier, { exitAt: number; doneAt: number }> = {
 };
 
 /**
- * Adaptive Intro:
+ * Adaptive Intro (Light & Dark theme-aware):
  * - high: Royal 4-beat sequence (~2.35s) with gold corner brackets & diagonal sheen sweep
  * - balanced: Crisp GPU sequence (~1.75s) without sheen sweep
  * - lite: Ultra-snappy ~0.8s simple opacity fade (bypassed immediately on reduced-motion)
@@ -86,7 +86,7 @@ export function Intro() {
   return (
     <div
       aria-label={`${BRAND.legalName} introduction`}
-      className={`fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[oklch(0.085_0.015_162)] ${
+      className={`fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-background ${
         phase === "exit" ? "pointer-events-none" : ""
       }`}
       style={{
@@ -101,10 +101,7 @@ export function Intro() {
     >
       {/* Subtle static ambient radial behind emblem */}
       {!isLite && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,oklch(0.71_0.175_153/12%),transparent_55%)]"
-        />
+        <div aria-hidden="true" className="bg-ambient-glow pointer-events-none absolute inset-0" />
       )}
 
       {/* Corner brackets + emblem + wordmark */}
@@ -171,7 +168,7 @@ export function Intro() {
         className="pointer-events-none absolute inset-x-0 flex justify-center px-8"
         style={{ bottom: "calc(1.75rem + env(safe-area-inset-bottom))" }}
       >
-        <div className="h-[1.5px] w-48 overflow-hidden rounded-full bg-white/10">
+        <div className="h-[1.5px] w-48 overflow-hidden rounded-full bg-border">
           <div
             className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] to-primary"
             style={{
@@ -186,7 +183,7 @@ export function Intro() {
         type="button"
         onClick={() => finish(true)}
         aria-label="Skip brand introduction"
-        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border/80 bg-card/85 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
+        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-card/90 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
         Skip

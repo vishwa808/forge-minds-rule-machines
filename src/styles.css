@@ -2,12 +2,15 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
- * A² Innovations (A Square Innovations) design system.
- * Dark industrial-precision emerald + champagne-gold theme.
- * Strict GPU-composited motion architecture (transform & opacity only).
+ * A² Innovations (A Square Innovations) Design System
+ * Zero-Flash Automatic System Theme (Light & Dark)
+ * Strict 70 / 20 / 10 Color Architecture:
+ *   70% Primary Canvas (--background)
+ *   20% Secondary Surfaces & Borders (--surface-card, --surface-elevated, --border)
+ *   10% Brand Accent (--primary forest emerald + --accent-gold hairlines)
  */
 
 @theme inline {
@@ -20,62 +23,130 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface-card);
+  --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-secondary: var(--surface-elevated);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--surface-elevated);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--surface-elevated);
+  --color-accent-foreground: var(--foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-foreground: #ffffff;
+  --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-emerald-deep: var(--emerald-deep);
   --color-emerald-bright: var(--emerald-bright);
-  --color-gold: var(--gold);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-grid-line: var(--grid-line);
+  --color-gold: var(--accent-gold);
+  --color-surface: var(--surface-elevated);
+  --color-surface-raised: var(--surface-card);
   --font-display: "Space Grotesk", "Manrope", sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
-:root,
-.dark {
+:root {
+  color-scheme: light dark;
   --radius: 0.625rem;
   --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
-  --background: oklch(0.115 0.014 162);
-  --foreground: oklch(0.975 0.004 155);
-  --card: oklch(0.155 0.018 162);
-  --card-foreground: oklch(0.975 0.004 155);
-  --popover: oklch(0.145 0.018 162);
-  --popover-foreground: oklch(0.975 0.004 155);
-  --primary: oklch(0.71 0.175 153);
-  --primary-foreground: oklch(0.11 0.02 162);
-  --secondary: oklch(0.19 0.022 160);
-  --secondary-foreground: oklch(0.92 0.015 155);
-  --muted: oklch(0.19 0.018 160);
-  --muted-foreground: oklch(0.76 0.018 156);
-  --accent: oklch(0.22 0.036 158);
-  --accent-foreground: oklch(0.96 0.015 155);
-  --destructive: oklch(0.6 0.2 25);
-  --destructive-foreground: oklch(0.98 0.002 155);
-  --border: oklch(0.71 0.175 153 / 15%);
-  --input: oklch(0.71 0.175 153 / 20%);
-  --ring: oklch(0.71 0.175 153 / 65%);
-  --emerald-deep: oklch(0.54 0.125 158);
-  --emerald-bright: oklch(0.79 0.19 153);
-  --gold: #c9a96e;
-  --surface: oklch(0.14 0.016 162);
-  --surface-raised: oklch(0.18 0.022 161);
-  --grid-line: oklch(0.71 0.175 153 / 6%);
+
+  /* Light Mode (Default — Sunlight & Projector Optimized) */
+  --background: #f7f8f7;
+  --surface-card: #ffffff;
+  --surface-elevated: #eef1ef;
+  --surface-header: rgba(247, 248, 247, 0.88);
+  --surface-header-lite: #f7f8f7;
+  --surface-drawer: rgba(247, 248, 247, 0.96);
+  --surface-drawer-lite: #f7f8f7;
+  --border: rgba(11, 26, 20, 0.12);
+  --input: rgba(11, 26, 20, 0.18);
+
+  --foreground: #101a16;
+  --muted-foreground: #465650;
+
+  --primary: #065f46;
+  --primary-foreground: #ffffff;
+  --emerald-bright: #047857;
+  --ring: rgba(6, 95, 70, 0.45);
+  --accent-gold: #9a7b45;
+  --gold: var(--accent-gold);
+
+  --destructive: #b42318;
+  --warning: #9a6700;
+  --info: #175cd3;
+
+  --grid-line: rgba(6, 95, 70, 0.045);
+  --ambient-glow: radial-gradient(
+    ellipse 60% 45% at 72% 8%,
+    rgba(6, 95, 70, 0.055),
+    transparent 70%
+  );
+  --text-gradient: linear-gradient(105deg, #101a16 10%, #065f46 58%, #044e3a 100%);
+  --shadow-card: 0 1px 2px rgba(11, 26, 20, 0.05), 0 10px 28px -18px rgba(11, 26, 20, 0.12);
+  --shadow-header: 0 8px 24px -16px rgba(11, 26, 20, 0.14);
+
+  /* Fixed Theme-Independent Media Scrim Tokens (for text over photographs) */
+  --media-scrim: linear-gradient(
+    180deg,
+    rgba(6, 11, 9, 0.84) 0%,
+    rgba(6, 11, 9, 0.68) 52%,
+    rgba(6, 11, 9, 0.92) 100%
+  );
+  --media-scrim-card: linear-gradient(
+    180deg,
+    rgba(6, 11, 9, 0.18) 0%,
+    rgba(6, 11, 9, 0.78) 100%
+  );
+  --media-text: #f4f6f5;
+  --media-muted: #c6d1cc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #060b09;
+    --surface-card: #0d1512;
+    --surface-elevated: #131f1a;
+    --surface-header: rgba(6, 11, 9, 0.86);
+    --surface-header-lite: #060b09;
+    --surface-drawer: rgba(6, 11, 9, 0.96);
+    --surface-drawer-lite: #060b09;
+    --border: rgba(230, 238, 234, 0.12);
+    --input: rgba(230, 238, 234, 0.18);
+
+    --foreground: #f4f6f5;
+    --muted-foreground: #b4c0ba;
+
+    --primary: oklch(0.72 0.19 152);
+    --primary-foreground: #06130e;
+    --emerald-bright: oklch(0.79 0.19 152);
+    --ring: oklch(0.72 0.19 152 / 55%);
+    --accent-gold: #c9a96e;
+    --gold: var(--accent-gold);
+
+    --destructive: #e06c75;
+    --warning: #d9a64e;
+    --info: #64b5f6;
+
+    --grid-line: rgba(230, 238, 234, 0.045);
+    --ambient-glow:
+      radial-gradient(ellipse 60% 45% at 72% 8%, oklch(0.72 0.19 152 / 9%), transparent 70%),
+      radial-gradient(ellipse 48% 38% at 12% 82%, oklch(0.54 0.125 158 / 7%), transparent 70%);
+    --text-gradient: linear-gradient(
+      105deg,
+      #f4f6f5 15%,
+      oklch(0.78 0.19 152) 62%,
+      #10b981 98%
+    );
+    --shadow-card:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+      0 12px 32px -18px rgba(0, 0, 0, 0.65);
+    --shadow-header: 0 8px 30px -18px rgba(0, 0, 0, 0.8);
+  }
 }
 
 @layer base {
@@ -97,7 +168,7 @@
   }
 
   ::selection {
-    background: oklch(0.71 0.175 153 / 32%);
+    background: color-mix(in srgb, var(--primary) 26%, transparent);
     color: var(--color-foreground);
   }
 
@@ -137,43 +208,34 @@
 }
 
 @utility text-gradient-emerald {
-  background: linear-gradient(
-    105deg,
-    oklch(0.98 0.004 155) 15%,
-    oklch(0.8 0.19 153) 62%,
-    oklch(0.58 0.13 158) 98%
-  );
+  background: var(--text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility surface-card {
-  background: linear-gradient(165deg, oklch(0.175 0.02 162 / 94%), oklch(0.135 0.016 163 / 98%));
-  border: 1px solid oklch(0.71 0.175 153 / 15%);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow:
-    inset 0 1px 0 0 oklch(1 0 0 / 4%),
-    0 12px 32px -18px oklch(0 0 0 / 60%);
+  box-shadow: var(--shadow-card);
 }
 
 @utility glow-emerald {
   box-shadow:
-    0 0 0 1px oklch(0.71 0.175 153 / 22%),
-    0 16px 40px -20px oklch(0.71 0.175 153 / 28%);
+    0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent),
+    var(--shadow-card);
 }
 
 @utility bg-grid {
   background-image:
-    linear-gradient(oklch(0.71 0.175 153 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.71 0.175 153 / 5%) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 @utility bg-ambient-glow {
-  background:
-    radial-gradient(ellipse 60% 45% at 72% 8%, oklch(0.71 0.175 153 / 10%), transparent 70%),
-    radial-gradient(ellipse 48% 38% at 12% 82%, oklch(0.54 0.125 158 / 8%), transparent 70%);
+  background: var(--ambient-glow);
 }
 
 /* ---------- GPU-composited card, media & button micro-interactions ---------- */
@@ -209,7 +271,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card-interactive:hover {
     transform: translateY(-2px);
-    border-color: oklch(0.71 0.175 153 / 42%);
+    border-color: color-mix(in srgb, var(--primary) 42%, transparent);
   }
 
   .group:hover .media-zoom {
@@ -221,7 +283,7 @@
     position: absolute;
     inset: 0;
     transform: translateX(-120%) skewX(-18deg);
-    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 16%), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
     transition: transform 560ms var(--ease-royal);
     pointer-events: none;
   }
@@ -276,15 +338,15 @@
 }
 
 :root[data-perf="lite"] header {
-  background-color: oklch(0.115 0.014 162 / 98%) !important;
+  background-color: var(--surface-header-lite) !important;
 }
 
 :root[data-perf="lite"] #mobile-menu {
-  background-color: oklch(0.115 0.014 162 / 99%) !important;
+  background-color: var(--surface-drawer-lite) !important;
 }
 
 :root[data-perf="lite"] .surface-card {
-  background: oklch(0.155 0.018 162);
+  background: var(--surface-card);
 }
 
 :root[data-perf="lite"] .btn-sheen::after {

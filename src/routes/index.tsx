@@ -128,7 +128,7 @@ function HomePage() {
   return (
     <main id="main">
       {/* ---------------- Hero ---------------- */}
-      <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden border-b border-border">
+      <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden border-b border-border bg-[#060B09]">
         <img
           src={heroImage}
           alt="Robotic arms working in an emerald-lit automated industrial line"
@@ -139,35 +139,46 @@ function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/75 to-background"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_75%_35%,oklch(0.71_0.175_153/12%),transparent_70%)]"
+          className="absolute inset-0"
+          style={{ background: "var(--media-scrim)" }}
         />
         <div className="container-site relative py-16 sm:py-24">
           <Reveal immediate>
-            <p className="font-display inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+            <p className="font-display inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#060B09]/70 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
               <Cpu className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               AI · Automation · IoT · Oddanchatram, Tamil Nadu
             </p>
-            <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.06] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              <span className="text-gradient-emerald">Forge the Mind.</span>
+            <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.06] font-bold tracking-tight text-balance text-[var(--media-text)] sm:text-5xl lg:text-6xl">
+              <span className="text-[#34D399]">Forge the Mind.</span>
               <br />
-              <span className="text-foreground">Rule the Machine.</span>
+              <span>Rule the Machine.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--media-muted)] sm:text-lg">
               {BRAND.legalName} ({BRAND.name}) engineers AI systems, industrial automation, IoT
               telemetry, R&amp;D prototypes, and practical technical education — based in
               Oddanchatram and operating virtually with remote and on-site engagements across Tamil
               Nadu.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <CtaPrimary to="/services">Explore Capabilities</CtaPrimary>
-              <CtaSecondary to="/advisor">Try AI Solution Advisor</CtaSecondary>
+              <Link
+                to="/services"
+                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#065F46] px-6 font-display text-sm font-semibold tracking-[0.1em] text-white uppercase hover:bg-[#047857]"
+              >
+                Explore Capabilities
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                to="/advisor"
+                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#F4F6F5]/30 bg-[#060B09]/60 px-6 font-display text-sm font-semibold tracking-[0.1em] text-[var(--media-text)] uppercase hover:border-[#F4F6F5]/55 hover:bg-[#060B09]/80"
+              >
+                Try AI Solution Advisor
+              </Link>
             </div>
-            <p className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <p className="mt-8 inline-flex items-center gap-2 text-xs text-[var(--media-muted)]">
+              <MapPin className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
               Serving Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai &amp; all of
               Tamil Nadu
             </p>

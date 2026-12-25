@@ -29,7 +29,7 @@ export function BackToTop() {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed right-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/35 bg-card/90 text-primary shadow-[0_8px_24px_-10px_oklch(0_0_0/75%)] transition-all duration-300 ease-[var(--ease-royal)] active:scale-95 sm:right-6 ${
+      className={`fixed right-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/35 bg-card/95 text-primary shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-royal)] active:scale-95 sm:right-6 ${
         visible
           ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-2 scale-90 opacity-0"

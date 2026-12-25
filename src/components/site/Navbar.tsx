@@ -84,8 +84,8 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-border bg-background/92 shadow-[0_8px_30px_-18px_oklch(0_0_0/80%)] backdrop-blur-sm md:backdrop-blur-md"
-            : "border-transparent bg-background/75 backdrop-blur-sm"
+            ? "border-border bg-[var(--surface-header)] shadow-[var(--shadow-header)] backdrop-blur-sm md:backdrop-blur-md"
+            : "border-transparent bg-[var(--surface-header)] backdrop-blur-sm"
         }`}
       >
         <nav
@@ -180,7 +180,7 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        className={`fixed inset-0 top-16 z-50 flex h-[calc(100dvh-4rem)] flex-col border-t border-border bg-background/97 backdrop-blur-sm transition-all duration-300 ease-[var(--ease-royal)] sm:top-[4.5rem] sm:h-[calc(100dvh-4.5rem)] lg:hidden ${
+        className={`fixed inset-0 top-16 z-50 flex h-[calc(100dvh-4rem)] flex-col border-t border-border bg-[var(--surface-drawer)] backdrop-blur-sm transition-all duration-300 ease-[var(--ease-royal)] sm:top-[4.5rem] sm:h-[calc(100dvh-4.5rem)] lg:hidden ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"

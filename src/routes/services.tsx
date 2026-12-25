@@ -158,16 +158,17 @@ function ServicesPage() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent"
+                        className="absolute inset-0"
+                        style={{ background: "var(--media-scrim-card)" }}
                       />
-                      <span className="absolute top-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-background/80 text-primary ring-1 ring-inset ring-primary/30 backdrop-blur-sm">
+                      <span className="absolute top-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-card/90 text-primary ring-1 ring-inset ring-border">
                         <pillar.icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div className="absolute right-4 bottom-3 flex flex-wrap gap-1.5">
                         {pillar.registrationCodes.map((code) => (
                           <span
                             key={code}
-                            className="rounded-md border border-border/80 bg-background/80 px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums"
+                            className="rounded-md border border-border bg-card/90 px-2 py-0.5 text-[11px] font-medium text-foreground tabular-nums"
                           >
                             NIC {code}
                           </span>

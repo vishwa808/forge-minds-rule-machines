@@ -105,6 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
       { name: "geo.region", content: "IN-TN" },
       { name: "geo.placename", content: "Oddanchatram, Dindigul, Tamil Nadu" },
+      { name: "theme-color", content: "#F7F8F7", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#060B09", media: "(prefers-color-scheme: dark)" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

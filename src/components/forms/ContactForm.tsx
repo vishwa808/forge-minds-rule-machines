@@ -10,11 +10,7 @@ import { useServerFn } from "@tanstack/react-start";
 function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
-    <p
-      role="alert"
-      className="field-error-enter mt-1.5 text-xs text-destructive-foreground/90"
-      style={{ color: "oklch(0.75 0.14 25)" }}
-    >
+    <p role="alert" className="field-error-enter mt-1.5 text-xs font-medium text-destructive">
       {message}
     </p>
   );
@@ -240,8 +236,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       {serverError && (
         <p
           role="alert"
-          className="rounded-lg border px-4 py-3 text-sm"
-          style={{ borderColor: "oklch(0.6 0.2 25 / 45%)", background: "oklch(0.6 0.2 25 / 10%)" }}
+          className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           {serverError}
         </p>
