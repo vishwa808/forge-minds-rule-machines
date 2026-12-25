@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.webp";
-import { NAV_LINKS } from "./site-links";
+import { BRAND, CONTACT, getWhatsAppHref, NAV_LINKS } from "./site-links";
 
 function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
@@ -15,19 +15,53 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
+  // Single passive scroll listener throttled with rAF for GPU scaleX progress bar + header border.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    let rafId = 0;
 
-  // Close the mobile menu on navigation and lock body scroll while open.
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+
+      const bar = progressBarRef.current;
+      if (bar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        bar.style.transform = `scaleX(${progress})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  // Close the mobile menu on navigation.
   useEffect(() => setOpen(false), [pathname]);
 
+  // Lock body scroll and manage focus when mobile drawer opens/closes.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      const raf = requestAnimationFrame(() => firstMobileLinkRef.current?.focus());
+      return () => {
+        cancelAnimationFrame(raf);
+        document.body.style.overflow = "";
+      };
+    }
     return () => {
       document.body.style.overflow = "";
     };
@@ -50,8 +84,8 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-border bg-background/85 shadow-[0_8px_32px_-16px_oklch(0.72_0.19_152/25%)] backdrop-blur-md"
-            : "border-transparent bg-background/60 backdrop-blur-sm"
+            ? "border-border bg-background/92 shadow-[0_8px_30px_-18px_oklch(0_0_0/80%)] backdrop-blur-sm md:backdrop-blur-md"
+            : "border-transparent bg-background/75 backdrop-blur-sm"
         }`}
       >
         <nav
@@ -61,16 +95,16 @@ export function Navbar() {
           <Link
             to="/"
             className="flex min-w-0 items-center gap-3 rounded-md"
-            aria-label="A² Innovations — home"
+            aria-label={`${BRAND.legalName} — home`}
           >
             <img
               src={logoMark}
-              alt="A² Innovations logo"
+              alt={`${BRAND.legalName} logo`}
               width={56}
               height={26}
               className="h-7 w-auto shrink-0 sm:h-8"
             />
-            <span className="font-display truncate text-sm font-semibold tracking-[0.18em] text-foreground sm:text-base">
+            <span className="font-display truncate text-sm font-semibold tracking-[0.16em] text-foreground sm:text-base">
               A² INNOVATIONS
             </span>
           </Link>
@@ -82,7 +116,7 @@ export function Navbar() {
                   <Link
                     to={link.to}
                     aria-current={isActive(pathname, link.to) ? "page" : undefined}
-                    className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                       isActive(pathname, link.to)
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground"
@@ -90,8 +124,8 @@ export function Navbar() {
                   >
                     {link.label}
                     <span
-                      aria-hidden
-                      className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-300 ${
+                      aria-hidden="true"
+                      className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-gradient-to-r from-[var(--gold)] to-primary transition-transform duration-300 ${
                         isActive(pathname, link.to) ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -103,7 +137,7 @@ export function Navbar() {
             <Link
               to="/contact"
               search={{}}
-              className="hidden rounded-lg bg-primary/10 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 transition-all hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
+              className="btn-sheen hidden rounded-lg bg-primary/12 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
             >
               Get a Quote
             </Link>
@@ -115,55 +149,121 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-accent lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground ring-1 ring-inset ring-border transition-colors active:scale-[0.96] lg:hidden"
             >
               {open ? (
-                <X className="h-5 w-5" aria-hidden />
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
         </nav>
+
+        {/* GPU scaleX scroll progress hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px]"
+        >
+          <div
+            ref={progressBarRef}
+            className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] via-primary to-emerald-bright"
+            style={{ transform: "scaleX(0)", willChange: "transform" }}
+          />
+        </div>
       </header>
 
-      {/* Mobile menu — rendered outside the header so its fixed positioning
-          isn't trapped by the header's backdrop-filter containing block */}
+      {/* Full-viewport mobile navigation drawer with fixed thumb-zone contact bar */}
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-border bg-background/97 backdrop-blur-lg lg:hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+        className={`fixed inset-0 top-16 z-50 flex h-[calc(100dvh-4rem)] flex-col border-t border-border bg-background/97 backdrop-blur-sm transition-all duration-300 ease-[var(--ease-royal)] sm:top-[4.5rem] sm:h-[calc(100dvh-4.5rem)] lg:hidden ${
+          open
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
       >
-        <ul className="container-site flex flex-col py-4">
+        <ul className="container-site flex-1 overflow-y-auto py-4">
           {NAV_LINKS.map((link, i) => (
-            <li key={link.to}>
+            <li
+              key={link.to}
+              className="transition-all duration-300 ease-[var(--ease-royal)]"
+              style={{
+                transitionDelay: open ? `${Math.min(i * 35, 210)}ms` : "0ms",
+                opacity: open ? 1 : 0,
+                transform: open ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
+              }}
+            >
               <Link
+                ref={i === 0 ? firstMobileLinkRef : undefined}
                 to={link.to}
+                tabIndex={open ? 0 : -1}
                 aria-current={isActive(pathname, link.to) ? "page" : undefined}
-                className={`flex min-h-14 items-center justify-between border-b border-border/60 px-2 text-base font-medium transition-colors ${
+                className={`flex min-h-13 items-center justify-between border-b border-border/60 px-2 text-base font-medium transition-colors active:scale-[0.99] ${
                   isActive(pathname, link.to)
                     ? "text-primary"
                     : "text-foreground/90 hover:text-primary"
                 }`}
-                style={{ transitionDelay: `${i * 15}ms` }}
               >
                 {link.label}
-                <span aria-hidden className="text-primary/50">
+                <span aria-hidden="true" className="text-primary/60">
                   →
                 </span>
               </Link>
             </li>
           ))}
-          <li className="pt-6 pb-8">
+          <li className="pt-5 pb-4">
             <Link
               to="/contact"
               search={{}}
-              className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.12em] text-primary-foreground uppercase transition-colors hover:bg-primary/90"
+              tabIndex={open ? 0 : -1}
+              className="btn-sheen flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.12em] text-primary-foreground uppercase"
             >
               Get a Quote
             </Link>
           </li>
         </ul>
+
+        {/* Fixed thumb-zone contact bar: Call, WhatsApp, Email */}
+        <div
+          className="border-t border-border bg-surface/95 px-4 py-3"
+          style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+        >
+          <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
+            <a
+              href={CONTACT.phoneHref}
+              tabIndex={open ? 0 : -1}
+              aria-label={`Call ${CONTACT.phoneDisplay}`}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-border bg-card/70 px-2 text-xs font-semibold text-foreground transition-colors active:scale-[0.97]"
+            >
+              <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+              Call
+            </a>
+            <a
+              href={getWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={open ? 0 : -1}
+              aria-label="Message A Square Innovations on WhatsApp"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-2 text-xs font-semibold text-primary transition-colors active:scale-[0.97]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp
+            </a>
+            <a
+              href={`mailto:${CONTACT.emailGeneral}`}
+              tabIndex={open ? 0 : -1}
+              aria-label={`Email ${CONTACT.emailGeneral}`}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-border bg-card/70 px-2 text-xs font-semibold text-foreground transition-colors active:scale-[0.97]"
+            >
+              <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+              Email
+            </a>
+          </div>
+        </div>
       </div>
     </>
   );

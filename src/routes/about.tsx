@@ -6,27 +6,54 @@ import labImage from "@/assets/projects-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
+import { absoluteUrl, BRAND } from "@/components/site/site-links";
 import { ENGAGEMENT_MODES } from "@/lib/content";
+
+const PAGE_URL = absoluteUrl("/about");
+const OG_IMAGE = absoluteUrl("/og-image.jpg");
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — A² Innovations" },
+      { title: "About A Square Innovations — Oddanchatram, Tamil Nadu" },
       {
         name: "description",
         content:
-          "A² Innovations is an engineering company working across industrial automation, embedded systems, IoT, software and hands-on technical education. Learn about our mission, vision and values.",
+          "A Square Innovations (A² Innovations) in Oddanchatram, Tamil Nadu engineers AI, industrial automation, IoT, smart industrial systems, R&D and hands-on technical education.",
       },
-      { property: "og:title", content: "About Us — A² Innovations" },
+      {
+        property: "og:title",
+        content: "About A Square Innovations — Oddanchatram, Tamil Nadu",
+      },
       {
         property: "og:description",
         content:
-          "Practical innovation, engineering craft and technical education — the story behind A² Innovations.",
+          "Practical innovation, engineering craft and technical education — the story behind A Square Innovations.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About A Square Innovations",
+          url: PAGE_URL,
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "About", item: PAGE_URL },
+            ],
+          },
+        }),
+      },
+    ],
   }),
   component: AboutPage,
 });
@@ -64,7 +91,7 @@ function AboutPage() {
             Engineering that <span className="text-gradient-emerald">thinks</span> — and teaches
           </>
         }
-        description="A² Innovations exists at the intersection of two things we care about deeply: building technology that industry actually uses, and passing the craft on to the next generation of engineers."
+        description={`${BRAND.legalName} (${BRAND.name}) exists at the intersection of two commitments: building intelligent industrial systems that work in the field, and passing the craft on to the next generation of engineers across Tamil Nadu.`}
       >
         <CtaPrimary to="/services">What we do</CtaPrimary>
         <CtaSecondary to="/contact">Talk to us</CtaSecondary>
@@ -81,10 +108,11 @@ function AboutPage() {
               Who we are
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              A² Innovations is a technology and engineering company delivering industrial
-              automation, control systems, embedded electronics, IoT devices and custom software.
-              Alongside client work, we run structured training programs that take students and
-              technicians from fundamentals to industry-ready practice.
+              {BRAND.baseRegion.display} ({BRAND.baseRegion.operatingModel}), {BRAND.legalName}{" "}
+              delivers AI workflows, industrial automation, control systems, embedded electronics,
+              IoT monitoring, and custom software. Alongside client work, we run structured training
+              programs that take students and technicians from fundamentals to industry-ready
+              practice.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               The name says it: <strong className="text-foreground">A²</strong> — the square of
@@ -93,10 +121,10 @@ function AboutPage() {
               a lesson in what good engineering looks like.
             </p>
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={100}>
             <img
               src={labImage}
-              alt="Engineering lab with prototype workbenches and robotic equipment in emerald lighting"
+              alt="Engineering lab with prototype workbenches and robotic equipment"
               width={1280}
               height={960}
               loading="lazy"
@@ -120,9 +148,9 @@ function AboutPage() {
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <article className="surface-card glow-emerald h-full p-8">
+              <article className="surface-card card-interactive glow-emerald h-full p-8">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
-                  <Compass className="h-5 w-5" aria-hidden />
+                  <Compass className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-display mt-5 text-xl font-semibold text-foreground">
                   Our Mission
@@ -134,10 +162,10 @@ function AboutPage() {
                 </p>
               </article>
             </Reveal>
-            <Reveal delay={100}>
-              <article className="surface-card glow-emerald h-full p-8">
+            <Reveal delay={90}>
+              <article className="surface-card card-interactive glow-emerald h-full p-8">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
-                  <Eye className="h-5 w-5" aria-hidden />
+                  <Eye className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-display mt-5 text-xl font-semibold text-foreground">
                   Our Vision
@@ -160,7 +188,7 @@ function AboutPage() {
             <figure className="surface-card glow-emerald mx-auto max-w-sm overflow-hidden rounded-2xl p-2.5">
               <img
                 src={founderImage.url}
-                alt="Vishwa M, Founder and Director of A² Innovations"
+                alt={`${BRAND.founder.name}, ${BRAND.founder.role} of ${BRAND.legalName}`}
                 width={1024}
                 height={1536}
                 loading="lazy"
@@ -168,8 +196,8 @@ function AboutPage() {
               />
             </figure>
           </Reveal>
-          <Reveal delay={120}>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+          <Reveal delay={100}>
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
               Leadership
             </p>
             <h2
@@ -178,17 +206,19 @@ function AboutPage() {
             >
               The mind behind <span className="text-gradient-emerald">the machine</span>.
             </h2>
-            <p className="mt-8 inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="mt-8 inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
               Founder protocol
             </p>
-            <h3 className="font-display mt-6 text-2xl font-semibold text-foreground">Vishwa M</h3>
-            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Founder &amp; Director
+            <h3 className="font-display mt-6 text-2xl font-semibold text-foreground">
+              {BRAND.founder.name}
+            </h3>
+            <p className="mt-1 text-sm font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+              {BRAND.founder.role}
             </p>
             <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
               A dedicated technologist and strategic planner driven by a commitment to excellence.
-              Vishwa founded <strong className="text-foreground">A² Innovations</strong> to
-              architect reliable corporate tech solutions while empowering the next generation of IT
+              Vishwa founded <strong className="text-foreground">{BRAND.name}</strong> to architect
+              reliable corporate tech solutions while empowering the next generation of IT
               professionals.
             </p>
           </Reveal>
@@ -206,10 +236,10 @@ function AboutPage() {
           </Reveal>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2">
             {VALUES.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 70}>
-                <article className="surface-card flex h-full gap-4 p-6">
+              <Reveal as="li" key={v.title} delay={i * 60}>
+                <article className="surface-card card-interactive flex h-full gap-4 p-6">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <v.icon className="h-5 w-5" aria-hidden />
+                    <v.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="font-display font-semibold text-foreground">{v.title}</h3>
@@ -236,10 +266,10 @@ function AboutPage() {
           </Reveal>
           <ul className="mt-12 grid gap-5 lg:grid-cols-3">
             {ENGAGEMENT_MODES.map((mode, i) => (
-              <Reveal as="li" key={mode.title} delay={i * 80}>
-                <article className="surface-card h-full p-6 text-center">
+              <Reveal as="li" key={mode.title} delay={i * 70}>
+                <article className="surface-card card-interactive h-full p-6 text-center">
                   <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25">
-                    <mode.icon className="h-6 w-6" aria-hidden />
+                    <mode.icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h3 className="font-display mt-4 font-semibold text-foreground">{mode.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{mode.text}</p>

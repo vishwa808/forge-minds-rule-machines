@@ -1,44 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import logoMark from "@/assets/logo-mark.webp";
+import { BRAND } from "./site-links";
 
 const SESSION_KEY = "a2-intro-played";
+const EXIT_AT_MS = 1850;
+const DONE_AT_MS = 2350;
 
-type Phase = "hidden" | "energy" | "logo" | "brand" | "exit";
-
-const TIMELINE: Array<[Phase, number]> = [
-  ["energy", 0],
-  ["logo", 1200],
-  ["brand", 3000],
-  ["exit", 4900],
-];
-
-const TOTAL_MS = 6000;
-
-/** Deterministic pseudo-random particle field (stable between SSR and client). */
-const PARTICLES = Array.from({ length: 26 }, (_, i) => {
-  const r = (n: number) => {
-    const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
-    return x - Math.floor(x);
-  };
-  return {
-    left: 4 + r(1) * 92,
-    top: 8 + r(2) * 84,
-    size: 1.5 + r(3) * 3,
-    dx: (r(4) - 0.5) * 90,
-    dy: -30 - r(5) * 70,
-    delay: r(6) * 2.2,
-    duration: 2.6 + r(7) * 2.4,
-    opacity: 0.25 + r(8) * 0.55,
-  };
-});
-
+/**
+ * Royal 4-beat opening sequence (~2.35s total, once per tab session):
+ * 1) Champagne-gold (#C9A96E) 1px corner brackets draw in
+ * 2) Official logo-mark settles (0.93 -> 1) with a soft diagonal sheen sweep
+ * 3) Wordmark + tagline settle (<p>, never <h1>) as progress hairline completes
+ * 4) Smooth upward curtain wipe revealing the live Hero beneath
+ *
+ * Bypasses immediately on prefers-reduced-motion and never hides SSR HTML.
+ */
 export function Intro() {
-  const [phase, setPhase] = useState<Phase>("hidden");
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
   const timers = useRef<number[]>([]);
-  const playedRef = useRef(false);
 
   const clearTimers = useCallback(() => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -46,14 +26,13 @@ export function Intro() {
   }, []);
 
   const finish = useCallback(
-    (markPlayed: boolean) => {
+    (markPlayed = true) => {
       clearTimers();
-      if (markPlayed && !playedRef.current) {
-        playedRef.current = true;
+      if (markPlayed) {
         try {
           sessionStorage.setItem(SESSION_KEY, "1");
         } catch {
-          /* storage unavailable — intro simply replays next visit */
+          /* storage unavailable */
         }
       }
       setPhase("hidden");
@@ -62,187 +41,126 @@ export function Intro() {
   );
 
   useEffect(() => {
-    let played = false;
     try {
-      played = sessionStorage.getItem(SESSION_KEY) === "1";
+      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
     } catch {
-      played = false;
+      /* continue */
     }
-    if (played) return;
 
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const reduced = media.matches;
-    setReducedMotion(reduced);
-
-    if (reduced) {
-      // Near-instant transition: brief static brand moment, no animation.
-      setPhase("brand");
-      timers.current.push(window.setTimeout(() => finish(true), 1400));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish(true);
       return;
     }
 
-    setPhase("energy");
-    for (const [p, at] of TIMELINE.slice(1)) {
-      timers.current.push(
-        window.setTimeout(() => {
-          setPhase(p);
-          if (p === "exit") {
-            timers.current.push(window.setTimeout(() => finish(true), 1100));
-          }
-        }, at),
-      );
-    }
+    setPhase("play");
+    timers.current.push(
+      window.setTimeout(() => setPhase("exit"), EXIT_AT_MS),
+      window.setTimeout(() => finish(true), DONE_AT_MS),
+    );
 
     return clearTimers;
-  }, [finish, clearTimers]);
+  }, [clearTimers, finish]);
+
+  useEffect(() => {
+    if (phase === "hidden") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") finish(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [finish, phase]);
 
   if (phase === "hidden") return null;
 
-  const showLogo = phase === "logo" || phase === "brand" || phase === "exit";
-  const showBrandText = phase === "brand" || phase === "exit";
-
   return (
     <div
-      role="dialog"
-      aria-label="A² Innovations brand introduction"
-      aria-modal="false"
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[oklch(0.09_0.02_165)]"
+      aria-label={`${BRAND.legalName} introduction`}
+      className={`fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[oklch(0.085_0.015_162)] ${
+        phase === "exit" ? "pointer-events-none" : ""
+      }`}
       style={{
+        willChange: "transform, opacity",
         animation:
-          phase === "exit"
-            ? "intro-exit 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards"
-            : reducedMotion
-              ? "intro-fade-out 0.5s ease 0.9s forwards"
-              : undefined,
-        pointerEvents: phase === "exit" ? "none" : undefined,
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") finish(true);
+          phase === "exit" ? "intro-curtain-up 500ms var(--ease-royal) forwards" : undefined,
       }}
     >
-      {/* Energy awakening: particles + pulse + fine lines */}
-      {(phase === "energy" || phase === "logo" || phase === "brand") && !reducedMotion && (
-        <div aria-hidden className="absolute inset-0">
-          <div
-            className="absolute top-1/2 left-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, oklch(0.72 0.19 152 / 22%) 0%, oklch(0.58 0.13 160 / 8%) 45%, transparent 70%)",
-              animation: "intro-pulse 2.6s ease-in-out infinite",
-            }}
+      {/* Subtle static ambient radial behind emblem */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,oklch(0.71_0.175_153/12%),transparent_55%)]"
+      />
+
+      {/* Beat 1: Whisper-thin champagne-gold 1px corner brackets */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative flex flex-col items-center px-8 py-10 sm:px-14 sm:py-12"
+        style={{ animation: "intro-bracket-in 520ms var(--ease-royal) both" }}
+      >
+        <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-[var(--gold)]/70" />
+        <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-[var(--gold)]/70" />
+        <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[var(--gold)]/70" />
+        <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-[var(--gold)]/70" />
+
+        {/* Beat 2: Official emblem + single diagonal sheen sweep */}
+        <div
+          className="relative overflow-hidden"
+          style={{ animation: "intro-logo-settle 650ms var(--ease-royal) 140ms both" }}
+        >
+          <img
+            src={logoMark}
+            alt=""
+            aria-hidden="true"
+            width={200}
+            height={93}
+            className="h-auto w-[min(48vw,200px)]"
           />
-          {PARTICLES.map((p, i) => (
-            <span
-              key={i}
-              className="intro-particle"
-              style={
-                {
-                  left: `${p.left}%`,
-                  top: `${p.top}%`,
-                  width: p.size,
-                  height: p.size,
-                  "--particle-dx": `${p.dx}px`,
-                  "--particle-dy": `${p.dy}px`,
-                  "--particle-delay": `${p.delay}s`,
-                  "--particle-duration": `${p.duration}s`,
-                  "--particle-opacity": p.opacity,
-                } as React.CSSProperties
-              }
-            />
-          ))}
-          {[18, 42, 66, 84].map((top, i) => (
-            <span
-              key={i}
-              className="absolute right-0 left-0 h-px origin-left bg-gradient-to-r from-transparent via-[oklch(0.72_0.19_152/35%)] to-transparent"
-              style={{
-                top: `${top}%`,
-                animation: `intro-line-grow 1.6s ease-out ${0.15 + i * 0.18}s both`,
-              }}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Logo formation + brand reveal */}
-      <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        <div
-          className="relative"
-          style={{
-            opacity: showLogo ? undefined : 0,
-            animation: showLogo
-              ? "intro-logo-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both"
-              : undefined,
-          }}
-        >
-          {!imgFailed ? (
-            <>
-              <img
-                src={logoMark}
-                alt="A² Innovations emblem"
-                width={240}
-                height={112}
-                className="h-auto w-[min(56vw,240px)] drop-shadow-[0_0_45px_oklch(0.72_0.19_152/45%)]"
-                onError={() => setImgFailed(true)}
-              />
-              {!reducedMotion && (
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 overflow-hidden"
-                  style={{ animation: showLogo ? "intro-sheen 1.4s ease 1.15s both" : undefined }}
-                >
-                  <span className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                </span>
-              )}
-            </>
-          ) : (
-            /* Safe fallback if the logo asset fails to load */
-            <div
-              className="font-display text-6xl font-bold text-emerald-bright text-glow"
-              aria-hidden={false}
-            >
-              A²
-            </div>
-          )}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            style={{ animation: "intro-sheen-sweep 850ms var(--ease-royal) 520ms both" }}
+          />
         </div>
 
-        <h1
-          className="font-display mt-6 text-xl font-bold tracking-[0.14em] text-foreground text-glow uppercase sm:text-2xl"
-          style={{
-            opacity: showBrandText ? undefined : 0,
-            animation: showBrandText
-              ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) both"
-              : undefined,
-          }}
-        >
-          A² INNOVATIONS
-        </h1>
-        <div
-          className="mt-4 h-px w-40 origin-center bg-gradient-to-r from-transparent via-primary to-transparent"
-          style={{
-            opacity: showBrandText ? undefined : 0,
-            animation: showBrandText ? "intro-line-grow 0.9s ease 0.35s both" : undefined,
-          }}
-        />
+        {/* Beat 3: Wordmark & tagline (<p>, never <h1>) */}
         <p
-          className="mt-4 text-[0.65rem] font-semibold tracking-[0.34em] text-primary/90 uppercase sm:text-xs"
-          style={{
-            opacity: showBrandText ? undefined : 0,
-            animation: showBrandText
-              ? "intro-text-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both"
-              : undefined,
-          }}
+          className="font-display mt-6 text-center text-lg font-bold tracking-[0.2em] text-foreground uppercase sm:text-xl"
+          style={{ animation: "intro-wordmark-in 560ms var(--ease-royal) 480ms both" }}
         >
-          Forge the Mind. Rule the Machine.
+          {BRAND.name}
+        </p>
+        <p
+          className="mt-2 text-center text-xs font-semibold tracking-[0.24em] text-[var(--gold)] uppercase"
+          style={{ animation: "intro-wordmark-in 560ms var(--ease-royal) 640ms both" }}
+        >
+          {BRAND.tagline}
         </p>
       </div>
 
-      {/* Skip control — always visible, never blocks interaction */}
+      {/* Bottom progress hairline above safe-area-inset-bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 flex justify-center px-8"
+        style={{ bottom: "calc(1.75rem + env(safe-area-inset-bottom))" }}
+      >
+        <div className="h-[1.5px] w-48 overflow-hidden rounded-full bg-white/10">
+          <div
+            className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] to-primary"
+            style={{
+              animation: `intro-progress-bar ${EXIT_AT_MS}ms var(--ease-royal) both`,
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Thumb-friendly Skip button */}
       <button
         type="button"
         onClick={() => finish(true)}
-        className="absolute right-4 bottom-6 z-20 min-h-11 rounded-lg border border-border/80 bg-black/30 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase backdrop-blur transition-colors hover:border-primary/50 hover:text-foreground sm:right-8"
+        aria-label="Skip brand introduction"
+        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border/80 bg-card/80 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
+        style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
-        Skip Intro
+        Skip
       </button>
     </div>
   );

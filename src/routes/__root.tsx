@@ -8,7 +8,8 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -17,10 +18,11 @@ import { Footer } from "@/components/site/Footer";
 import { Intro } from "@/components/site/Intro";
 import { BackToTop } from "@/components/site/BackToTop";
 import { Toaster } from "@/components/ui/sonner";
+import { absoluteUrl, BRAND } from "@/components/site/site-links";
 
 function NotFoundComponent() {
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4">
+    <main id="main" className="flex min-h-[70vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 font-display text-xl font-semibold text-foreground">Page not found</h2>
@@ -48,7 +50,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4">
+    <main id="main" className="flex min-h-[70vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
@@ -78,21 +80,30 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const DEFAULT_OG_IMAGE = absoluteUrl("/og-image.jpg");
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "A² Innovations — Forge the Mind. Rule the Machine." },
+      { title: `${BRAND.legalName} (${BRAND.name}) — ${BRAND.tagline}` },
       {
         name: "description",
         content:
-          "A² Innovations builds industrial automation, embedded systems, IoT and software products — and trains the engineers who make them real.",
+          "A Square Innovations (asquareinnovations) in Oddanchatram, Tamil Nadu builds AI, industrial automation, IoT, smart industrial systems, R&D and technical education.",
       },
-      { name: "author", content: "A² Innovations" },
-      { property: "og:site_name", content: "A² Innovations" },
+      { name: "author", content: BRAND.legalName },
+      { property: "og:site_name", content: BRAND.legalName },
+      { property: "og:locale", content: "en_IN" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "geo.region", content: "IN-TN" },
+      { name: "geo.placename", content: "Oddanchatram, Dindigul, Tamil Nadu" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -127,14 +138,32 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const initialPathname = useRef(pathname);
+  const [hasNavigated, setHasNavigated] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== initialPathname.current) {
+      setHasNavigated(true);
+    }
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Intro />
       <div className="flex min-h-dvh flex-col">
         <Navbar />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <div className="flex-1">
+        <div
+          key={hasNavigated ? pathname : "ssr-root"}
+          className={hasNavigated ? "flex-1 page-transition" : "flex-1"}
+        >
           <Outlet />
         </div>
         <Footer />

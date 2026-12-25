@@ -17,18 +17,18 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-border bg-ambient-glow">
-      <div aria-hidden className="absolute inset-0 bg-grid opacity-60" />
-      <div className="container-site relative py-16 sm:py-20 lg:py-24">
-        <Reveal>
+      <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-60" />
+      <div className="container-site relative py-14 sm:py-20 lg:py-24">
+        <Reveal immediate>
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1 text-xs text-muted-foreground"
+            className="mb-5 flex items-center gap-1.5 text-xs text-muted-foreground"
           >
             <Link to="/" className="transition-colors hover:text-primary">
               Home
             </Link>
-            <ChevronRight className="h-3 w-3" aria-hidden />
-            <span className="text-primary">{eyebrow}</span>
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="font-medium text-primary">{eyebrow}</span>
           </nav>
           <h1 className="font-display max-w-3xl text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
             {title}

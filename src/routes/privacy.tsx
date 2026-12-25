@@ -1,19 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Reveal } from "@/components/site/Reveal";
+import { absoluteUrl, BRAND } from "@/components/site/site-links";
+
+const PAGE_URL = absoluteUrl("/privacy");
+const OG_IMAGE = absoluteUrl("/og-image.jpg");
+
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — A² Innovations" },
+      { title: "Privacy Policy — A Square Innovations" },
       {
         name: "description",
         content:
-          "How A² Innovations collects, uses and protects information you submit through this website's contact and application forms.",
+          "How A Square Innovations collects, uses and protects information you submit through this website's contact and application forms.",
       },
-      { property: "og:title", content: "Privacy Policy — A² Innovations" },
+      { property: "og:title", content: "Privacy Policy — A Square Innovations" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/privacy" },
+      { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "/privacy" }],
+    links: [{ rel: "canonical", href: PAGE_URL }],
   }),
   component: PrivacyPage,
 });
@@ -60,27 +68,26 @@ function PrivacyPage() {
     <main id="main" className="container-site max-w-3xl py-16 sm:py-20">
       <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        A² Innovations · applies to this website's forms and pages
+        {BRAND.legalName} ({BRAND.name}) · applies to this website's forms and pages
       </p>
 
       <div className="mt-10 space-y-8">
-        {SECTIONS.map((s) => (
-          <section
-            key={s.title}
-            aria-labelledby={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}
-          >
-            <h2
-              id={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}
-              className="font-display text-xl font-semibold text-foreground"
-            >
-              {s.title}
-            </h2>
-            {s.body.map((p) => (
-              <p key={p.slice(0, 40)} className="mt-3 leading-relaxed text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </section>
+        {SECTIONS.map((s, i) => (
+          <Reveal key={s.title} delay={i * 50}>
+            <section aria-labelledby={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}>
+              <h2
+                id={`privacy-${s.title.replace(/\s+/g, "-").toLowerCase()}`}
+                className="font-display text-xl font-semibold text-foreground"
+              >
+                {s.title}
+              </h2>
+              {s.body.map((p) => (
+                <p key={p.slice(0, 40)} className="mt-3 leading-relaxed text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </section>
+          </Reveal>
         ))}
         <section aria-label="Contact about privacy">
           <h2 className="font-display text-xl font-semibold text-foreground">Questions</h2>

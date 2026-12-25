@@ -10,7 +10,11 @@ import { applicationSchema, type ApplicationInput } from "@/lib/form-schemas";
 function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-1.5 text-xs" style={{ color: "oklch(0.75 0.14 25)" }}>
+    <p
+      role="alert"
+      className="field-error-enter mt-1.5 text-xs"
+      style={{ color: "oklch(0.75 0.14 25)" }}
+    >
       {message}
     </p>
   );
@@ -232,7 +236,7 @@ export function CareersForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase shadow-[0_10px_36px_-12px_oklch(0.72_0.19_152/60%)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
+        className="btn-sheen group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? (
           <>

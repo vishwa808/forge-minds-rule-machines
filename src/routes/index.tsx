@@ -1,77 +1,116 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Cpu, MapPin } from "lucide-react";
 
 import heroImage from "@/assets/hero-industrial.jpg";
 import labImage from "@/assets/projects-lab.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
-import { Counter } from "@/components/site/Counter";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
-import { SERVICES, TRAINING_TRACKS } from "@/lib/content";
+import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
+import { ENGINEERING_PROCESS, SERVICES, TRAINING_TRACKS } from "@/lib/content";
+
+const PAGE_URL = absoluteUrl("/");
+const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const LOGO_URL = absoluteUrl("/logo.png");
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Software & IT Services in Chennai and Tamil Nadu | A² Innovations",
+        title:
+          "A Square Innovations (A² Innovations) — AI, Automation, IoT & R&D | Oddanchatram, Tamil Nadu",
       },
       {
         name: "description",
         content:
-          "Chennai-based A² Innovations offers software development, IT consultancy, engineering R&D and technical training for clients across Tamil Nadu.",
+          "A Square Innovations (asquareinnovations) in Oddanchatram, Tamil Nadu builds AI, industrial automation, IoT, smart industrial systems, engineering R&D, and hands-on technical education.",
       },
       {
         property: "og:title",
-        content: "Software & IT Services in Chennai and Tamil Nadu | A² Innovations",
+        content:
+          "A Square Innovations (A² Innovations) — AI, Automation, IoT & R&D | Oddanchatram, Tamil Nadu",
       },
       {
         property: "og:description",
         content:
-          "Tamil Nadu technology services from Chennai: software development, IT consultancy, engineering R&D and technical education.",
+          "AI, industrial automation, IoT, smart industrial systems, R&D and technical education from Oddanchatram, serving industries and colleges across Tamil Nadu.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: PAGE_URL },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
       { name: "geo.region", content: "IN-TN" },
-      { name: "geo.placename", content: "Chennai" },
+      { name: "geo.placename", content: "Oddanchatram, Dindigul, Tamil Nadu" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "A² Innovations",
-          legalName: "A Square Innovations",
-          slogan: "Forge the Mind. Rule the Machine.",
-          founder: { "@type": "Person", name: "Vishwa M" },
-          telephone: "+91-7708259562",
-          email: "vishwas6m@gmail.com",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Chennai",
-            addressRegion: "Tamil Nadu",
-            addressCountry: "IN",
-          },
-          areaServed: [
-            { "@type": "City", name: "Chennai" },
-            { "@type": "City", name: "Tirunelveli" },
-            { "@type": "State", name: "Tamil Nadu" },
-          ],
-          identifier: {
-            "@type": "PropertyValue",
-            name: "Udyam Registration",
-            value: "UDYAM-TN-18-0100597",
-          },
-          knowsAbout: [
-            "Software engineering and IT consultancy",
-            "Scientific research and engineering R&D",
-            "Technical education and workshops",
-            "Internship and career placement support",
-            "Software publishing and hosting",
-            "E-commerce and online retail",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: BRAND.legalName,
+              alternateName: [...BRAND.alternateNames],
+              url: PAGE_URL,
+              logo: LOGO_URL,
+              image: OG_IMAGE,
+              slogan: BRAND.tagline,
+              founder: { "@type": "Person", name: BRAND.founder.name },
+              telephone: CONTACT.phoneE164,
+              email: CONTACT.emailGeneral,
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  contactType: "customer service",
+                  telephone: CONTACT.phoneE164,
+                  email: CONTACT.emailGeneral,
+                  areaServed: "IN-TN",
+                  availableLanguage: ["English", "Tamil"],
+                },
+                {
+                  "@type": "ContactPoint",
+                  contactType: "human resources",
+                  email: CONTACT.emailHr,
+                  areaServed: "IN-TN",
+                  availableLanguage: ["English", "Tamil"],
+                },
+              ],
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: BRAND.baseRegion.locality,
+                addressRegion: BRAND.baseRegion.state,
+                addressCountry: BRAND.baseRegion.countryCode,
+              },
+              areaServed: [
+                { "@type": "State", name: "Tamil Nadu" },
+                ...BRAND.serviceRegions.map((city) => ({ "@type": "City", name: city })),
+              ],
+              identifier: {
+                "@type": "PropertyValue",
+                name: "Udyam Registration",
+                value: BRAND.udyam,
+              },
+              knowsAbout: [
+                "Artificial intelligence and intelligent automation",
+                "Industrial automation and control systems",
+                "IoT and smart industrial systems",
+                "Scientific research and engineering R&D",
+                "Custom software engineering and web platforms",
+                "Technical education and engineering workshops",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: BRAND.legalName,
+              alternateName: "asquareinnovations",
+              url: PAGE_URL,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
           ],
         }),
       },
@@ -80,85 +119,81 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const STATS = [
-  { value: 6, suffix: "", label: "Engineering domains under one roof" },
-  { value: 4, suffix: "", label: "Structured training tracks" },
-  { value: 3, suffix: "", label: "Ways to work with us — build, co-develop, train" },
-] as const;
-
 function HomePage() {
   return (
     <main id="main">
       {/* ---------------- Hero ---------------- */}
-      <section className="relative flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden">
+      <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden border-b border-border">
         <img
           src={heroImage}
-          alt="Robotic arms working in a green-lit automated factory line"
+          alt="Robotic arms working in an emerald-lit automated industrial line"
           width={1920}
           height={1080}
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"
         />
         <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/70 to-background"
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/75 to-background"
         />
         <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_75%_35%,oklch(0.72_0.19_152/14%),transparent_70%)]"
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_75%_35%,oklch(0.71_0.175_153/12%),transparent_70%)]"
         />
-        <div className="container-site relative py-20 sm:py-24">
-          <Reveal>
-            <p className="font-display inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-[0.65rem] font-semibold tracking-[0.3em] text-primary uppercase">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Engineering · Automation · Education
+        <div className="container-site relative py-16 sm:py-24">
+          <Reveal immediate>
+            <p className="font-display inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+              <Cpu className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              AI · Automation · IoT · Oddanchatram, Tamil Nadu
             </p>
-            <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.06] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               <span className="text-gradient-emerald">Forge the Mind.</span>
               <br />
               <span className="text-foreground">Rule the Machine.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A² Innovations offers software engineering, IT consultancy, engineering research,
-              technical education and related services from Chennai, with enquiries welcome across
-              Tamil Nadu.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {BRAND.legalName} ({BRAND.name}) engineers AI systems, industrial automation, IoT
+              telemetry, R&amp;D prototypes, and practical technical education — based in
+              Oddanchatram and operating virtually with remote and on-site engagements across Tamil
+              Nadu.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <CtaPrimary to="/services">Explore Our Services</CtaPrimary>
-              <CtaSecondary to="/contact">Get a Quote</CtaSecondary>
+              <CtaPrimary to="/services">Explore Capabilities</CtaPrimary>
+              <CtaSecondary to="/advisor">Try AI Solution Advisor</CtaSecondary>
             </div>
+            <p className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              Serving Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai &amp; all of
+              Tamil Nadu
+            </p>
           </Reveal>
-        </div>
-        <div
-          aria-hidden
-          className="absolute right-6 bottom-6 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
-        >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-          Scroll to explore
         </div>
       </section>
 
-      {/* ---------------- Services ---------------- */}
+      {/* ---------------- Core Capabilities ---------------- */}
       <section className="relative py-20 sm:py-24" aria-labelledby="home-services-title">
         <div className="container-site">
           <Reveal>
             <SectionHeading
-              eyebrow="What we do"
+              eyebrow="Core Capabilities"
               title={
-                <span id="home-services-title">Six service areas recorded in our registration</span>
+                <span id="home-services-title">
+                  Intelligent systems, hardware &amp; engineering education
+                </span>
               }
-              description="Explore our software and IT services, research and development, technical education, placement support, software publishing and online retail."
+              description="Six integrated practice areas aligned with our Udyam registration, built to take projects from lab feasibility to production deployment."
             />
           </Reveal>
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service, i) => (
-              <Reveal as="li" key={service.slug} delay={i * 70}>
+              <Reveal as="li" key={service.slug} delay={i * 60}>
                 <Link
                   to="/services"
-                  className="surface-card group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_48px_-16px_oklch(0.72_0.19_152/40%)]"
+                  hash={service.slug}
+                  className="surface-card card-interactive group flex h-full flex-col p-6"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/25 transition-colors group-hover:bg-primary/20">
-                    <service.icon className="h-5 w-5" aria-hidden />
+                    <service.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="font-display mt-5 text-lg font-semibold text-foreground">
                     {service.title}
@@ -167,10 +202,10 @@ function HomePage() {
                     {service.summary}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                    Learn more
+                    View scope
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden
+                      aria-hidden="true"
                     />
                   </span>
                 </Link>
@@ -180,175 +215,162 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Tamil Nadu services ---------------- */}
+      {/* ---------------- How We Engineer ---------------- */}
       <section
         className="border-y border-border bg-surface py-20 sm:py-24"
-        aria-labelledby="tamil-nadu-services-title"
+        aria-labelledby="home-process-title"
       >
         <div className="container-site">
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-              Tamil Nadu · Chennai-based
-            </p>
-            <h2
-              id="tamil-nadu-services-title"
-              className="font-display mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
-            >
-              Technology services for businesses and learners across Tamil Nadu
-            </h2>
-            <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-              A² Innovations is based in Chennai and welcomes enquiries from across Tamil Nadu,
-              including Tirunelveli. Ask about software development, IT consultancy, engineering
-              research and development, or technical training. Services are aligned with the
-              activities recorded in the company’s Udyam registration; each request is confirmed
-              individually.
-            </p>
+            <SectionHeading
+              eyebrow="How We Engineer"
+              title={<span id="home-process-title">From problem statement to working system</span>}
+              description="Every industrial build, IoT deployment, or R&D prototype follows a disciplined four-stage engineering workflow."
+            />
           </Reveal>
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, i) => (
-              <Reveal key={service.slug} delay={i * 70}>
-                <article className="h-full border-t border-primary/35 pt-5">
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    {service.title}
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ENGINEERING_PROCESS.map((item, i) => (
+              <Reveal as="li" key={item.step} delay={i * 70}>
+                <article className="surface-card card-interactive flex h-full flex-col p-6">
+                  <span className="font-display text-xs font-bold tracking-[0.22em] text-primary">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="font-display mt-3 text-xl font-semibold text-foreground">
+                    {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {service.summary}
-                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 </article>
               </Reveal>
             ))}
-          </div>
-          <p className="mt-8 max-w-4xl text-sm leading-relaxed text-muted-foreground">
-            The registered activity list also includes internship and placement support, software
-            publishing and hosting, and online retail. Availability and requirements are confirmed
-            for each enquiry.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <CtaPrimary to="/services">View all services</CtaPrimary>
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* ---------------- Split feature: R&D lab ---------------- */}
-      <section
-        className="relative border-y border-border bg-surface py-20 sm:py-24"
-        aria-labelledby="home-lab-title"
-      >
+      <section className="py-20 sm:py-24" aria-labelledby="home-lab-title">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-              Inside the lab
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
+              Research &amp; Prototyping
             </p>
             <h2
               id="home-lab-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Research begins with a clear question
+              Applied R&amp;D grounded in measurable outcomes
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              We take on scientific and engineering research and development work, helping clarify
-              the question, explore a practical approach and document findings for the next stage.
+              We take on scientific and engineering R&amp;D work — clarifying the technical
+              question, validating hardware and software feasibility in our lab, and documenting
+              every finding for production.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Discuss the research question and intended outcome",
-                "Scope a suitable exploratory or experimental approach",
-                "Review findings and practical next steps together",
+                "Define the engineering problem and operating constraints",
+                "Build and bench-test exploratory hardware or AI prototypes",
+                "Deliver clean schematics, codebases, and practical next steps",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-foreground/90">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   {point}
                 </li>
               ))}
             </ul>
             <div className="mt-8">
-              <CtaSecondary to="/about">About A² Innovations</CtaSecondary>
+              <CtaSecondary to="/about">About {BRAND.name}</CtaSecondary>
             </div>
           </Reveal>
-          <Reveal delay={120}>
-            <div className="relative">
+          <Reveal delay={100}>
+            <div className="group relative overflow-hidden rounded-2xl">
               <img
                 src={labImage}
-                alt="A² Innovations engineering lab with workbenches, a robotic arm prototype and green accent lighting"
+                alt="A Square Innovations engineering lab with workbenches and robotic arm prototype"
                 width={1280}
                 height={960}
                 loading="lazy"
-                className="glow-emerald aspect-[4/3] w-full rounded-2xl object-cover"
+                className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
               />
-              <div aria-hidden className="absolute -inset-3 rounded-2xl border border-primary/15" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl border border-primary/15"
+              />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------------- Software products feature ---------------- */}
-      <section className="py-20 sm:py-24" aria-labelledby="home-iot-title">
+      {/* ---------------- Smart Industrial & IoT feature ---------------- */}
+      <section
+        className="border-y border-border bg-surface py-20 sm:py-24"
+        aria-labelledby="home-iot-title"
+      >
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
-          <Reveal delay={120} className="order-last lg:order-first">
-            <div className="relative">
+          <Reveal delay={100} className="order-last lg:order-first">
+            <div className="group relative overflow-hidden rounded-2xl">
               <img
                 src={embeddedImage}
-                alt="Custom printed circuit board with microcontroller and glowing green LEDs"
+                alt="Custom embedded microcontroller PCB with IoT telemetry electronics"
                 width={1280}
                 height={960}
                 loading="lazy"
-                className="glow-emerald aspect-[4/3] w-full rounded-2xl object-cover"
+                className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
               />
-              <div aria-hidden className="absolute -inset-3 rounded-2xl border border-primary/15" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl border border-primary/15"
+              />
             </div>
           </Reveal>
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-              Connected hardware
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
+              Smart Industrial Systems
             </p>
             <h2
               id="home-iot-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Software tools shaped around real needs
+              Connected hardware &amp; software shaped for the shop floor
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Our registered activities include software publishing and web-based hosting. Tell us
-              what the software needs to do, who it serves and how people will use it; we can
-              discuss a suitable product or digital-service approach.
+              From industrial control panels and IoT monitoring nodes to HMI/SCADA interfaces and
+              cloud dashboards, we connect physical machines to clear operational software.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaPrimary to="/services">Browse product categories</CtaPrimary>
-              <CtaSecondary to="/contact">Discuss software needs</CtaSecondary>
+              <CtaSecondary to="/contact">Discuss a system</CtaSecondary>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ---------------- Training ---------------- */}
-      <section
-        className="relative border-y border-border bg-surface py-20 sm:py-24"
-        aria-labelledby="home-training-title"
-      >
+      <section className="py-20 sm:py-24" aria-labelledby="home-training-title">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-              Forge the mind
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
+              Forge the Mind
             </p>
             <h2
               id="home-training-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Technical learning with practical goals
+              Technical education with real hardware
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              We provide technical education, workshops and educational support for learners,
-              institutions and teams. Share your audience and learning goals to discuss a suitable
-              program.
+              Structured workshops, bootcamps, and campus programs across Tamil Nadu — bridging
+              classroom theory with PLC panels, embedded IoT boards, and production software.
             </p>
-            <ul className="mt-8 space-y-4">
-              {TRAINING_TRACKS.slice(0, 4).map((track) => (
+            <ul className="mt-8 space-y-3.5">
+              {TRAINING_TRACKS.map((track) => (
                 <li
                   key={track.title}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-card/60 p-4"
+                  className="card-interactive flex items-center gap-4 rounded-xl border border-border bg-card/65 p-4"
                 >
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <track.icon className="h-5 w-5" aria-hidden />
+                    <track.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-display truncate font-semibold text-foreground">
@@ -360,71 +382,46 @@ function HomePage() {
               ))}
             </ul>
             <div className="mt-8">
-              <CtaPrimary to="/services">Explore learning services</CtaPrimary>
+              <CtaPrimary to="/services">Explore training tracks</CtaPrimary>
             </div>
           </Reveal>
-          <Reveal delay={120}>
-            <img
-              src={trainingImage}
-              alt="Trainee soldering a circuit board at an electronics lab workbench"
-              width={1280}
-              height={960}
-              loading="lazy"
-              className="glow-emerald aspect-[4/3] w-full rounded-2xl object-cover"
-            />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- Stats ---------------- */}
-      <section className="py-20 sm:py-24" aria-label="A² Innovations at a glance">
-        <div className="container-site">
-          <Reveal>
-            <ul className="grid gap-10 sm:grid-cols-3">
-              {STATS.map((stat, i) => (
-                <li key={stat.label} className="text-center">
-                  <p
-                    className="font-display text-5xl font-bold text-primary text-glow sm:text-6xl"
-                    style={{ animation: `stat-pulse-line 3s ease-in-out ${i * 0.4}s infinite` }}
-                  >
-                    <Counter value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <span
-                    aria-hidden
-                    className="mx-auto mt-4 block h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent"
-                  />
-                  <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                    {stat.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
+          <Reveal delay={100}>
+            <div className="group relative overflow-hidden rounded-2xl">
+              <img
+                src={trainingImage}
+                alt="Engineering trainee assembling and soldering hardware at an electronics workbench"
+                width={1280}
+                height={960}
+                loading="lazy"
+                className="glow-emerald media-zoom aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
 
       {/* ---------------- CTA band ---------------- */}
       <section
-        className="relative overflow-hidden border-t border-border py-20"
+        className="relative overflow-hidden border-t border-border bg-surface py-20"
         aria-labelledby="home-cta-title"
       >
-        <div aria-hidden className="absolute inset-0 bg-ambient-glow" />
-        <div aria-hidden className="absolute inset-0 bg-grid opacity-40" />
+        <div aria-hidden="true" className="absolute inset-0 bg-ambient-glow" />
+        <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-40" />
         <div className="container-site relative text-center">
           <Reveal>
             <h2
               id="home-cta-title"
               className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Have a machine, a product idea, or a team to train?
+              Have a machine to automate, a system to prototype, or a team to train?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Tell us what you're building. We'll respond with a practical plan, an honest timeline
-              and a clear quote.
+              Reach our engineering team in Oddanchatram directly or use the AI Solution Advisor to
+              scope your requirement in seconds.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <CtaPrimary to="/contact">Get a Quote</CtaPrimary>
-              <CtaSecondary to="/services">Explore Our Services</CtaSecondary>
+              <CtaSecondary to="/advisor">Launch AI Advisor</CtaSecondary>
             </div>
           </Reveal>
         </div>
