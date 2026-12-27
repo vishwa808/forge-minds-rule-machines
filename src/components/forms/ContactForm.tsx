@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
@@ -10,11 +10,7 @@ import { useServerFn } from "@tanstack/react-start";
 function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
-    <p
-      role="alert"
-      className="mt-1.5 text-xs text-destructive-foreground/90"
-      style={{ color: "oklch(0.75 0.14 25)" }}
-    >
+    <p role="alert" className="field-error-enter mt-1.5 text-xs font-medium text-destructive">
       {message}
     </p>
   );
@@ -32,6 +28,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -45,6 +42,12 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       website: "",
     },
   });
+
+  useEffect(() => {
+    if (defaultSubject) {
+      setValue("subject", defaultSubject);
+    }
+  }, [defaultSubject, setValue]);
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
@@ -233,8 +236,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       {serverError && (
         <p
           role="alert"
-          className="rounded-lg border px-4 py-3 text-sm"
-          style={{ borderColor: "oklch(0.6 0.2 25 / 45%)", background: "oklch(0.6 0.2 25 / 10%)" }}
+          className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           {serverError}
         </p>
@@ -243,7 +245,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase shadow-[0_10px_36px_-12px_oklch(0.72_0.19_152/60%)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
+        className="btn-sheen group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? (
           <>
