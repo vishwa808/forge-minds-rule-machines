@@ -32,6 +32,12 @@ describe("Intro", () => {
     document.documentElement.classList.remove("dark");
     delete document.documentElement.dataset["theme"];
     delete document.documentElement.dataset["perf"];
+    Object.defineProperty(navigator, "connection", { configurable: true, value: undefined });
+    Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: undefined });
+    Object.defineProperty(navigator, "hardwareConcurrency", {
+      configurable: true,
+      value: undefined,
+    });
     mockMatchMedia(false, false);
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
   });
@@ -45,21 +51,13 @@ describe("Intro", () => {
     expect(renderToString(<Intro />)).toBe("");
   });
 
-  it("skips MP4 fetch when data-perf is lite or prefers-reduced-motion is enabled", () => {
-    document.documentElement.dataset["perf"] = "lite";
-    const { container } = render(<Intro />);
-    expect(container.querySelector("video")).toBeNull();
-    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
-
-    sessionStorage.clear();
-    delete document.documentElement.dataset["perf"];
+  it("skips MP4 fetch on reduced-motion, saveData, 2g, or <=2GB RAM without setting asi-intro-seen", () => {
     mockMatchMedia(true, false);
     const { container: reducedContainer } = render(<Intro />);
     expect(reducedContainer.querySelector("video")).toBeNull();
-    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+    expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
 
     cleanup();
-    sessionStorage.clear();
     mockMatchMedia(false, false);
     Object.defineProperty(navigator, "connection", {
       configurable: true,
@@ -67,8 +65,37 @@ describe("Intro", () => {
     });
     const { container: saveDataContainer } = render(<Intro />);
     expect(saveDataContainer.querySelector("video")).toBeNull();
-    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+    expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
+
+    cleanup();
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { saveData: false, effectiveType: "2g" },
+    });
+    const { container: twoGContainer } = render(<Intro />);
+    expect(twoGContainer.querySelector("video")).toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
+
+    cleanup();
     Object.defineProperty(navigator, "connection", { configurable: true, value: undefined });
+    Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 2 });
+    const { container: lowRamContainer } = render(<Intro />);
+    expect(lowRamContainer.querySelector("video")).toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
+  });
+
+  it("plays MP4 on 3g or mid-range 4GB/4-core devices even if data-perf is lite", () => {
+    document.documentElement.dataset["perf"] = "lite";
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { saveData: false, effectiveType: "3g" },
+    });
+    Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 4 });
+    Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 4 });
+
+    const { container } = render(<Intro />);
+    expect(container.querySelector("video")).not.toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
   });
 
   it("selects intro-dark.mp4 in dark mode and intro-light.mp4 in light mode", () => {

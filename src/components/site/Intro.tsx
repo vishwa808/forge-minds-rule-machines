@@ -1,14 +1,51 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { detectPerfTier } from "@/lib/device-tier";
 import { THEME_STORAGE_KEY, type ThemeMode } from "@/lib/theme";
 import { BRAND } from "./site-links";
 
 const SESSION_KEY = "asi-intro-seen";
 const FADE_DURATION_MS = 500;
-const STARTUP_TIMEOUT_MS = 2000;
-const STALL_TIMEOUT_MS = 1500;
+const STARTUP_TIMEOUT_MS = 4000;
+const STALL_TIMEOUT_MS = 2500;
 const FALLBACK_TIMEOUT_MS = 6500;
+
+type NetworkInformationLike = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
+type NavigatorWithHints = Navigator & {
+  deviceMemory?: number;
+  connection?: NetworkInformationLike;
+};
+
+const VERY_SLOW_CONNECTION_TYPES = new Set(["slow-2g", "2g"]);
+
+export function shouldSkipIntroVideo(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return false;
+  }
+
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true) {
+    return true;
+  }
+
+  const nav = navigator as NavigatorWithHints;
+  if (nav.connection?.saveData === true) {
+    return true;
+  }
+
+  const effectiveType = nav.connection?.effectiveType;
+  if (typeof effectiveType === "string" && VERY_SLOW_CONNECTION_TYPES.has(effectiveType)) {
+    return true;
+  }
+
+  if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) {
+    return true;
+  }
+
+  return false;
+}
 
 export function detectInitialTheme(): ThemeMode {
   if (typeof document !== "undefined") {
@@ -59,10 +96,9 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
 /**
  * Adaptive, GPU-composited fullscreen video intro splash.
  * - Renders null during SSR and before client check so page HTML is never hidden.
- * - Reuses `detectPerfTier` / `data-perf`: skips MP4 download/decode on `lite`
- *   (reduced-motion, saveData, 2g/3g, low-RAM/CPU devices).
+ * - Skips MP4 download/decode only on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
  * - Loads ONLY the single video matching the initial active theme.
- * - Includes 2s startup bailout, 1.5s stall bailout, 6.5s max safety timeout,
+ * - Includes 4s startup bailout, 2.5s stall bailout, 6.5s max safety timeout,
  *   visibilitychange dismiss, Escape/Skip Intro, and decoder cleanup on unmount.
  */
 export function Intro() {
@@ -128,13 +164,12 @@ export function Intro() {
       /* continue */
     }
 
-    const explicitLite = document.documentElement.dataset["perf"] === "lite";
-    if (explicitLite || detectPerfTier() === "lite") {
-      markIntroSeen();
+    if (shouldSkipIntroVideo()) {
       return;
     }
 
     setIntroTheme(detectInitialTheme());
+    markIntroSeen();
     setPhase("play");
 
     startupTimerRef.current = window.setTimeout(() => {
