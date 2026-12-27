@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { detectPerfTier } from "@/lib/device-tier";
 import { THEME_STORAGE_KEY, type ThemeMode } from "@/lib/theme";
 import { BRAND } from "./site-links";
 
 const SESSION_KEY = "asi-intro-seen";
 const FADE_DURATION_MS = 500;
+const STARTUP_TIMEOUT_MS = 2000;
+const STALL_TIMEOUT_MS = 1500;
 const FALLBACK_TIMEOUT_MS = 6500;
 
-function detectInitialTheme(): ThemeMode {
+export function detectInitialTheme(): ThemeMode {
   if (typeof document !== "undefined") {
     const root = document.documentElement;
     if (root.classList.contains("dark") || root.dataset["theme"] === "dark") {
@@ -40,22 +43,52 @@ function markIntroSeen() {
   }
 }
 
+function releaseVideoDecoder(video: HTMLVideoElement | null) {
+  if (!video) return;
+  try {
+    video.pause();
+    video.removeAttribute("src");
+    if (typeof video.load === "function") {
+      video.load();
+    }
+  } catch {
+    /* ignore cleanup errors in restricted environments */
+  }
+}
+
 /**
- * Theme-aware fullscreen video intro splash.
+ * Adaptive, GPU-composited fullscreen video intro splash.
  * - Renders null during SSR and before client check so page HTML is never hidden.
+ * - Reuses `detectPerfTier` / `data-perf`: skips MP4 download/decode on `lite`
+ *   (reduced-motion, saveData, 2g/3g, low-RAM/CPU devices).
  * - Loads ONLY the single video matching the initial active theme.
- * - Plays once per browser session (sessionStorage `asi-intro-seen`), honors
- *   `prefers-reduced-motion`, supports `Escape` & `Skip Intro`, and fades out cleanly.
+ * - Includes 2s startup bailout, 1.5s stall bailout, 6.5s max safety timeout,
+ *   visibilitychange dismiss, Escape/Skip Intro, and decoder cleanup on unmount.
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
   const [introTheme, setIntroTheme] = useState<ThemeMode>("light");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitingRef = useRef(false);
+  const hasStartedRef = useRef(false);
+  const startupTimerRef = useRef<number | null>(null);
+  const stallTimerRef = useRef<number | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
 
-  const clearTimers = useCallback(() => {
+  const clearStallTimer = useCallback(() => {
+    if (stallTimerRef.current !== null) {
+      window.clearTimeout(stallTimerRef.current);
+      stallTimerRef.current = null;
+    }
+  }, []);
+
+  const clearAllTimers = useCallback(() => {
+    if (startupTimerRef.current !== null) {
+      window.clearTimeout(startupTimerRef.current);
+      startupTimerRef.current = null;
+    }
+    clearStallTimer();
     if (fallbackTimerRef.current !== null) {
       window.clearTimeout(fallbackTimerRef.current);
       fallbackTimerRef.current = null;
@@ -64,26 +97,28 @@ export function Intro() {
       window.clearTimeout(fadeTimerRef.current);
       fadeTimerRef.current = null;
     }
-  }, []);
+  }, [clearStallTimer]);
 
   const dismiss = useCallback(
     (immediate = false) => {
       if (exitingRef.current) return;
       exitingRef.current = true;
       markIntroSeen();
-      clearTimers();
+      clearAllTimers();
 
       if (immediate) {
+        releaseVideoDecoder(videoRef.current);
         setPhase("hidden");
         return;
       }
 
       setPhase("exit");
       fadeTimerRef.current = window.setTimeout(() => {
+        releaseVideoDecoder(videoRef.current);
         setPhase("hidden");
       }, FADE_DURATION_MS);
     },
-    [clearTimers],
+    [clearAllTimers],
   );
 
   useEffect(() => {
@@ -93,7 +128,8 @@ export function Intro() {
       /* continue */
     }
 
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    const explicitLite = document.documentElement.dataset["perf"] === "lite";
+    if (explicitLite || detectPerfTier() === "lite") {
       markIntroSeen();
       return;
     }
@@ -101,19 +137,32 @@ export function Intro() {
     setIntroTheme(detectInitialTheme());
     setPhase("play");
 
+    startupTimerRef.current = window.setTimeout(() => {
+      const video = videoRef.current;
+      if (!hasStartedRef.current && (!video || video.currentTime === 0)) {
+        dismiss(false);
+      }
+    }, STARTUP_TIMEOUT_MS);
+
     fallbackTimerRef.current = window.setTimeout(() => {
       dismiss(false);
     }, FALLBACK_TIMEOUT_MS);
 
-    return clearTimers;
-  }, [clearTimers, dismiss]);
+    return () => {
+      clearAllTimers();
+      releaseVideoDecoder(videoRef.current);
+    };
+  }, [clearAllTimers, dismiss]);
 
   useEffect(() => {
     if (phase !== "play") return;
 
     const video = videoRef.current;
     if (video) {
-      const playPromise = video.play();
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      const playPromise = video.play?.();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
           dismiss(true);
@@ -126,9 +175,36 @@ export function Intro() {
         dismiss(false);
       }
     };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        dismiss(true);
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [dismiss, phase]);
+
+  const handlePlaying = () => {
+    hasStartedRef.current = true;
+    if (startupTimerRef.current !== null) {
+      window.clearTimeout(startupTimerRef.current);
+      startupTimerRef.current = null;
+    }
+    clearStallTimer();
+  };
+
+  const handleStallOrWaiting = () => {
+    if (!hasStartedRef.current || exitingRef.current || stallTimerRef.current !== null) return;
+    stallTimerRef.current = window.setTimeout(() => {
+      dismiss(false);
+    }, STALL_TIMEOUT_MS);
+  };
 
   if (phase === "hidden") return null;
 
@@ -142,6 +218,13 @@ export function Intro() {
       className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-500 ${
         isDark ? "bg-[#0B1F17]" : "bg-[#F7F8F7]"
       } ${phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      style={{
+        contain: "strict",
+        overscrollBehavior: "contain",
+        transform: "translate3d(0, 0, 0)",
+        backfaceVisibility: "hidden",
+        willChange: "opacity, transform",
+      }}
     >
       <video
         ref={videoRef}
@@ -150,19 +233,27 @@ export function Intro() {
         muted
         playsInline
         preload="auto"
+        controls={false}
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+        onPlaying={handlePlaying}
+        onTimeUpdate={clearStallTimer}
+        onWaiting={handleStallOrWaiting}
+        onStalled={handleStallOrWaiting}
         onEnded={() => dismiss(false)}
         onError={() => dismiss(true)}
-        className="h-full w-full max-h-[100dvh] max-w-full object-contain"
+        className="h-full max-h-[100dvh] w-full max-w-full object-contain"
       />
 
       <button
         type="button"
         onClick={() => dismiss(false)}
         aria-label="Skip intro video"
-        className={`fixed right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-4 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur-sm transition-colors active:scale-[0.98] sm:right-8 ${
+        className={`fixed right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-4 text-xs font-semibold tracking-[0.16em] uppercase transition-colors active:scale-[0.98] sm:right-8 ${
           isDark
-            ? "border-[#E6EEEA]/20 bg-[#060B09]/80 text-[#F4F6F5] hover:border-[#34D399]/60 hover:text-[#34D399]"
-            : "border-[#0B1A14]/15 bg-white/85 text-[#101A16] hover:border-[#065F46]/50 hover:text-[#065F46]"
+            ? "border-[#E6EEEA]/20 bg-[#060B09]/92 text-[#F4F6F5] hover:border-[#34D399]/60 hover:text-[#34D399]"
+            : "border-[#0B1A14]/15 bg-white/95 text-[#101A16] hover:border-[#065F46]/50 hover:text-[#065F46]"
         }`}
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >

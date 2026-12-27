@@ -1,0 +1,92 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, cleanup } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+
+import { Intro } from "@/components/site/Intro";
+
+function mockMatchMedia(reducedMotion = false, prefersDark = false) {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches:
+        query === "(prefers-reduced-motion: reduce)"
+          ? reducedMotion
+          : query === "(prefers-color-scheme: dark)"
+            ? prefersDark
+            : query === "(hover: hover) and (pointer: fine)"
+              ? true
+              : false,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
+
+describe("Intro", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    localStorage.clear();
+    document.documentElement.classList.remove("dark");
+    delete document.documentElement.dataset["theme"];
+    delete document.documentElement.dataset["perf"];
+    mockMatchMedia(false, false);
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("renders nothing during SSR so page HTML is never blocked", () => {
+    expect(renderToString(<Intro />)).toBe("");
+  });
+
+  it("skips MP4 fetch when data-perf is lite or prefers-reduced-motion is enabled", () => {
+    document.documentElement.dataset["perf"] = "lite";
+    const { container } = render(<Intro />);
+    expect(container.querySelector("video")).toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+
+    sessionStorage.clear();
+    delete document.documentElement.dataset["perf"];
+    mockMatchMedia(true, false);
+    const { container: reducedContainer } = render(<Intro />);
+    expect(reducedContainer.querySelector("video")).toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+
+    cleanup();
+    sessionStorage.clear();
+    mockMatchMedia(false, false);
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { saveData: true, effectiveType: "4g" },
+    });
+    const { container: saveDataContainer } = render(<Intro />);
+    expect(saveDataContainer.querySelector("video")).toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+    Object.defineProperty(navigator, "connection", { configurable: true, value: undefined });
+  });
+
+  it("selects intro-dark.mp4 in dark mode and intro-light.mp4 in light mode", () => {
+    document.documentElement.classList.add("dark");
+    document.documentElement.dataset["theme"] = "dark";
+    const { container: darkContainer } = render(<Intro />);
+    const darkVideo = darkContainer.querySelector("video");
+    expect(darkVideo).not.toBeNull();
+    expect(darkVideo?.getAttribute("src")).toBe("/videos/intro-dark.mp4");
+
+    cleanup();
+    sessionStorage.clear();
+    document.documentElement.classList.remove("dark");
+    document.documentElement.dataset["theme"] = "light";
+
+    const { container: lightContainer } = render(<Intro />);
+    const lightVideo = lightContainer.querySelector("video");
+    expect(lightVideo).not.toBeNull();
+    expect(lightVideo?.getAttribute("src")).toBe("/videos/intro-light.mp4");
+  });
+});
