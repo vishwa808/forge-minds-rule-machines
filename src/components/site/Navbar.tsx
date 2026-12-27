@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Mail, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.webp";
+import { applyTheme, getEffectiveTheme, subscribeSystemTheme, type ThemeMode } from "@/lib/theme";
 import { BRAND, CONTACT, getWhatsAppHref, NAV_LINKS } from "./site-links";
 
 function isActive(pathname: string, to: string) {
@@ -13,10 +14,23 @@ function isActive(pathname: string, to: string) {
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setTheme(getEffectiveTheme());
+    return subscribeSystemTheme(setTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const current = theme ?? getEffectiveTheme();
+    const next: ThemeMode = current === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+    setTheme(next);
+  };
 
   // Single passive scroll listener throttled with rAF for GPU scaleX progress bar + header border.
   useEffect(() => {
@@ -137,10 +151,39 @@ export function Navbar() {
             <Link
               to="/contact"
               search={{}}
-              className="btn-sheen hidden rounded-lg bg-primary/12 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
+              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary/12 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
             >
               Get a Quote
             </Link>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light theme"
+                  : theme === "light"
+                    ? "Switch to dark theme"
+                    : "Toggle color theme"
+              }
+              aria-pressed={theme === "dark"}
+              title={
+                theme === "dark"
+                  ? "Switch to light theme"
+                  : theme === "light"
+                    ? "Switch to dark theme"
+                    : "Toggle color theme"
+              }
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card/80 text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-[0.96]"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : theme === "light" ? (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Sun className="h-4 w-4 opacity-0" aria-hidden="true" />
+              )}
+            </button>
 
             <button
               ref={menuButtonRef}
