@@ -1,44 +1,87 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import logoMark from "@/assets/logo-mark.webp";
-import { getPerfTier, type PerfTier } from "@/lib/device-tier";
+import { THEME_STORAGE_KEY, type ThemeMode } from "@/lib/theme";
 import { BRAND } from "./site-links";
 
-const SESSION_KEY = "a2-intro-played";
+const SESSION_KEY = "asi-intro-seen";
+const FADE_DURATION_MS = 500;
+const FALLBACK_TIMEOUT_MS = 6500;
 
-const TIER_TIMING: Record<PerfTier, { exitAt: number; doneAt: number }> = {
-  high: { exitAt: 1850, doneAt: 2350 },
-  balanced: { exitAt: 1300, doneAt: 1750 },
-  lite: { exitAt: 520, doneAt: 800 },
-};
+function detectInitialTheme(): ThemeMode {
+  if (typeof document !== "undefined") {
+    const root = document.documentElement;
+    if (root.classList.contains("dark") || root.dataset["theme"] === "dark") {
+      return "dark";
+    }
+    if (root.dataset["theme"] === "light") {
+      return "light";
+    }
+  }
+  if (typeof window !== "undefined") {
+    try {
+      const saved =
+        window.localStorage.getItem(THEME_STORAGE_KEY) ?? window.localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {
+      /* storage unavailable */
+    }
+    if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+  }
+  return "light";
+}
+
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 /**
- * Adaptive Intro (Light & Dark theme-aware):
- * - high: Royal 4-beat sequence (~2.35s) with gold corner brackets & diagonal sheen sweep
- * - balanced: Crisp GPU sequence (~1.75s) without sheen sweep
- * - lite: Ultra-snappy ~0.8s simple opacity fade (bypassed immediately on reduced-motion)
+ * Theme-aware fullscreen video intro splash.
+ * - Renders null during SSR and before client check so page HTML is never hidden.
+ * - Loads ONLY the single video matching the initial active theme.
+ * - Plays once per browser session (sessionStorage `asi-intro-seen`), honors
+ *   `prefers-reduced-motion`, supports `Escape` & `Skip Intro`, and fades out cleanly.
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
-  const [tier, setTier] = useState<PerfTier>("balanced");
-  const timers = useRef<number[]>([]);
+  const [introTheme, setIntroTheme] = useState<ThemeMode>("light");
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const exitingRef = useRef(false);
+  const fallbackTimerRef = useRef<number | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
 
   const clearTimers = useCallback(() => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
   }, []);
 
-  const finish = useCallback(
-    (markPlayed = true) => {
+  const dismiss = useCallback(
+    (immediate = false) => {
+      if (exitingRef.current) return;
+      exitingRef.current = true;
+      markIntroSeen();
       clearTimers();
-      if (markPlayed) {
-        try {
-          sessionStorage.setItem(SESSION_KEY, "1");
-        } catch {
-          /* storage unavailable */
-        }
+
+      if (immediate) {
+        setPhase("hidden");
+        return;
       }
-      setPhase("hidden");
+
+      setPhase("exit");
+      fadeTimerRef.current = window.setTimeout(() => {
+        setPhase("hidden");
+      }, FADE_DURATION_MS);
     },
     [clearTimers],
   );
@@ -50,143 +93,80 @@ export function Intro() {
       /* continue */
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finish(true);
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      markIntroSeen();
       return;
     }
 
-    const currentTier = getPerfTier();
-    setTier(currentTier);
-    const { exitAt, doneAt } = TIER_TIMING[currentTier];
-
+    setIntroTheme(detectInitialTheme());
     setPhase("play");
-    timers.current.push(
-      window.setTimeout(() => setPhase("exit"), exitAt),
-      window.setTimeout(() => finish(true), doneAt),
-    );
+
+    fallbackTimerRef.current = window.setTimeout(() => {
+      dismiss(false);
+    }, FALLBACK_TIMEOUT_MS);
 
     return clearTimers;
-  }, [clearTimers, finish]);
+  }, [clearTimers, dismiss]);
 
   useEffect(() => {
-    if (phase === "hidden") return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") finish(true);
+    if (phase !== "play") return;
+
+    const video = videoRef.current;
+    if (video) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          dismiss(true);
+        });
+      }
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        dismiss(false);
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [finish, phase]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [dismiss, phase]);
 
   if (phase === "hidden") return null;
 
-  const isLite = tier === "lite";
-  const isHigh = tier === "high";
-  const { exitAt } = TIER_TIMING[tier];
+  const isDark = introTheme === "dark";
+  const videoSrc = isDark ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
 
   return (
     <div
+      role="region"
       aria-label={`${BRAND.legalName} introduction`}
-      className={`fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-background ${
-        phase === "exit" ? "pointer-events-none" : ""
-      }`}
-      style={{
-        willChange: "transform, opacity",
-        animation:
-          phase === "exit"
-            ? isLite
-              ? "intro-curtain-up 260ms ease-out forwards"
-              : "intro-curtain-up 480ms var(--ease-royal) forwards"
-            : undefined,
-      }}
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-500 ${
+        isDark ? "bg-[#0B1F17]" : "bg-[#F7F8F7]"
+      } ${phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
-      {/* Subtle static ambient radial behind emblem */}
-      {!isLite && (
-        <div aria-hidden="true" className="bg-ambient-glow pointer-events-none absolute inset-0" />
-      )}
+      <video
+        ref={videoRef}
+        src={videoSrc}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={() => dismiss(false)}
+        onError={() => dismiss(true)}
+        className="h-full w-full max-h-[100dvh] max-w-full object-contain"
+      />
 
-      {/* Corner brackets + emblem + wordmark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative flex flex-col items-center px-8 py-10 sm:px-14 sm:py-12"
-        style={isLite ? undefined : { animation: "intro-bracket-in 480ms var(--ease-royal) both" }}
-      >
-        <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-[var(--gold)]/70" />
-        <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-[var(--gold)]/70" />
-        <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[var(--gold)]/70" />
-        <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-[var(--gold)]/70" />
-
-        <div
-          className="relative overflow-hidden"
-          style={
-            isLite
-              ? undefined
-              : { animation: "intro-logo-settle 600ms var(--ease-royal) 120ms both" }
-          }
-        >
-          <img
-            src={logoMark}
-            alt=""
-            aria-hidden="true"
-            width={200}
-            height={93}
-            className="h-auto w-[min(48vw,200px)]"
-          />
-          {isHigh && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-              style={{ animation: "intro-sheen-sweep 820ms var(--ease-royal) 480ms both" }}
-            />
-          )}
-        </div>
-
-        <p
-          className="font-display mt-6 text-center text-lg font-bold tracking-[0.2em] text-foreground uppercase sm:text-xl"
-          style={
-            isLite
-              ? undefined
-              : { animation: "intro-wordmark-in 500ms var(--ease-royal) 380ms both" }
-          }
-        >
-          {BRAND.name}
-        </p>
-        <p
-          className="mt-2 text-center text-xs font-semibold tracking-[0.24em] text-[var(--gold)] uppercase"
-          style={
-            isLite
-              ? undefined
-              : { animation: "intro-wordmark-in 500ms var(--ease-royal) 520ms both" }
-          }
-        >
-          {BRAND.tagline}
-        </p>
-      </div>
-
-      {/* Bottom progress hairline above safe-area-inset-bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 flex justify-center px-8"
-        style={{ bottom: "calc(1.75rem + env(safe-area-inset-bottom))" }}
-      >
-        <div className="h-[1.5px] w-48 overflow-hidden rounded-full bg-border">
-          <div
-            className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] to-primary"
-            style={{
-              animation: `intro-progress-bar ${exitAt}ms var(--ease-royal) both`,
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Thumb-friendly Skip button */}
       <button
         type="button"
-        onClick={() => finish(true)}
-        aria-label="Skip brand introduction"
-        className="absolute right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-card/90 px-4 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground active:scale-[0.985] sm:right-8"
+        onClick={() => dismiss(false)}
+        aria-label="Skip intro video"
+        className={`fixed right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-4 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur-sm transition-colors active:scale-[0.98] sm:right-8 ${
+          isDark
+            ? "border-[#E6EEEA]/20 bg-[#060B09]/80 text-[#F4F6F5] hover:border-[#34D399]/60 hover:text-[#34D399]"
+            : "border-[#0B1A14]/15 bg-white/85 text-[#101A16] hover:border-[#065F46]/50 hover:text-[#065F46]"
+        }`}
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
-        Skip
+        Skip Intro
       </button>
     </div>
   );
