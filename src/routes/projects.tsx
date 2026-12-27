@@ -2,9 +2,6 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import prizeDistributionPhotoOne from "@/assets/asi-forge-2026-prize-distribution-01.jpg.asset.json";
-import prizeDistributionPhotoTwo from "@/assets/asi-forge-2026-prize-distribution-02.jpg.asset.json";
-import prizeDistributionPhotoThree from "@/assets/asi-forge-2026-prize-distribution-03.jpg.asset.json";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -71,15 +68,15 @@ export const Route = createFileRoute("/projects")({
 
 const ASI_FORGE_PHOTOS = [
   {
-    src: prizeDistributionPhotoOne.url,
+    src: "/images/asi-forge-2026-prize-distribution-01.jpg",
     alt: "Participants receive certificates during the ASI FORGE 2026 prize distribution at Loyola Institute of Technology & Science, Kanyakumari.",
   },
   {
-    src: prizeDistributionPhotoTwo.url,
+    src: "/images/asi-forge-2026-prize-distribution-02.jpg",
     alt: "Participants stand with their certificates at the ASI FORGE 2026 prize distribution.",
   },
   {
-    src: prizeDistributionPhotoThree.url,
+    src: "/images/asi-forge-2026-prize-distribution-03.jpg",
     alt: "Participants and institute representatives at the ASI FORGE 2026 prize distribution in Kanyakumari.",
   },
 ];

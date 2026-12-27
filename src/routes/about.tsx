@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Compass, Eye, Hammer, HeartHandshake, Lightbulb, ShieldCheck } from "lucide-react";
 
-import founderImage from "@/assets/founder-vishwa.jpg.asset.json";
 import labImage from "@/assets/projects-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
@@ -188,7 +187,7 @@ function AboutPage() {
           <Reveal>
             <figure className="surface-card glow-emerald mx-auto max-w-sm overflow-hidden rounded-2xl p-2.5">
               <img
-                src={founderImage.url}
+                src="/images/founder-vishwa.jpg"
                 alt={`${BRAND.founder.name}, ${BRAND.founder.role} of ${BRAND.legalName}`}
                 width={1024}
                 height={1536}
