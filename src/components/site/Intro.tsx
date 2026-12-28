@@ -61,29 +61,41 @@ export function shouldSkipIntroVideo(): boolean {
   return getIntroSkipReason() !== null;
 }
 
-export function detectInitialTheme(): ThemeMode {
+export function detectInitialThemeWithSource(): { theme: ThemeMode; source: string } {
   if (typeof document !== "undefined") {
     const root = document.documentElement;
-    if (root.classList.contains("dark") || root.dataset["theme"] === "dark") {
-      return "dark";
+    if (root.classList.contains("dark")) {
+      return { theme: "dark", source: "dom-class" };
+    }
+    if (root.dataset["theme"] === "dark") {
+      return { theme: "dark", source: "dom-data-theme" };
     }
     if (root.dataset["theme"] === "light") {
-      return "light";
+      return { theme: "light", source: "dom-data-theme" };
     }
   }
   if (typeof window !== "undefined") {
     try {
-      const saved =
-        window.localStorage.getItem(THEME_STORAGE_KEY) ?? window.localStorage.getItem("theme");
-      if (saved === "dark" || saved === "light") return saved;
+      const a2Saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (a2Saved === "dark" || a2Saved === "light") {
+        return { theme: a2Saved, source: `localStorage:${THEME_STORAGE_KEY}` };
+      }
+      const legacySaved = window.localStorage.getItem("theme");
+      if (legacySaved === "dark" || legacySaved === "light") {
+        return { theme: legacySaved, source: "localStorage:theme" };
+      }
     } catch {
       /* storage unavailable */
     }
     if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-      return "dark";
+      return { theme: "dark", source: "matchMedia" };
     }
   }
-  return "light";
+  return { theme: "light", source: "default" };
+}
+
+export function detectInitialTheme(): ThemeMode {
+  return detectInitialThemeWithSource().theme;
 }
 
 function markIntroSeen() {
@@ -110,14 +122,15 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
 /**
  * Adaptive, GPU-composited fullscreen video intro splash.
  * - Renders null during SSR and before client check so page HTML is never hidden.
- * - Skips MP4 download/decode only on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
- * - Loads ONLY the single video matching the initial active theme.
- * - Marks `sessionStorage["asi-intro-seen"]` only when playback actually starts or on dismiss.
- * - Supports `?intro=1` to bypass sessionStorage for testing (with console.info diagnostics).
+ * - Strictly matches Light (/videos/intro-light.mp4) vs Dark (/videos/intro-dark.mp4)
+ *   using the exact theme state set by the <head> script & Navbar toggle.
+ * - Skips MP4 download/decode on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
+ * - Marks `sessionStorage["asi-intro-seen"]` only when playback starts or on dismiss.
+ * - Supports `?intro=1` to force playback for manual testing with `console.info` diagnostics.
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
-  const [introTheme, setIntroTheme] = useState<ThemeMode>("light");
+  const [introTheme, setIntroTheme] = useState<ThemeMode | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitingRef = useRef(false);
   const hasStartedRef = useRef(false);
@@ -158,7 +171,12 @@ export function Intro() {
       clearAllTimers();
 
       if (debugRef.current) {
-        console.info("[Intro]", { event: "dismiss", reason, immediate });
+        console.info("[Intro]", {
+          event: "dismiss",
+          reason,
+          immediate,
+          readyState: videoRef.current?.readyState ?? null,
+        });
       }
 
       if (immediate) {
@@ -182,10 +200,10 @@ export function Intro() {
     const debug = isIntroDebugMode();
     debugRef.current = debug;
 
-    const perfTier = getPerfTier();
-    const initialTheme = detectInitialTheme();
+    const perf = getPerfTier();
+    const { theme: resolvedTheme, source: themeSource } = detectInitialThemeWithSource();
     const chosenSrc =
-      initialTheme === "dark" ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
+      resolvedTheme === "dark" ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
 
     if (!debug) {
       try {
@@ -193,33 +211,33 @@ export function Intro() {
       } catch {
         /* continue */
       }
-    }
 
-    const skipReason = getIntroSkipReason();
-    if (skipReason) {
-      if (debug) {
-        console.info("[Intro]", {
-          event: "skip",
-          reason: skipReason,
-          theme: initialTheme,
-          src: chosenSrc,
-          perfTier,
-        });
+      const skipReason = getIntroSkipReason();
+      if (skipReason) {
+        return;
       }
-      return;
     }
 
     if (debug) {
+      const nav = navigator as NavigatorWithHints;
+      const reducedMotion =
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
       console.info("[Intro]", {
-        event: "mount",
-        theme: initialTheme,
+        event: "mounted",
+        themeSource,
+        resolvedTheme,
         src: chosenSrc,
-        perfTier,
-        bypassSessionStorage: debug,
+        reducedMotion,
+        perf,
+        conn: nav.connection
+          ? { saveData: nav.connection.saveData, effectiveType: nav.connection.effectiveType }
+          : null,
+        deviceMemory: nav.deviceMemory ?? null,
+        forcedByQuery: true,
       });
     }
 
-    setIntroTheme(initialTheme);
+    setIntroTheme(resolvedTheme);
     setPhase("play");
 
     startupTimerRef.current = window.setTimeout(() => {
@@ -248,10 +266,28 @@ export function Intro() {
       video.defaultMuted = true;
       video.playsInline = true;
       const playPromise = video.play?.();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch((err: unknown) => {
-          dismiss(true, `play-rejected:${err instanceof Error ? err.name : "unknown"}`);
-        });
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(
+          () => {
+            if (debugRef.current) {
+              console.info("[Intro]", {
+                event: "play-resolved",
+                readyState: video.readyState,
+              });
+            }
+          },
+          (err: unknown) => {
+            const name = err instanceof Error ? err.name : "unknown";
+            if (debugRef.current) {
+              console.info("[Intro]", {
+                event: "play-rejected",
+                error: name,
+                readyState: video.readyState,
+              });
+            }
+            dismiss(true, `play-rejected:${name}`);
+          },
+        );
       }
     }
 
@@ -284,7 +320,10 @@ export function Intro() {
     }
     clearStallTimer();
     if (debugRef.current) {
-      console.info("[Intro]", { event: "playing" });
+      console.info("[Intro]", {
+        event: "playing",
+        readyState: videoRef.current?.readyState ?? null,
+      });
     }
   };
 
@@ -295,7 +334,7 @@ export function Intro() {
     }, STALL_TIMEOUT_MS);
   };
 
-  if (phase === "hidden") return null;
+  if (phase === "hidden" || introTheme === null) return null;
 
   const isDark = introTheme === "dark";
   const videoSrc = isDark ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
@@ -304,6 +343,7 @@ export function Intro() {
     <div
       role="region"
       aria-label={`${BRAND.legalName} introduction`}
+      data-intro-theme={introTheme}
       className={`fixed inset-0 z-[100] flex h-screen w-screen items-center justify-center overflow-hidden transition-opacity duration-500 ${
         isDark ? "bg-[#0B1F17]" : "bg-[#F7F8F7]"
       } ${phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"}`}
