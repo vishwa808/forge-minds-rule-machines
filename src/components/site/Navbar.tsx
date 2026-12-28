@@ -111,11 +111,11 @@ export function Navbar() {
             aria-label={`${BRAND.legalName} — home`}
           >
             <img
-              src="/favicon.svg"
+              src="/logo.png"
               alt={`${BRAND.legalName} logo`}
               width={32}
               height={32}
-              className="h-8 w-8 shrink-0 rounded-lg"
+              className="h-8 w-8 shrink-0 object-contain"
             />
             <span className="font-display truncate text-sm font-semibold tracking-[0.16em] text-foreground sm:text-base">
               A² INNOVATIONS
