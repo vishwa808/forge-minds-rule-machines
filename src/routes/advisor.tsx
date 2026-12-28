@@ -223,12 +223,29 @@ function AdvisorPage() {
             <div
               aria-busy="true"
               aria-label="Generating recommendations"
-              className="surface-card grid gap-5 p-6 sm:p-8"
+              className="surface-card relative grid gap-5 overflow-hidden p-6 sm:p-8"
             >
-              <div className="h-5 w-3/4 animate-pulse rounded-md bg-surface-elevated" />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="h-36 animate-pulse rounded-xl border border-border bg-surface-elevated" />
-                <div className="h-36 animate-pulse rounded-xl border border-border bg-surface-elevated" />
+              <div
+                aria-hidden="true"
+                className="advisor-scanline pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-primary/14 to-transparent"
+              />
+              <div className="relative flex items-center gap-3">
+                <div className="flex h-6 items-end gap-1" aria-hidden="true">
+                  {[0, 120, 240, 360, 480].map((delayMs) => (
+                    <span
+                      key={delayMs}
+                      className="advisor-wave-bar h-5 w-1 origin-bottom rounded-full bg-primary"
+                      style={{ animationDelay: `${delayMs}ms` }}
+                    />
+                  ))}
+                </div>
+                <span className="font-display text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+                  Mapping requirement to registered services
+                </span>
+              </div>
+              <div className="relative grid gap-4 sm:grid-cols-2">
+                <div className="h-32 rounded-xl border border-border bg-surface-elevated/80" />
+                <div className="h-32 rounded-xl border border-border bg-surface-elevated/80" />
               </div>
             </div>
           )}

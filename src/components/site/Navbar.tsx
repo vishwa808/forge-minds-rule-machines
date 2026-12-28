@@ -198,15 +198,14 @@ export function Navbar() {
         </nav>
 
         {/* GPU scaleX scroll progress hairline */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px]"
-        >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px]">
           <div
             ref={progressBarRef}
-            className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] via-primary to-emerald-bright"
-            style={{ transform: "scaleX(0)", willChange: "transform" }}
-          />
+            className="relative h-full w-full origin-left bg-gradient-to-r from-primary via-[#0D9488] to-[var(--accent-gold)]"
+            style={{ transform: "scaleX(0)" }}
+          >
+            <span className="absolute -right-1 -top-[2px] h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]" />
+          </div>
         </div>
       </header>
 

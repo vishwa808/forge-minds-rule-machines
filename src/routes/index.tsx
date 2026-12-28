@@ -4,7 +4,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import labImage from "@/assets/projects-lab.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
+import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { Reveal } from "@/components/site/Reveal";
+import { useCipherReveal } from "@/lib/use-motion";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
 import {
@@ -111,6 +113,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const eyebrowText = useCipherReveal("AI · AUTOMATION · IOT · R&D", 440);
+
   return (
     <main id="main">
       {/* ---------------- Hero ---------------- */}
@@ -120,7 +124,7 @@ function HomePage() {
           className="absolute inset-0"
           style={{ background: "var(--hero-scrim)" }}
         />
-        {/* Crisp daylight architectural hairline grid */}
+        {/* Crisp daylight architectural hairline grid + adaptive 2D force-field lattice */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="bg-grid absolute inset-0 opacity-60" />
           <div className="container-site relative h-full">
@@ -129,17 +133,33 @@ function HomePage() {
             <span className="absolute inset-y-0 right-5 w-px bg-foreground/[0.045] sm:right-8" />
           </div>
         </div>
+        <HeroFieldCanvas />
 
         <div className="container-site relative my-auto py-8 sm:py-12">
           <Reveal immediate className="max-w-3xl">
-            <p className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+            <p
+              aria-label="AI · AUTOMATION · IOT · R&D"
+              className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase tabular-nums"
+            >
               <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              AI · AUTOMATION · IOT · R&amp;D
+              <span aria-hidden="true">{eyebrowText}</span>
             </p>
             <h1 className="font-display mt-5 text-[clamp(2.85rem,5.4vw,5.15rem)] leading-[0.98] font-bold tracking-[-0.04em] text-balance">
-              <span className="block text-foreground">Forge the Mind.</span>
-              <span className="block bg-clip-text text-primary [background-image:var(--hero-rule-gradient)] [-webkit-text-fill-color:transparent]">
-                Rule the Machine.
+              <span className="hero-mask-line">
+                <span
+                  className="hero-mask-inner text-foreground"
+                  style={{ "--mask-delay": "60ms" } as React.CSSProperties}
+                >
+                  Forge the Mind.
+                </span>
+              </span>
+              <span className="hero-mask-line">
+                <span
+                  className="hero-mask-inner bg-clip-text text-primary [background-image:var(--hero-rule-gradient)] [-webkit-text-fill-color:transparent]"
+                  style={{ "--mask-delay": "160ms" } as React.CSSProperties}
+                >
+                  Rule the Machine.
+                </span>
               </span>
             </h1>
             <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[var(--body)] sm:text-lg">
@@ -149,9 +169,15 @@ function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/services"
-                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
+                data-cursor="EXPLORE"
+                className="btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
               >
-                Explore Capabilities
+                <span className="kinetic-label">
+                  <span className="kinetic-label-primary">Explore Capabilities</span>
+                  <span className="kinetic-label-twin" aria-hidden="true">
+                    Explore Capabilities
+                  </span>
+                </span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -159,9 +185,15 @@ function HomePage() {
               </Link>
               <Link
                 to="/advisor"
-                className="group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
+                data-cursor="OPEN"
+                className="btn-kinetic group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
               >
-                Try AI Solution Advisor
+                <span className="kinetic-label">
+                  <span className="kinetic-label-primary">Try AI Solution Advisor</span>
+                  <span className="kinetic-label-twin" aria-hidden="true">
+                    Try AI Solution Advisor
+                  </span>
+                </span>
                 <ArrowUpRight
                   className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

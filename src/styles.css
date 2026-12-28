@@ -54,6 +54,10 @@
   color-scheme: light dark;
   --radius: 0.625rem;
   --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-kinetic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Light Mode (Warm Daylight White + Luminous Emerald & Teal) */
   --background: #fafbf9;
@@ -612,3 +616,217 @@
     object-fit: contain;
   }
 }
+
+/* ---------- Kinetic Precision-Physics Motion System ---------- */
+
+/* Below-the-fold layout/paint skip (NEVER apply to Navbar, Hero, or BrandLogo ancestors). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+
+/* Hero split-line mask curtain */
+.hero-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-mask-inner {
+  display: block;
+  animation: hero-mask-rise 720ms var(--ease-out-expo) var(--mask-delay, 0ms) both;
+}
+
+@keyframes hero-mask-rise {
+  from {
+    transform: translate3d(0, 108%, 0) skewY(2.5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) skewY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Cursor-origin liquid bloom & shockwave on buttons */
+.btn-kinetic {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--ease-spring),
+    background-color 220ms var(--ease-spring),
+    border-color 220ms var(--ease-spring),
+    color 220ms var(--ease-spring);
+}
+
+.btn-kinetic:active {
+  transform: scale(0.96);
+}
+
+.btn-kinetic::before {
+  content: "";
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 62%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 520ms var(--ease-out-expo),
+    opacity 420ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-kinetic:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.btn-shockwave {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: btn-shockwave-ring 520ms var(--ease-out-expo) forwards;
+}
+
+@keyframes btn-shockwave-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(9);
+    opacity: 0;
+  }
+}
+
+/* Dual-layer kinetic label roll */
+.kinetic-label {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.kinetic-label-primary,
+.kinetic-label-twin {
+  display: inline-block;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.kinetic-label-twin {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 115%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .kinetic-label-primary,
+  .btn-kinetic:hover .kinetic-label-primary {
+    transform: translate3d(0, -115%, 0);
+  }
+  .group:hover .kinetic-label-twin,
+  .btn-kinetic:hover .kinetic-label-twin {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Aperture / blueprint iris reveal (GPU clip-path + transform + opacity) */
+.reveal-iris {
+  clip-path: inset(0 0 14% 0 round 12px);
+  transform: translate3d(0, 18px, 0);
+  opacity: 0;
+  transition:
+    clip-path 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    opacity 440ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+.reveal-iris.reveal-visible {
+  clip-path: inset(0 0 0 0 round 12px);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* AI Advisor neural scanline & harmonic wave */
+@keyframes advisor-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes advisor-scanline {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+.advisor-wave-bar {
+  animation: advisor-wave 950ms var(--ease-kinetic) infinite;
+}
+
+.advisor-scanline {
+  animation: advisor-scanline 1.6s var(--ease-kinetic) infinite;
+}
+
+/* Low-tier & reduced-motion instant safety overrides */
+[data-perf="lite"] .hero-mask-inner,
+[data-perf="lite"] .advisor-wave-bar,
+[data-perf="lite"] .advisor-scanline {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+[data-perf="lite"] .btn-kinetic::before,
+[data-perf="lite"] .btn-shockwave {
+  display: none !important;
+}
+
+[data-perf="lite"] .reveal-iris {
+  clip-path: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mask-inner,
+  .advisor-wave-bar,
+  .advisor-scanline {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .btn-kinetic::before,
+  .btn-shockwave {
+    display: none !important;
+  }
+  .reveal-iris {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+

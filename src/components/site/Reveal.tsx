@@ -69,7 +69,10 @@ export function Reveal({
     const rect = el.getBoundingClientRect();
     if (rect.top <= window.innerHeight * 0.96) return;
 
-    setEffectiveDelay(getTierDelay(delay, getPerfTier()));
+    const tier = getPerfTier();
+    if (tier === "lite") return;
+
+    setEffectiveDelay(getTierDelay(delay, tier));
     setAnimatePending(true);
     setVisible(false);
 
@@ -83,7 +86,7 @@ export function Reveal({
   }, [delay, immediate]);
 
   const Component = Tag as "div";
-  const revealCls = animatePending ? `reveal-animate ${visible ? "reveal-visible" : ""}` : "";
+  const revealCls = animatePending ? `reveal-iris ${visible ? "reveal-visible" : ""}` : "";
 
   return (
     <Component

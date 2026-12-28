@@ -1,0 +1,223 @@
+import { useEffect, useRef, useState, type RefObject } from "react";
+
+import {
+  getGpuMotionConfig,
+  getGpuTier,
+  subscribeGpuTier,
+  type GpuMotionConfig,
+  type GpuTier,
+} from "./device-tier";
+
+/** Refresh-rate independent exponential smoothing factor (identical feel across 60/90/120/144Hz). */
+export function dampFactor(lambda: number, dtSec: number): number {
+  return 1 - Math.exp(-lambda * Math.min(Math.max(dtSec, 0), 0.05));
+}
+
+export function clampDt(now: number, last: number): number {
+  return Math.min(Math.max((now - last) / 1000, 0), 0.05);
+}
+
+/** SSR-safe reactive GPU tier and motion config hook. */
+export function useGpuTier(): { tier: GpuTier; config: GpuMotionConfig } {
+  const [tier, setTier] = useState<GpuTier>("balanced");
+
+  useEffect(() => {
+    setTier(getGpuTier());
+    return subscribeGpuTier(setTier);
+  }, []);
+
+  return { tier, config: getGpuMotionConfig(tier) };
+}
+
+/** Subtle damped magnetic pull toward pointer on ultra + fine-pointer desktops. */
+export function useMagnetic<T extends HTMLElement>(
+  strength = 5,
+): {
+  ref: RefObject<T | null>;
+  onPointerMove: (e: React.PointerEvent<T>) => void;
+  onPointerLeave: () => void;
+} {
+  const ref = useRef<T | null>(null);
+  const enabledRef = useRef(false);
+
+  useEffect(() => {
+    const update = (tier: GpuTier) => {
+      enabledRef.current = getGpuMotionConfig(tier).enableMagnetic;
+    };
+    update(getGpuTier());
+    return subscribeGpuTier(update);
+  }, []);
+
+  const onPointerMove = (e: React.PointerEvent<T>) => {
+    const el = ref.current;
+    if (!el || !enabledRef.current || e.pointerType === "touch") return;
+    const rect = el.getBoundingClientRect();
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2 || 1);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1);
+    el.style.willChange = "transform";
+    el.style.transform = `translate3d(${(relX * strength).toFixed(2)}px, ${(relY * strength).toFixed(2)}px, 0)`;
+  };
+
+  const onPointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transform = "";
+    el.style.willChange = "auto";
+  };
+
+  return { ref, onPointerMove, onPointerLeave };
+}
+
+const CIPHER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·";
+
+/**
+ * Decodes eyebrow text via crisp glyph scramble on ultra tier.
+ * Always renders exact final text in SSR, DOM aria-label, tests, and lite/balanced tiers.
+ */
+export function useCipherReveal(text: string, durationMs = 460): string {
+  const [display, setDisplay] = useState(text);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const config = getGpuMotionConfig(getGpuTier());
+    if (!config.enableCipher) {
+      setDisplay(text);
+      return;
+    }
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / durationMs, 1);
+      const lockedCount = Math.floor(progress * text.length);
+      let out = "";
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i] ?? "";
+        if (i < lockedCount || ch === " " || ch === "·") {
+          out += ch;
+        } else {
+          out += CIPHER_CHARS[(i * 7 + Math.floor(now / 38)) % CIPHER_CHARS.length] ?? ch;
+        }
+      }
+      setDisplay(out);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setDisplay(text);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      setDisplay(text);
+    };
+  }, [durationMs, text]);
+
+  return display;
+}
+
+/** Gentle 3D micro-tilt with dynamic will-change promotion on ultra + fine-pointer devices. */
+export function useTilt3D<T extends HTMLElement>(maxDeg = 4.5) {
+  const ref = useRef<T | null>(null);
+  const enabledRef = useRef(false);
+
+  useEffect(() => {
+    const update = (tier: GpuTier) => {
+      enabledRef.current = getGpuMotionConfig(tier).enableTilt3D;
+    };
+    update(getGpuTier());
+    return subscribeGpuTier(update);
+  }, []);
+
+  const onPointerMove = (e: React.PointerEvent<T>) => {
+    const el = ref.current;
+    if (!el || !enabledRef.current || e.pointerType === "touch") return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / (rect.width || 1) - 0.5;
+    const ny = (e.clientY - rect.top) / (rect.height || 1) - 0.5;
+    el.style.willChange = "transform";
+    el.style.setProperty("--mx", `${((nx + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty("--my", `${((ny + 0.5) * 100).toFixed(1)}%`);
+    el.style.transform = `perspective(900px) rotateX(${(-ny * maxDeg * 2).toFixed(2)}deg) rotateY(${(nx * maxDeg * 2).toFixed(2)}deg) translate3d(0,-2px,0)`;
+  };
+
+  const onPointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transform = "";
+    el.style.willChange = "auto";
+  };
+
+  return { ref, onPointerMove, onPointerLeave };
+}
+
+/** Smooth click-drag horizontal scroll rail for filter chip rows. */
+export function useDragRail<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  const state = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+
+  const onPointerDown = (e: React.PointerEvent<T>) => {
+    const el = ref.current;
+    if (!el || e.button !== 0) return;
+    state.current = { active: true, startX: e.clientX, startScroll: el.scrollLeft, moved: false };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<T>) => {
+    const el = ref.current;
+    if (!el || !state.current.active) return;
+    const dx = e.clientX - state.current.startX;
+    if (Math.abs(dx) > 4) state.current.moved = true;
+    el.scrollLeft = state.current.startScroll - dx;
+  };
+
+  const end = () => {
+    state.current.active = false;
+  };
+
+  return {
+    ref,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: end,
+    onPointerLeave: end,
+    onPointerCancel: end,
+  };
+}
+
+/** Passive scroll velocity tracker returning clamped degrees (-1.2 to +1.2) on ultra tier. */
+export function useScrollVelocity(maxDeg = 1.2): number {
+  const [skew, setSkew] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!getGpuMotionConfig(getGpuTier()).enableScrollShear) return;
+
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let timer = 0;
+
+    const onScroll = () => {
+      const now = performance.now();
+      const dt = Math.max(now - lastT, 16);
+      const dy = window.scrollY - lastY;
+      const v = dy / dt;
+      const next = Math.max(-maxDeg, Math.min(maxDeg, v * 0.6));
+      setSkew(Number(next.toFixed(2)));
+      lastY = window.scrollY;
+      lastT = now;
+
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setSkew(0), 120);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [maxDeg]);
+
+  return skew;
+}

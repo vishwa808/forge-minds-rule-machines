@@ -285,7 +285,7 @@ export function ServicesPage() {
           </div>
 
           {/* Registered Activity Index (10 active NIC codes) */}
-          <div className="surface-card mt-14 overflow-hidden">
+          <div className="surface-card cv-auto mt-14 overflow-hidden">
             <div className="border-b border-border bg-surface-elevated px-5 py-4 sm:px-6">
               <h3 className="font-display text-base font-bold text-foreground sm:text-lg">
                 Registered Activity Index ({BRAND.udyam})

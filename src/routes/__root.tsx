@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Intro } from "@/components/site/Intro";
+import { KineticCursor } from "@/components/site/KineticCursor";
 import { BackToTop } from "@/components/site/BackToTop";
 import { Toaster } from "@/components/ui/sonner";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
@@ -201,6 +202,7 @@ function RootComponent() {
         Skip to main content
       </a>
       <Intro />
+      <KineticCursor />
       <div className="flex min-h-dvh flex-col">
         <Navbar />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

@@ -8,7 +8,23 @@ import type { DeckSlide } from "@/lib/decks";
 export function DeckViewer({ title, slides }: { title: string; slides: DeckSlide[] }) {
   const [index, setIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragState = useRef<{
+    active: boolean;
+    startX: number;
+    lastX: number;
+    lastT: number;
+    vx: number;
+    width: number;
+  }>({
+    active: false,
+    startX: 0,
+    lastX: 0,
+    lastT: 0,
+    vx: 0,
+    width: 600,
+  });
   const total = slides.length;
   const active = slides[index] ?? slides[0]!;
 
@@ -53,22 +69,65 @@ export function DeckViewer({ title, slides }: { title: string; slides: DeckSlide
     }
   }
 
+  const onCardPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("a, button, input, select, textarea")) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    dragState.current = {
+      active: true,
+      startX: e.clientX,
+      lastX: e.clientX,
+      lastT: performance.now(),
+      vx: 0,
+      width: rect.width || 600,
+    };
+    setIsDragging(true);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore in jsdom */
+    }
+  };
+
+  const onCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!dragState.current.active) return;
+    const now = performance.now();
+    const dt = Math.max(now - dragState.current.lastT, 8);
+    dragState.current.vx = (e.clientX - dragState.current.lastX) / dt;
+    dragState.current.lastX = e.clientX;
+    dragState.current.lastT = now;
+
+    let dx = e.clientX - dragState.current.startX;
+    // Rubber-band elasticity at first/last slide boundaries
+    if ((index === 0 && dx > 0) || (index === total - 1 && dx < 0)) {
+      dx *= 0.32;
+    }
+    setDragX(dx);
+  };
+
+  const endDrag = () => {
+    if (!dragState.current.active) return;
+    dragState.current.active = false;
+    setIsDragging(false);
+
+    const dx = dragState.current.lastX - dragState.current.startX;
+    const threshold = Math.max(55, dragState.current.width * 0.18);
+    const flickedNext = dragState.current.vx < -0.55 && dx < -24;
+    const flickedPrev = dragState.current.vx > 0.55 && dx > 24;
+
+    if ((dx <= -threshold || flickedNext) && index < total - 1) {
+      goNext();
+    } else if ((dx >= threshold || flickedPrev) && index > 0) {
+      goPrev();
+    }
+    setDragX(0);
+  };
+
+  const tiltDeg = Math.max(-10, Math.min(10, dragX * 0.032));
   const progressPct = ((index + 1) / Math.max(1, total)) * 100;
 
   return (
-    <div
-      className="flex min-h-[calc(100dvh-5rem)] flex-col justify-between bg-background px-4 py-6 sm:px-8"
-      onTouchStart={(e) => {
-        touchStartX.current = e.touches[0]?.clientX ?? null;
-      }}
-      onTouchEnd={(e) => {
-        if (touchStartX.current === null) return;
-        const dx = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-        touchStartX.current = null;
-        if (dx < -45) goNext();
-        else if (dx > 45) goPrev();
-      }}
-    >
+    <div className="flex min-h-[calc(100dvh-5rem)] flex-col justify-between bg-background px-4 py-6 sm:px-8">
       {/* Top bar (hidden when printing) */}
       <div className="container-site flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-3">
@@ -122,12 +181,23 @@ export function DeckViewer({ title, slides }: { title: string; slides: DeckSlide
         </div>
       </div>
 
-      {/* Active slide (screen) */}
-      <div className="container-site my-auto py-8 print:hidden">
+      {/* Active slide (screen — 3D perspective card-stack drag) */}
+      <div className="container-site my-auto py-8 print:hidden" style={{ perspective: "1200px" }}>
         <article
           key={active.id}
           aria-live="polite"
-          className="surface-card glow-emerald page-transition mx-auto flex min-h-[24rem] max-w-4xl flex-col justify-center p-8 sm:p-12"
+          data-cursor="DRAG"
+          onPointerDown={onCardPointerDown}
+          onPointerMove={onCardPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          style={{
+            touchAction: "pan-y",
+            transform: `translate3d(${dragX.toFixed(1)}px, 0, 0) rotateY(${tiltDeg.toFixed(2)}deg)`,
+            transition: isDragging ? "none" : "transform 360ms var(--ease-out-expo)",
+            willChange: isDragging ? "transform" : "auto",
+          }}
+          className="surface-card glow-emerald page-transition mx-auto flex min-h-[24rem] max-w-4xl cursor-grab flex-col justify-center p-8 active:cursor-grabbing sm:p-12"
         >
           <div>
             <Badge>{active.eyebrow}</Badge>

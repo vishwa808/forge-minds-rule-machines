@@ -2,10 +2,11 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
+import { getGpuMotionConfig, getGpuTier } from "@/lib/device-tier";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-display text-sm font-semibold tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-55 active:scale-[0.985]",
+  "btn-kinetic inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-display text-sm font-semibold tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-55",
   {
     variants: {
       variant: {
@@ -37,10 +38,81 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      onPointerEnter,
+      onPointerMove,
+      onPointerDown,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const updateOrigin = (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (typeof window === "undefined" || !getGpuMotionConfig(getGpuTier()).enableLiquidBloom) {
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      e.currentTarget.style.setProperty("--bx", `${e.clientX - rect.left}px`);
+      e.currentTarget.style.setProperty("--by", `${e.clientY - rect.top}px`);
+    };
+
+    const spawnShockwave = (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (
+        asChild ||
+        typeof window === "undefined" ||
+        !getGpuMotionConfig(getGpuTier()).enableLiquidBloom
+      ) {
+        return;
+      }
+      const el = e.currentTarget;
+      const rect = el.getBoundingClientRect();
+      const wave = document.createElement("span");
+      wave.className = "btn-shockwave";
+      wave.setAttribute("aria-hidden", "true");
+      wave.style.setProperty("--sx", `${e.clientX - rect.left}px`);
+      wave.style.setProperty("--sy", `${e.clientY - rect.top}px`);
+      wave.addEventListener("animationend", () => wave.remove(), { once: true });
+      el.appendChild(wave);
+    };
+
     const Comp = asChild ? Slot : "button";
+    const wrappedChildren =
+      !asChild && typeof children === "string" && size !== "icon" ? (
+        <span className="kinetic-label">
+          <span className="kinetic-label-primary">{children}</span>
+          <span className="kinetic-label-twin" aria-hidden="true">
+            {children}
+          </span>
+        </span>
+      ) : (
+        children
+      );
+
     return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        onPointerEnter={(e) => {
+          updateOrigin(e);
+          onPointerEnter?.(e);
+        }}
+        onPointerMove={(e) => {
+          updateOrigin(e);
+          onPointerMove?.(e);
+        }}
+        onPointerDown={(e) => {
+          spawnShockwave(e);
+          onPointerDown?.(e);
+        }}
+        {...props}
+      >
+        {wrappedChildren}
+      </Comp>
     );
   },
 );
