@@ -98,48 +98,50 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-border bg-[var(--surface-header)] shadow-[var(--shadow-header)] backdrop-blur-sm md:backdrop-blur-md"
-            : "border-transparent bg-[var(--surface-header)] backdrop-blur-sm"
+            ? "border-border bg-background/92 shadow-[var(--shadow-header)]"
+            : "border-transparent bg-transparent"
         }`}
       >
         <nav
           aria-label="Main navigation"
-          className="container-site grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:h-[4.5rem] lg:flex lg:justify-between"
+          className="container-site grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:h-[4.25rem] lg:flex lg:justify-between"
         >
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-3 rounded-md"
+            className="flex min-w-0 items-center gap-2.5 rounded-md"
             aria-label={`${BRAND.legalName} — home`}
           >
-            <img
-              src={logoMark}
-              alt={`${BRAND.legalName} logo`}
-              width={56}
-              height={26}
-              className="h-7 w-auto shrink-0 sm:h-8"
-            />
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B1F17] p-1 ring-1 ring-primary/35">
+              <img
+                src={logoMark}
+                alt={`${BRAND.legalName} logo`}
+                width={32}
+                height={15}
+                className="h-auto w-full object-contain"
+              />
+            </span>
             <span className="font-display truncate text-sm font-semibold tracking-[0.16em] text-foreground sm:text-base">
               A² INNOVATIONS
             </span>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2.5">
             <ul className="hidden items-center gap-1 lg:flex">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.filter((link) => link.to !== "/" && link.to !== "/careers").map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
                     aria-current={isActive(pathname, link.to) ? "page" : undefined}
                     className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                       isActive(pathname, link.to)
-                        ? "text-primary"
+                        ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-gradient-to-r from-[var(--gold)] to-primary transition-transform duration-300 ${
+                      className={`absolute inset-x-3 -bottom-0.5 h-[1.5px] origin-left bg-primary transition-transform duration-300 ${
                         isActive(pathname, link.to) ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -151,7 +153,7 @@ export function Navbar() {
             <Link
               to="/contact"
               search={{}}
-              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary/12 px-4 py-2 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary/20 hover:ring-primary/50 lg:inline-flex"
+              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-emerald-bright lg:inline-flex"
             >
               Get a Quote
             </Link>

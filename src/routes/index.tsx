@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Cpu, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 
 import heroImage from "@/assets/hero-industrial.jpg";
 import labImage from "@/assets/projects-lab.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
+import { HeroBlueprintPanel } from "@/components/site/HeroBlueprintPanel";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
@@ -128,7 +129,7 @@ function HomePage() {
   return (
     <main id="main">
       {/* ---------------- Hero ---------------- */}
-      <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden border-b border-border bg-[#060B09]">
+      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-background">
         <img
           src={heroImage}
           alt="Robotic arms working in an emerald-lit automated industrial line"
@@ -140,49 +141,128 @@ function HomePage() {
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{ background: "var(--media-scrim)" }}
+          style={{ background: "var(--hero-scrim)" }}
         />
-        <div className="container-site relative py-16 sm:py-24">
-          <Reveal immediate>
-            <p className="font-display inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#060B09]/70 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-              <Cpu className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              AI · Automation · IoT · Oddanchatram, Tamil Nadu
-            </p>
-            <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.06] font-bold tracking-tight text-balance text-[var(--media-text)] sm:text-5xl lg:text-6xl">
-              <span className="text-[#00B96A]">Forge the Mind.</span>
-              <br />
-              <span>Rule the Machine.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--media-muted)] sm:text-lg">
-              {BRAND.legalName} ({BRAND.name}) engineers AI systems, industrial automation, IoT
-              telemetry, R&amp;D prototypes, and practical technical education — based in
-              Oddanchatram and operating virtually with remote and on-site engagements across Tamil
-              Nadu.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                to="/services"
-                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#005C3A] px-6 font-display text-sm font-semibold tracking-[0.1em] text-white uppercase hover:bg-[#00492E]"
-              >
-                Explore Capabilities
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+        {/* Subtle architectural vertical hairline guides + soft top-right emerald glow */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute -top-24 right-0 h-[420px] w-[520px]"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 60% at 75% 20%, rgba(0, 185, 106, 0.11), transparent 72%)",
+            }}
+          />
+          <div className="container-site relative h-full">
+            <span className="absolute inset-y-0 left-5 w-px bg-foreground/[0.04] sm:left-8" />
+            <span className="absolute inset-y-0 left-1/2 hidden w-px bg-foreground/[0.035] lg:block" />
+            <span className="absolute inset-y-0 right-5 w-px bg-foreground/[0.04] sm:right-8" />
+          </div>
+        </div>
+
+        <div className="container-site relative my-auto py-8 sm:py-10 lg:py-12">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
+            <Reveal immediate className="max-w-[600px]">
+              <p className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-primary"
                   aria-hidden="true"
                 />
-              </Link>
-              <Link
-                to="/advisor"
-                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#F4F6F5]/30 bg-[#060B09]/60 px-6 font-display text-sm font-semibold tracking-[0.1em] text-[var(--media-text)] uppercase hover:border-[#F4F6F5]/55 hover:bg-[#060B09]/80"
-              >
-                Try AI Solution Advisor
-              </Link>
+                AI · AUTOMATION · IOT · R&amp;D
+              </p>
+              <h1 className="font-display mt-5 text-[clamp(2.85rem,5.4vw,5.15rem)] leading-[0.98] font-bold tracking-[-0.04em] text-balance">
+                <span className="block text-foreground">Forge the Mind.</span>
+                <span className="block bg-clip-text text-primary [background-image:var(--hero-rule-gradient)] [-webkit-text-fill-color:transparent]">
+                  Rule the Machine.
+                </span>
+              </h1>
+              <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[var(--body)] sm:text-lg">
+                Intelligent software, industrial IoT, and practical engineering education built for
+                real-world operations across Tamil Nadu.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link
+                  to="/services"
+                  className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.04em] text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
+                >
+                  Explore Capabilities
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  to="/advisor"
+                  className="group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface/75 px-5 font-display text-sm font-semibold text-foreground transition-colors duration-200 hover:border-border-hover hover:bg-surface"
+                >
+                  Try AI Solution Advisor
+                  <ArrowUpRight
+                    className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal immediate delay={80} className="hidden lg:flex lg:justify-end">
+              <HeroBlueprintPanel />
+            </Reveal>
+          </div>
+        </div>
+
+        {/* Bottom Fold Anchor Strip */}
+        <div className="relative border-t border-border/80 bg-background/75">
+          <div className="container-site flex items-center justify-between gap-6 py-3.5 sm:py-4">
+            <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+              <div>
+                <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
+                  EST. BASE
+                </dt>
+                <dd className="mt-0.5 text-xs font-medium text-foreground sm:text-sm">
+                  Oddanchatram, TN
+                </dd>
+              </div>
+              <div>
+                <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
+                  MSME
+                </dt>
+                <dd className="mt-0.5 text-xs font-medium text-foreground tabular-nums sm:text-sm">
+                  {BRAND.udyam}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
+                  DOMAINS
+                </dt>
+                <dd className="mt-0.5 text-xs font-medium text-foreground sm:text-sm">
+                  5 Core Divisions
+                </dd>
+              </div>
+              <div>
+                <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
+                  INTERACTIVE
+                </dt>
+                <dd className="mt-0.5">
+                  <Link
+                    to="/tools"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-emerald-bright sm:text-sm"
+                  >
+                    AI Advisor &amp; ROI Tools
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+
+            <div
+              aria-hidden="true"
+              className="hidden shrink-0 flex-col items-center gap-1.5 xl:flex"
+            >
+              <span className="font-display text-[9px] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+                Scroll
+              </span>
+              <span className="h-4 w-px bg-border" />
             </div>
-            <p className="mt-8 inline-flex items-center gap-2 text-xs text-[var(--media-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[#00B96A]" aria-hidden="true" />
-              Serving Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai &amp; all of
-              Tamil Nadu
-            </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -506,6 +586,11 @@ function HomePage() {
               </Link>
               <CtaSecondary to="/advisor">Launch AI Advisor</CtaSecondary>
             </div>
+            <p className="mt-7 inline-flex items-center gap-2 text-xs text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              Serving Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai &amp; all of
+              Tamil Nadu
+            </p>
           </Reveal>
         </div>
       </section>
