@@ -705,7 +705,7 @@ export function ServicesPage() {
               download
               className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
             >
-              Download Capability Deck (PDF · 44 KB)
+              Download Capability Deck (PDF · 172 KB)
             </a>
             <a
               href="/docs/a2-workshop-brochure.pdf"

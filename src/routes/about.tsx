@@ -108,10 +108,10 @@ function AboutPage() {
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               {BRAND.baseRegion.display} ({BRAND.baseRegion.operatingModel}), {BRAND.legalName}{" "}
-              delivers AI workflows, industrial automation, control systems, embedded electronics,
-              IoT monitoring, and custom software. Alongside client work, we run structured training
-              programs that take students and technicians from fundamentals to industry-ready
-              practice.
+              delivers software publishing and SaaS tools, AI workflow automation, IT consultancy,
+              managed hosting, software AMC, and experimental IoT &amp; engineering R&amp;D
+              prototypes ({BRAND.udyam}). Alongside client engagements, we run structured technical
+              workshops, hackathon support, and talent coordination programs.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               The name says it: <strong className="text-foreground">A²</strong> — the square of
@@ -171,9 +171,9 @@ function AboutPage() {
                   Our Vision
                 </h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  A generation of engineers who treat machines as collaborators — and a region where
-                  world-class automation, electronics and software are designed and built locally,
-                  by people trained here.
+                  A generation of engineers who treat machines as collaborators — designing reliable
+                  automation workflows, applied R&amp;D prototypes, and intelligent software for
+                  teams worldwide.
                 </p>
               </article>
             </Reveal>
@@ -285,7 +285,7 @@ function AboutPage() {
               download
               className="inline-flex min-h-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/5 px-6 font-display text-sm font-semibold tracking-[0.08em] text-primary uppercase transition-colors hover:border-primary/60 hover:bg-primary/12"
             >
-              Capability Deck (PDF · 44 KB)
+              Capability Deck (PDF · 172 KB)
             </a>
           </Reveal>
         </div>
