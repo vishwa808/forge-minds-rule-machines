@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 
-import logoMark from "@/assets/logo-mark.webp";
+import { BrandLogo } from "./BrandLogo";
 import { BRAND, CONTACT, getWhatsAppHref, LEGAL_LINKS, NAV_LINKS } from "./site-links";
 import { Reveal } from "./Reveal";
 
@@ -38,15 +38,7 @@ export function Footer() {
             className="inline-flex items-center gap-3 rounded-md"
             aria-label={`${BRAND.legalName} — home`}
           >
-            <img
-              src={logoMark}
-              alt={`${BRAND.legalName} logo`}
-              width={112}
-              height={52}
-              loading="lazy"
-              decoding="async"
-              className="h-12 w-auto"
-            />
+            <BrandLogo className="h-14 w-auto" alt={`${BRAND.legalName} logo`} loading="lazy" />
           </Link>
           <p className="font-display mt-4 text-xs font-semibold tracking-[0.22em] text-primary uppercase">
             {BRAND.tagline}

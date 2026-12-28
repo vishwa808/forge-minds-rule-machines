@@ -251,6 +251,29 @@
   background: var(--ambient-glow);
 }
 
+/* ---------- BRAND LOCK: Official A2 Innovations theme-matched logos ---------- */
+/* NEVER replace, redraw, swap, or recreate public/favicon.svg. */
+
+.brand-logo-light {
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.brand-logo-dark {
+  display: none;
+  mix-blend-mode: lighten;
+}
+
+.dark .brand-logo-light,
+[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+.dark .brand-logo-dark,
+[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
 /* ---------- GPU-composited card, media & button micro-interactions ---------- */
 
 .card-interactive {

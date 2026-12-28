@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 
 import { applyTheme, getEffectiveTheme, subscribeSystemTheme, type ThemeMode } from "@/lib/theme";
+import { BrandLogo } from "./BrandLogo";
 import { BRAND, CONTACT, getWhatsAppHref, NAV_LINKS } from "./site-links";
 
 function isActive(pathname: string, to: string) {
@@ -110,13 +111,7 @@ export function Navbar() {
             className="flex min-w-0 items-center gap-2.5 rounded-md"
             aria-label={`${BRAND.legalName} — home`}
           >
-            <img
-              src="/logo.png"
-              alt={`${BRAND.legalName} logo`}
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0 object-contain"
-            />
+            <BrandLogo className="h-9 w-auto sm:h-10" alt={`${BRAND.legalName} logo`} />
             <span className="font-display truncate text-sm font-semibold tracking-[0.16em] text-foreground sm:text-base">
               A² INNOVATIONS
             </span>
