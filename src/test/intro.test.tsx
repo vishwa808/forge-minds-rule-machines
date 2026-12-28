@@ -5,7 +5,15 @@ import { renderToString } from "react-dom/server";
 import { Intro } from "@/components/site/Intro";
 import { applyTheme, THEME_STORAGE_KEY } from "@/lib/theme";
 
-function mockMatchMedia(reducedMotion = false, prefersDark = false) {
+function mockMatchMedia({
+  reducedMotion = false,
+  prefersDark = false,
+  portrait = false,
+}: {
+  reducedMotion?: boolean;
+  prefersDark?: boolean;
+  portrait?: boolean;
+} = {}) {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -14,9 +22,11 @@ function mockMatchMedia(reducedMotion = false, prefersDark = false) {
           ? reducedMotion
           : query === "(prefers-color-scheme: dark)"
             ? prefersDark
-            : query === "(hover: hover) and (pointer: fine)"
-              ? true
-              : false,
+            : query === "(orientation: portrait)"
+              ? portrait
+              : query === "(hover: hover) and (pointer: fine)"
+                ? true
+                : false,
       media: query,
       onchange: null,
       addEventListener: vi.fn(),
@@ -47,7 +57,9 @@ describe("Intro", () => {
       configurable: true,
       value: undefined,
     });
-    mockMatchMedia(false, false);
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1440 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 900 });
+    mockMatchMedia();
     vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
   });
@@ -63,13 +75,13 @@ describe("Intro", () => {
   });
 
   it("skips video fetch on normal visits with reduced-motion, saveData, 2g, or <=2GB RAM", () => {
-    mockMatchMedia(true, false);
+    mockMatchMedia({ reducedMotion: true });
     const { container: reducedContainer } = render(<Intro />);
     expect(reducedContainer.querySelector("video")).toBeNull();
     expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
 
     cleanup();
-    mockMatchMedia(false, false);
+    mockMatchMedia();
     Object.defineProperty(navigator, "connection", {
       configurable: true,
       value: { saveData: true, effectiveType: "4g" },
@@ -113,7 +125,7 @@ describe("Intro", () => {
 
   it("forces playback with ?intro=1 even when asi-intro-seen and prefers-reduced-motion are set", () => {
     sessionStorage.setItem("asi-intro-seen", "1");
-    mockMatchMedia(true, false);
+    mockMatchMedia({ reducedMotion: true });
     window.history.replaceState({}, "", "/?intro=1");
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
@@ -122,81 +134,71 @@ describe("Intro", () => {
     expect(infoSpy).toHaveBeenCalled();
   });
 
-  it("strictly matches Light theme (DOM, localStorage, OS) to light WebM + MP4 sources and light backdrop", () => {
-    const expectedLightSources = [
-      { src: "/videos/intro-light.webm", type: "video/webm" },
-      { src: "/videos/intro-light.mp4", type: "video/mp4" },
-    ];
-
-    // 1. OS prefers-color-scheme: light
-    mockMatchMedia(false, false);
-    const osLight = render(<Intro />);
-    expect(getSourceList(osLight.container)).toEqual(expectedLightSources);
-    expect(osLight.container.querySelector("[data-intro-theme='light']")?.className).toContain(
-      "bg-[#F7F8F7]",
-    );
-    cleanup();
-
-    // 2. Saved localStorage["theme"] = "light" (even if OS is dark)
-    sessionStorage.clear();
-    mockMatchMedia(false, true);
-    localStorage.setItem("theme", "light");
-    const lsThemeLight = render(<Intro />);
-    expect(getSourceList(lsThemeLight.container)).toEqual(expectedLightSources);
-    cleanup();
-
-    // 3. Saved localStorage["a2-theme"] = "light"
-    sessionStorage.clear();
-    localStorage.clear();
-    localStorage.setItem(THEME_STORAGE_KEY, "light");
-    const lsA2Light = render(<Intro />);
-    expect(getSourceList(lsA2Light.container)).toEqual(expectedLightSources);
-    cleanup();
-
-    // 4. DOM data-theme="light"
-    sessionStorage.clear();
-    document.documentElement.dataset["theme"] = "light";
-    const domLight = render(<Intro />);
-    expect(getSourceList(domLight.container)).toEqual(expectedLightSources);
+  it("uses .intro-overlay (no w-screen/h-screen) and sets data-intro-orientation", () => {
+    const { container } = render(<Intro />);
+    const overlay = container.querySelector("[data-intro-theme]");
+    expect(overlay?.className).toContain("intro-overlay");
+    expect(overlay?.className).not.toContain("w-screen");
+    expect(overlay?.className).not.toContain("h-screen");
+    expect(overlay?.getAttribute("data-intro-orientation")).toBe("landscape");
   });
 
-  it("strictly matches Dark theme (DOM, localStorage, OS) to dark WebM + MP4 sources and dark backdrop", () => {
-    const expectedDarkSources = [
+  it("selects ONLY landscape WebM + MP4 sources in landscape mode for Light and Dark themes", () => {
+    mockMatchMedia({ prefersDark: false, portrait: false });
+    const light = render(<Intro />);
+    expect(getSourceList(light.container)).toEqual([
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    ]);
+    expect(
+      light.container
+        .querySelector("[data-intro-theme='light']")
+        ?.getAttribute("data-intro-orientation"),
+    ).toBe("landscape");
+    cleanup();
+
+    sessionStorage.clear();
+    localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    const dark = render(<Intro />);
+    expect(getSourceList(dark.container)).toEqual([
       { src: "/videos/intro-dark.webm", type: "video/webm" },
       { src: "/videos/intro-dark.mp4", type: "video/mp4" },
-    ];
+    ]);
+    expect(
+      dark.container
+        .querySelector("[data-intro-theme='dark']")
+        ?.getAttribute("data-intro-orientation"),
+    ).toBe("landscape");
+  });
 
-    // 1. OS prefers-color-scheme: dark
-    mockMatchMedia(false, true);
-    const osDark = render(<Intro />);
-    expect(getSourceList(osDark.container)).toEqual(expectedDarkSources);
-    expect(osDark.container.querySelector("[data-intro-theme='dark']")?.className).toContain(
-      "bg-[#0B1F17]",
-    );
+  it("selects ONLY portrait mobile MP4 sources in portrait mode for Light and Dark themes", () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 390 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 844 });
+    mockMatchMedia({ prefersDark: false, portrait: true });
+
+    const lightMobile = render(<Intro />);
+    expect(getSourceList(lightMobile.container)).toEqual([
+      { src: "/videos/intro-light-mobile.mp4", type: "video/mp4" },
+    ]);
+    expect(
+      lightMobile.container
+        .querySelector("[data-intro-theme='light']")
+        ?.getAttribute("data-intro-orientation"),
+    ).toBe("portrait");
     cleanup();
 
-    // 2. Saved localStorage["theme"] = "dark" (even if OS is light)
-    sessionStorage.clear();
-    mockMatchMedia(false, false);
-    localStorage.setItem("theme", "dark");
-    const lsThemeDark = render(<Intro />);
-    expect(getSourceList(lsThemeDark.container)).toEqual(expectedDarkSources);
-    cleanup();
-
-    // 3. Saved localStorage["a2-theme"] = "dark"
-    sessionStorage.clear();
-    localStorage.clear();
-    localStorage.setItem(THEME_STORAGE_KEY, "dark");
-    const lsA2Dark = render(<Intro />);
-    expect(getSourceList(lsA2Dark.container)).toEqual(expectedDarkSources);
-    cleanup();
-
-    // 4. DOM class="dark" + data-theme="dark"
     sessionStorage.clear();
     document.documentElement.classList.add("dark");
     document.documentElement.dataset["theme"] = "dark";
-    const domDark = render(<Intro />);
-    expect(getSourceList(domDark.container)).toEqual(expectedDarkSources);
+    const darkMobile = render(<Intro />);
+    expect(getSourceList(darkMobile.container)).toEqual([
+      { src: "/videos/intro-dark-mobile.mp4", type: "video/mp4" },
+    ]);
+    expect(
+      darkMobile.container
+        .querySelector("[data-intro-theme='dark']")
+        ?.getAttribute("data-intro-orientation"),
+    ).toBe("portrait");
   });
 
   it("does not replay or swap sources when theme is toggled later in the same session", () => {

@@ -6,9 +6,12 @@ import { BRAND } from "./site-links";
 
 const SESSION_KEY = "asi-intro-seen";
 const FADE_DURATION_MS = 500;
-const STARTUP_TIMEOUT_MS = 4000;
+const LANDSCAPE_STARTUP_TIMEOUT_MS = 4000;
+const PORTRAIT_STARTUP_TIMEOUT_MS = 5000;
 const STALL_TIMEOUT_MS = 2500;
-const FALLBACK_TIMEOUT_MS = 6500;
+const FALLBACK_TIMEOUT_MS = 7500;
+
+export type IntroOrientation = "landscape" | "portrait";
 
 type NetworkInformationLike = {
   saveData?: boolean;
@@ -98,6 +101,34 @@ export function detectInitialTheme(): ThemeMode {
   return detectInitialThemeWithSource().theme;
 }
 
+export function detectInitialOrientation(): IntroOrientation {
+  if (typeof window === "undefined") return "landscape";
+  if (window.matchMedia?.("(orientation: portrait)").matches === true) {
+    return "portrait";
+  }
+  if (window.innerHeight > window.innerWidth) {
+    return "portrait";
+  }
+  return "landscape";
+}
+
+function getIntroSources(theme: ThemeMode, orientation: IntroOrientation) {
+  if (orientation === "portrait") {
+    return theme === "dark"
+      ? [{ src: "/videos/intro-dark-mobile.mp4", type: "video/mp4" }]
+      : [{ src: "/videos/intro-light-mobile.mp4", type: "video/mp4" }];
+  }
+  return theme === "dark"
+    ? [
+        { src: "/videos/intro-dark.webm", type: "video/webm" },
+        { src: "/videos/intro-dark.mp4", type: "video/mp4" },
+      ]
+    : [
+        { src: "/videos/intro-light.webm", type: "video/webm" },
+        { src: "/videos/intro-light.mp4", type: "video/mp4" },
+      ];
+}
+
 function markIntroSeen() {
   try {
     sessionStorage.setItem(SESSION_KEY, "1");
@@ -125,15 +156,16 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
 /**
  * Adaptive, GPU-composited fullscreen video intro splash.
  * - Renders null during SSR and before client check so page HTML is never hidden.
- * - Strictly matches Light (/videos/intro-light.webm + .mp4) vs Dark
- *   (/videos/intro-dark.webm + .mp4) using the exact theme state set by <head> & Navbar.
- * - Skips video download/decode on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
+ * - Locks both initial theme and orientation once on mount, mounting ONLY the
+ *   matching WebM/MP4 sources (landscape 16:9 WebM+MP4 or portrait 9:16 mobile MP4).
+ * - Uses pure-CSS aspect-ratio auto-fit (.intro-overlay / .intro-video) and `h-dvh w-full`.
  * - Marks `sessionStorage["asi-intro-seen"]` only when playback starts or on dismiss.
  * - Supports `?intro=1` to force playback for manual testing with `console.info` diagnostics.
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
   const [introTheme, setIntroTheme] = useState<ThemeMode | null>(null);
+  const [introOrientation, setIntroOrientation] = useState<IntroOrientation>("landscape");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitingRef = useRef(false);
   const hasStartedRef = useRef(false);
@@ -205,10 +237,8 @@ export function Intro() {
 
     const perf = getPerfTier();
     const { theme: resolvedTheme, source: themeSource } = detectInitialThemeWithSource();
-    const chosenSources =
-      resolvedTheme === "dark"
-        ? ["/videos/intro-dark.webm", "/videos/intro-dark.mp4"]
-        : ["/videos/intro-light.webm", "/videos/intro-light.mp4"];
+    const resolvedOrientation = detectInitialOrientation();
+    const chosenSources = getIntroSources(resolvedTheme, resolvedOrientation);
 
     if (!debug) {
       try {
@@ -227,30 +257,40 @@ export function Intro() {
       const nav = navigator as NavigatorWithHints;
       const reducedMotion =
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+      const viewportRatio = Number(
+        (window.innerWidth / Math.max(1, window.innerHeight)).toFixed(3),
+      );
       console.info("[Intro]", {
         event: "mounted",
         themeSource,
-        resolvedTheme,
-        sources: chosenSources,
+        theme: resolvedTheme,
+        orientation: resolvedOrientation,
+        viewportRatio,
+        sources: chosenSources.map((s) => s.src),
         reducedMotion,
         perf,
         conn: nav.connection
           ? { saveData: nav.connection.saveData, effectiveType: nav.connection.effectiveType }
           : null,
         deviceMemory: nav.deviceMemory ?? null,
-        forcedByQuery: true,
       });
     }
 
     setIntroTheme(resolvedTheme);
+    setIntroOrientation(resolvedOrientation);
     setPhase("play");
+
+    const startupMs =
+      resolvedOrientation === "portrait"
+        ? PORTRAIT_STARTUP_TIMEOUT_MS
+        : LANDSCAPE_STARTUP_TIMEOUT_MS;
 
     startupTimerRef.current = window.setTimeout(() => {
       const video = videoRef.current;
       if (!hasStartedRef.current && (!video || video.currentTime === 0)) {
         dismiss(false, "startup-timeout");
       }
-    }, STARTUP_TIMEOUT_MS);
+    }, startupMs);
 
     fallbackTimerRef.current = window.setTimeout(() => {
       dismiss(false, "fallback-timeout");
@@ -351,27 +391,21 @@ export function Intro() {
   if (phase === "hidden" || introTheme === null) return null;
 
   const isDark = introTheme === "dark";
-  const webmSrc = isDark ? "/videos/intro-dark.webm" : "/videos/intro-light.webm";
-  const mp4Src = isDark ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
+  const sources = getIntroSources(introTheme, introOrientation);
 
   return (
     <div
       role="region"
       aria-label={`${BRAND.legalName} introduction`}
       data-intro-theme={introTheme}
-      className={`fixed inset-0 z-[100] flex h-screen w-screen items-center justify-center overflow-hidden transition-opacity duration-500 ${
-        isDark ? "bg-[#0B1F17]" : "bg-[#F7F8F7]"
-      } ${phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"}`}
-      style={{
-        contain: "layout paint",
-        overscrollBehavior: "contain",
-        transform: "translate3d(0, 0, 0)",
-        backfaceVisibility: "hidden",
-        willChange: "opacity, transform",
-      }}
+      data-intro-orientation={introOrientation}
+      className={`intro-overlay transition-opacity duration-500 ${
+        phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
     >
       <video
         ref={videoRef}
+        data-intro-orientation={introOrientation}
         autoPlay
         muted
         playsInline
@@ -386,22 +420,27 @@ export function Intro() {
         onStalled={handleStallOrWaiting}
         onEnded={() => dismiss(false, "ended")}
         onError={() => dismiss(true, "video-error")}
-        className="h-full max-h-full w-full max-w-full object-contain"
+        className="intro-video"
       >
-        <source src={webmSrc} type="video/webm" />
-        <source src={mp4Src} type="video/mp4" onError={() => dismiss(true, "source-error")} />
+        {sources.map((source, idx) => (
+          <source
+            key={source.src}
+            src={source.src}
+            type={source.type}
+            onError={idx === sources.length - 1 ? () => dismiss(true, "source-error") : undefined}
+          />
+        ))}
       </video>
 
       <button
         type="button"
         onClick={() => dismiss(false, "skip-button")}
         aria-label="Skip intro video"
-        className={`fixed right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-4 text-xs font-semibold tracking-[0.16em] uppercase transition-colors active:scale-[0.98] sm:right-8 ${
+        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-3.5 text-xs font-semibold tracking-[0.16em] uppercase transition-colors active:scale-[0.98] sm:right-6 ${
           isDark
             ? "border-[#E6EEEA]/20 bg-[#060B09]/92 text-[#F4F6F5] hover:border-[#34D399]/60 hover:text-[#34D399]"
             : "border-[#0B1A14]/15 bg-white/95 text-[#101A16] hover:border-[#065F46]/50 hover:text-[#065F46]"
         }`}
-        style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
         Skip Intro
       </button>

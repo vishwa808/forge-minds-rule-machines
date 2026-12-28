@@ -493,3 +493,117 @@
     transform: translate3d(0, -100%, 0);
   }
 }
+
+/* ---------- Cross-device Intro Video Auto-Fit & Seamless Edge Blend ---------- */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  contain: layout paint;
+  overscroll-behavior: contain;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.intro-overlay[data-intro-theme="dark"] {
+  background-color: #030b08;
+  background-image: radial-gradient(ellipse 75% 65% at 50% 50%, #0a1d15 0%, #030b08 78%);
+}
+
+.intro-overlay[data-intro-theme="light"] {
+  background-color: #b4b9b7;
+  background-image: radial-gradient(ellipse 75% 65% at 50% 50%, #e4e7e6 0%, #b4b9b7 78%);
+}
+
+.intro-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-position: center;
+}
+
+.intro-video[data-intro-orientation="landscape"] {
+  object-fit: cover;
+}
+
+@media (min-aspect-ratio: 19/10) {
+  .intro-video[data-intro-orientation="landscape"] {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 11%,
+      black 89%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%);
+  }
+}
+
+@media (orientation: landscape) and (max-aspect-ratio: 4/3) {
+  .intro-video[data-intro-orientation="landscape"] {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  }
+}
+
+@media (orientation: portrait) {
+  .intro-video[data-intro-orientation="landscape"] {
+    object-fit: contain;
+  }
+}
+
+.intro-video[data-intro-orientation="portrait"] {
+  object-fit: contain;
+}
+
+@media (orientation: portrait) and (max-aspect-ratio: 13/20) {
+  .intro-video[data-intro-orientation="portrait"] {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+}
+
+@media (orientation: portrait) and (min-aspect-ratio: 13/20) {
+  .intro-video[data-intro-orientation="portrait"] {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+}
+
+@media (orientation: landscape) {
+  .intro-video[data-intro-orientation="portrait"] {
+    object-fit: contain;
+  }
+}
