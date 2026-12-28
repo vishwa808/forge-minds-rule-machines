@@ -122,25 +122,25 @@ export function RoiEstimator() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-border bg-card p-4">
               <p className="text-xs text-muted-foreground">Monthly hours saved</p>
-              <p className="font-display mt-1 text-2xl font-bold text-foreground">
+              <p className="font-display mt-1 text-2xl font-bold text-foreground tabular-nums">
                 {result.monthlyHoursSaved.toLocaleString("en-IN")} hrs
               </p>
             </div>
             <div className="rounded-xl border border-border bg-card p-4">
               <p className="text-xs text-muted-foreground">Annual hours saved</p>
-              <p className="font-display mt-1 text-2xl font-bold text-foreground">
+              <p className="font-display mt-1 text-2xl font-bold text-foreground tabular-nums">
                 {result.annualHoursSaved.toLocaleString("en-IN")} hrs
               </p>
             </div>
             <div className="rounded-xl border border-border bg-card p-4">
               <p className="text-xs text-muted-foreground">Monthly savings (INR)</p>
-              <p className="font-display mt-1 text-2xl font-bold text-primary">
+              <p className="font-display mt-1 text-2xl font-bold text-primary tabular-nums">
                 {formatInrCompact(result.monthlySavingsInr)}
               </p>
             </div>
             <div className="rounded-xl border border-primary/35 bg-card p-4">
               <p className="text-xs text-muted-foreground">Annual savings (INR)</p>
-              <p className="font-display mt-1 text-2xl font-bold text-primary">
+              <p className="font-display mt-1 text-2xl font-bold text-primary tabular-nums">
                 {formatInrCompact(result.annualSavingsInr)}
               </p>
             </div>

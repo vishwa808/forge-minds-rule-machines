@@ -149,7 +149,7 @@ function HomePage() {
               AI · Automation · IoT · Oddanchatram, Tamil Nadu
             </p>
             <h1 className="font-display mt-6 max-w-4xl text-4xl leading-[1.06] font-bold tracking-tight text-balance text-[var(--media-text)] sm:text-5xl lg:text-6xl">
-              <span className="text-[#34D399]">Forge the Mind.</span>
+              <span className="text-[#00B96A]">Forge the Mind.</span>
               <br />
               <span>Rule the Machine.</span>
             </h1>
@@ -162,7 +162,7 @@ function HomePage() {
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 to="/services"
-                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#065F46] px-6 font-display text-sm font-semibold tracking-[0.1em] text-white uppercase hover:bg-[#047857]"
+                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#005C3A] px-6 font-display text-sm font-semibold tracking-[0.1em] text-white uppercase hover:bg-[#00492E]"
               >
                 Explore Capabilities
                 <ArrowRight
@@ -178,7 +178,7 @@ function HomePage() {
               </Link>
             </div>
             <p className="mt-8 inline-flex items-center gap-2 text-xs text-[var(--media-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-[#00B96A]" aria-hidden="true" />
               Serving Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai &amp; all of
               Tamil Nadu
             </p>

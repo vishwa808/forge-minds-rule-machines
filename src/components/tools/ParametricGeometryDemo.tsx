@@ -33,7 +33,7 @@ export function ParametricGeometryDemo() {
       list.push({
         points: pts.join(" "),
         opacity: 0.28 + t * 0.65,
-        stroke: layer === heightLayers - 1 ? "#C9A96E" : "currentColor",
+        stroke: layer === heightLayers - 1 ? "var(--accent-gold)" : "currentColor",
       });
     }
     return list;
@@ -57,7 +57,7 @@ export function ParametricGeometryDemo() {
           <label className="grid gap-1.5 text-xs font-medium text-foreground">
             <div className="flex justify-between">
               <span>Radial ribs</span>
-              <span className="font-display font-bold text-primary">{ribs}</span>
+              <span className="font-display font-bold text-primary tabular-nums">{ribs}</span>
             </div>
             <input
               type="range"
@@ -72,7 +72,9 @@ export function ParametricGeometryDemo() {
           <label className="grid gap-1.5 text-xs font-medium text-foreground">
             <div className="flex justify-between">
               <span>Loft height layers</span>
-              <span className="font-display font-bold text-primary">{heightLayers}</span>
+              <span className="font-display font-bold text-primary tabular-nums">
+                {heightLayers}
+              </span>
             </div>
             <input
               type="range"
@@ -87,7 +89,7 @@ export function ParametricGeometryDemo() {
           <label className="grid gap-1.5 text-xs font-medium text-foreground">
             <div className="flex justify-between">
               <span>Helical twist angle</span>
-              <span className="font-display font-bold text-primary">{twistDeg}°</span>
+              <span className="font-display font-bold text-primary tabular-nums">{twistDeg}°</span>
             </div>
             <input
               type="range"
@@ -103,7 +105,9 @@ export function ParametricGeometryDemo() {
           <label className="grid gap-1.5 text-xs font-medium text-foreground">
             <div className="flex justify-between">
               <span>Outer diameter (mm)</span>
-              <span className="font-display font-bold text-primary">{diameter} mm</span>
+              <span className="font-display font-bold text-primary tabular-nums">
+                {diameter} mm
+              </span>
             </div>
             <input
               type="range"
@@ -124,7 +128,7 @@ export function ParametricGeometryDemo() {
             <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
             SVG Parametric Viewport
           </span>
-          <span>
+          <span className="tabular-nums">
             {ribs} ribs · {heightLayers} layers · {twistDeg}°
           </span>
         </div>
