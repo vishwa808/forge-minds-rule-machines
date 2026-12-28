@@ -19,6 +19,9 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as DecksIndexRouteImport } from './routes/decks/index'
+import { Route as DecksCompanyIntroRouteImport } from './routes/decks/company-intro'
+import { Route as DecksWorkshopsRouteImport } from './routes/decks/workshops'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +73,21 @@ const ToolsRoute = ToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DecksIndexRoute = DecksIndexRouteImport.update({
+  id: '/decks/',
+  path: '/decks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecksCompanyIntroRoute = DecksCompanyIntroRouteImport.update({
+  id: '/decks/company-intro',
+  path: '/decks/company-intro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecksWorkshopsRoute = DecksWorkshopsRouteImport.update({
+  id: '/decks/workshops',
+  path: '/decks/workshops',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +100,9 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/decks/company-intro': typeof DecksCompanyIntroRoute
+  '/decks/workshops': typeof DecksWorkshopsRoute
+  '/decks/': typeof DecksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +115,9 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/decks/company-intro': typeof DecksCompanyIntroRoute
+  '/decks/workshops': typeof DecksWorkshopsRoute
+  '/decks': typeof DecksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +131,9 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/decks/company-intro': typeof DecksCompanyIntroRoute
+  '/decks/workshops': typeof DecksWorkshopsRoute
+  '/decks/': typeof DecksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +148,9 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/tools'
+    | '/decks/company-intro'
+    | '/decks/workshops'
+    | '/decks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +163,9 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/tools'
+    | '/decks/company-intro'
+    | '/decks/workshops'
+    | '/decks'
   id:
     | '__root__'
     | '/'
@@ -145,6 +178,9 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/tools'
+    | '/decks/company-intro'
+    | '/decks/workshops'
+    | '/decks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +194,9 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
+  DecksCompanyIntroRoute: typeof DecksCompanyIntroRoute
+  DecksWorkshopsRoute: typeof DecksWorkshopsRoute
+  DecksIndexRoute: typeof DecksIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +271,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/decks/': {
+      id: '/decks/'
+      path: '/decks'
+      fullPath: '/decks/'
+      preLoaderRoute: typeof DecksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decks/company-intro': {
+      id: '/decks/company-intro'
+      path: '/decks/company-intro'
+      fullPath: '/decks/company-intro'
+      preLoaderRoute: typeof DecksCompanyIntroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decks/workshops': {
+      id: '/decks/workshops'
+      path: '/decks/workshops'
+      fullPath: '/decks/workshops'
+      preLoaderRoute: typeof DecksWorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +306,9 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
+  DecksCompanyIntroRoute: DecksCompanyIntroRoute,
+  DecksWorkshopsRoute: DecksWorkshopsRoute,
+  DecksIndexRoute: DecksIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

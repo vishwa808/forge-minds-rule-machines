@@ -99,6 +99,22 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/tools"
+                  className="inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Interactive Tools
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/decks"
+                  className="inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Pitch Decks
+                </Link>
+              </li>
               {LEGAL_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link
