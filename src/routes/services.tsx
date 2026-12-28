@@ -487,6 +487,7 @@ function ServicesPage() {
               />
             </Link>
             <CtaSecondary to="/advisor">Try AI Advisor</CtaSecondary>
+            <CtaSecondary to="/tools">Interactive Tools &amp; ROI</CtaSecondary>
             <a
               href={getWhatsAppHref(
                 "Hello A Square Innovations, I'd like to book a free 20-min discovery call.",
