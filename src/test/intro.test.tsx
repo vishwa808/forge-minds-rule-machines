@@ -26,6 +26,13 @@ function mockMatchMedia(reducedMotion = false, prefersDark = false) {
   });
 }
 
+function getSourceList(container: HTMLElement) {
+  return Array.from(container.querySelectorAll("video source")).map((el) => ({
+    src: el.getAttribute("src"),
+    type: el.getAttribute("type"),
+  }));
+}
+
 describe("Intro", () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -41,6 +48,7 @@ describe("Intro", () => {
       value: undefined,
     });
     mockMatchMedia(false, false);
+    vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
   });
 
@@ -54,7 +62,7 @@ describe("Intro", () => {
     expect(renderToString(<Intro />)).toBe("");
   });
 
-  it("skips MP4 fetch on normal visits with reduced-motion, saveData, 2g, or <=2GB RAM", () => {
+  it("skips video fetch on normal visits with reduced-motion, saveData, 2g, or <=2GB RAM", () => {
     mockMatchMedia(true, false);
     const { container: reducedContainer } = render(<Intro />);
     expect(reducedContainer.querySelector("video")).toBeNull();
@@ -84,7 +92,7 @@ describe("Intro", () => {
     expect(lowRamContainer.querySelector("video")).toBeNull();
   });
 
-  it("plays MP4 on 3g or mid-range 4GB/4-core devices and sets asi-intro-seen only when playing", () => {
+  it("plays video on 3g or mid-range 4GB/4-core devices and sets asi-intro-seen only when playing", () => {
     document.documentElement.dataset["perf"] = "lite";
     Object.defineProperty(navigator, "connection", {
       configurable: true,
@@ -96,6 +104,7 @@ describe("Intro", () => {
     const { container } = render(<Intro />);
     const video = container.querySelector("video");
     expect(video).not.toBeNull();
+    expect(video?.hasAttribute("src")).toBe(false);
     expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
 
     fireEvent(video!, new Event("playing"));
@@ -113,13 +122,16 @@ describe("Intro", () => {
     expect(infoSpy).toHaveBeenCalled();
   });
 
-  it("strictly matches Light theme (DOM, localStorage, OS) to intro-light.mp4 and light backdrop", () => {
+  it("strictly matches Light theme (DOM, localStorage, OS) to light WebM + MP4 sources and light backdrop", () => {
+    const expectedLightSources = [
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    ];
+
     // 1. OS prefers-color-scheme: light
     mockMatchMedia(false, false);
     const osLight = render(<Intro />);
-    expect(osLight.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-light.mp4",
-    );
+    expect(getSourceList(osLight.container)).toEqual(expectedLightSources);
     expect(osLight.container.querySelector("[data-intro-theme='light']")?.className).toContain(
       "bg-[#F7F8F7]",
     );
@@ -130,9 +142,7 @@ describe("Intro", () => {
     mockMatchMedia(false, true);
     localStorage.setItem("theme", "light");
     const lsThemeLight = render(<Intro />);
-    expect(lsThemeLight.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-light.mp4",
-    );
+    expect(getSourceList(lsThemeLight.container)).toEqual(expectedLightSources);
     cleanup();
 
     // 3. Saved localStorage["a2-theme"] = "light"
@@ -140,27 +150,26 @@ describe("Intro", () => {
     localStorage.clear();
     localStorage.setItem(THEME_STORAGE_KEY, "light");
     const lsA2Light = render(<Intro />);
-    expect(lsA2Light.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-light.mp4",
-    );
+    expect(getSourceList(lsA2Light.container)).toEqual(expectedLightSources);
     cleanup();
 
     // 4. DOM data-theme="light"
     sessionStorage.clear();
     document.documentElement.dataset["theme"] = "light";
     const domLight = render(<Intro />);
-    expect(domLight.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-light.mp4",
-    );
+    expect(getSourceList(domLight.container)).toEqual(expectedLightSources);
   });
 
-  it("strictly matches Dark theme (DOM, localStorage, OS) to intro-dark.mp4 and dark backdrop", () => {
+  it("strictly matches Dark theme (DOM, localStorage, OS) to dark WebM + MP4 sources and dark backdrop", () => {
+    const expectedDarkSources = [
+      { src: "/videos/intro-dark.webm", type: "video/webm" },
+      { src: "/videos/intro-dark.mp4", type: "video/mp4" },
+    ];
+
     // 1. OS prefers-color-scheme: dark
     mockMatchMedia(false, true);
     const osDark = render(<Intro />);
-    expect(osDark.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-dark.mp4",
-    );
+    expect(getSourceList(osDark.container)).toEqual(expectedDarkSources);
     expect(osDark.container.querySelector("[data-intro-theme='dark']")?.className).toContain(
       "bg-[#0B1F17]",
     );
@@ -171,9 +180,7 @@ describe("Intro", () => {
     mockMatchMedia(false, false);
     localStorage.setItem("theme", "dark");
     const lsThemeDark = render(<Intro />);
-    expect(lsThemeDark.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-dark.mp4",
-    );
+    expect(getSourceList(lsThemeDark.container)).toEqual(expectedDarkSources);
     cleanup();
 
     // 3. Saved localStorage["a2-theme"] = "dark"
@@ -181,9 +188,7 @@ describe("Intro", () => {
     localStorage.clear();
     localStorage.setItem(THEME_STORAGE_KEY, "dark");
     const lsA2Dark = render(<Intro />);
-    expect(lsA2Dark.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-dark.mp4",
-    );
+    expect(getSourceList(lsA2Dark.container)).toEqual(expectedDarkSources);
     cleanup();
 
     // 4. DOM class="dark" + data-theme="dark"
@@ -191,24 +196,25 @@ describe("Intro", () => {
     document.documentElement.classList.add("dark");
     document.documentElement.dataset["theme"] = "dark";
     const domDark = render(<Intro />);
-    expect(domDark.container.querySelector("video")?.getAttribute("src")).toBe(
-      "/videos/intro-dark.mp4",
-    );
+    expect(getSourceList(domDark.container)).toEqual(expectedDarkSources);
   });
 
-  it("does not replay or swap video when theme is toggled later in the same session", () => {
+  it("does not replay or swap sources when theme is toggled later in the same session", () => {
     applyTheme("light", true);
     const { container } = render(<Intro />);
-    const video = container.querySelector("video");
-    expect(video?.getAttribute("src")).toBe("/videos/intro-light.mp4");
-    fireEvent(video!, new Event("playing"));
+    expect(getSourceList(container)).toEqual([
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    ]);
+    fireEvent(container.querySelector("video")!, new Event("playing"));
     expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
 
-    // Toggling theme via applyTheme does not alter the already-playing video src
     applyTheme("dark", true);
-    expect(container.querySelector("video")?.getAttribute("src")).toBe("/videos/intro-light.mp4");
+    expect(getSourceList(container)).toEqual([
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    ]);
 
-    // Remounting in the same session does not replay
     cleanup();
     const { container: secondMount } = render(<Intro />);
     expect(secondMount.querySelector("video")).toBeNull();

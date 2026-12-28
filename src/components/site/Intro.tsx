@@ -111,6 +111,9 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
   try {
     video.pause();
     video.removeAttribute("src");
+    for (const source of Array.from(video.querySelectorAll("source"))) {
+      source.removeAttribute("src");
+    }
     if (typeof video.load === "function") {
       video.load();
     }
@@ -122,9 +125,9 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
 /**
  * Adaptive, GPU-composited fullscreen video intro splash.
  * - Renders null during SSR and before client check so page HTML is never hidden.
- * - Strictly matches Light (/videos/intro-light.mp4) vs Dark (/videos/intro-dark.mp4)
- *   using the exact theme state set by the <head> script & Navbar toggle.
- * - Skips MP4 download/decode on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
+ * - Strictly matches Light (/videos/intro-light.webm + .mp4) vs Dark
+ *   (/videos/intro-dark.webm + .mp4) using the exact theme state set by <head> & Navbar.
+ * - Skips video download/decode on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
  * - Marks `sessionStorage["asi-intro-seen"]` only when playback starts or on dismiss.
  * - Supports `?intro=1` to force playback for manual testing with `console.info` diagnostics.
  */
@@ -202,8 +205,10 @@ export function Intro() {
 
     const perf = getPerfTier();
     const { theme: resolvedTheme, source: themeSource } = detectInitialThemeWithSource();
-    const chosenSrc =
-      resolvedTheme === "dark" ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
+    const chosenSources =
+      resolvedTheme === "dark"
+        ? ["/videos/intro-dark.webm", "/videos/intro-dark.mp4"]
+        : ["/videos/intro-light.webm", "/videos/intro-light.mp4"];
 
     if (!debug) {
       try {
@@ -226,7 +231,7 @@ export function Intro() {
         event: "mounted",
         themeSource,
         resolvedTheme,
-        src: chosenSrc,
+        sources: chosenSources,
         reducedMotion,
         perf,
         conn: nav.connection
@@ -260,24 +265,31 @@ export function Intro() {
   useEffect(() => {
     if (phase !== "play") return;
 
+    let cancelled = false;
     const video = videoRef.current;
     if (video) {
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
+      if (typeof video.load === "function") {
+        video.load();
+      }
       const playPromise = video.play?.();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise.then(
           () => {
-            if (debugRef.current) {
+            if (!cancelled && debugRef.current) {
               console.info("[Intro]", {
                 event: "play-resolved",
+                currentSrc: video.currentSrc || null,
                 readyState: video.readyState,
               });
             }
           },
           (err: unknown) => {
+            if (cancelled) return;
             const name = err instanceof Error ? err.name : "unknown";
+            if (name === "AbortError") return;
             if (debugRef.current) {
               console.info("[Intro]", {
                 event: "play-rejected",
@@ -306,6 +318,7 @@ export function Intro() {
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
+      cancelled = true;
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
@@ -322,6 +335,7 @@ export function Intro() {
     if (debugRef.current) {
       console.info("[Intro]", {
         event: "playing",
+        currentSrc: videoRef.current?.currentSrc || null,
         readyState: videoRef.current?.readyState ?? null,
       });
     }
@@ -337,7 +351,8 @@ export function Intro() {
   if (phase === "hidden" || introTheme === null) return null;
 
   const isDark = introTheme === "dark";
-  const videoSrc = isDark ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
+  const webmSrc = isDark ? "/videos/intro-dark.webm" : "/videos/intro-light.webm";
+  const mp4Src = isDark ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
 
   return (
     <div
@@ -357,7 +372,6 @@ export function Intro() {
     >
       <video
         ref={videoRef}
-        src={videoSrc}
         autoPlay
         muted
         playsInline
@@ -373,7 +387,10 @@ export function Intro() {
         onEnded={() => dismiss(false, "ended")}
         onError={() => dismiss(true, "video-error")}
         className="h-full max-h-full w-full max-w-full object-contain"
-      />
+      >
+        <source src={webmSrc} type="video/webm" />
+        <source src={mp4Src} type="video/mp4" onError={() => dismiss(true, "source-error")} />
+      </video>
 
       <button
         type="button"
