@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { getPerfTier } from "@/lib/device-tier";
 import { THEME_STORAGE_KEY, type ThemeMode } from "@/lib/theme";
 import { BRAND } from "./site-links";
 
@@ -21,30 +22,43 @@ type NavigatorWithHints = Navigator & {
 
 const VERY_SLOW_CONNECTION_TYPES = new Set(["slow-2g", "2g"]);
 
-export function shouldSkipIntroVideo(): boolean {
-  if (typeof window === "undefined" || typeof navigator === "undefined") {
+function isIntroDebugMode(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get("intro") === "1";
+  } catch {
     return false;
+  }
+}
+
+export function getIntroSkipReason(): string | null {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return "ssr";
   }
 
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true) {
-    return true;
+    return "prefers-reduced-motion";
   }
 
   const nav = navigator as NavigatorWithHints;
   if (nav.connection?.saveData === true) {
-    return true;
+    return "save-data";
   }
 
   const effectiveType = nav.connection?.effectiveType;
   if (typeof effectiveType === "string" && VERY_SLOW_CONNECTION_TYPES.has(effectiveType)) {
-    return true;
+    return `slow-network:${effectiveType}`;
   }
 
   if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) {
-    return true;
+    return `low-memory:${nav.deviceMemory}gb`;
   }
 
-  return false;
+  return null;
+}
+
+export function shouldSkipIntroVideo(): boolean {
+  return getIntroSkipReason() !== null;
 }
 
 export function detectInitialTheme(): ThemeMode {
@@ -98,8 +112,8 @@ function releaseVideoDecoder(video: HTMLVideoElement | null) {
  * - Renders null during SSR and before client check so page HTML is never hidden.
  * - Skips MP4 download/decode only on reduced-motion, saveData, slow-2g/2g, or <=2 GB RAM.
  * - Loads ONLY the single video matching the initial active theme.
- * - Includes 4s startup bailout, 2.5s stall bailout, 6.5s max safety timeout,
- *   visibilitychange dismiss, Escape/Skip Intro, and decoder cleanup on unmount.
+ * - Marks `sessionStorage["asi-intro-seen"]` only when playback actually starts or on dismiss.
+ * - Supports `?intro=1` to bypass sessionStorage for testing (with console.info diagnostics).
  */
 export function Intro() {
   const [phase, setPhase] = useState<"hidden" | "play" | "exit">("hidden");
@@ -107,6 +121,7 @@ export function Intro() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitingRef = useRef(false);
   const hasStartedRef = useRef(false);
+  const debugRef = useRef(false);
   const startupTimerRef = useRef<number | null>(null);
   const stallTimerRef = useRef<number | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
@@ -136,11 +151,15 @@ export function Intro() {
   }, [clearStallTimer]);
 
   const dismiss = useCallback(
-    (immediate = false) => {
+    (immediate = false, reason = "dismiss") => {
       if (exitingRef.current) return;
       exitingRef.current = true;
       markIntroSeen();
       clearAllTimers();
+
+      if (debugRef.current) {
+        console.info("[Intro]", { event: "dismiss", reason, immediate });
+      }
 
       if (immediate) {
         releaseVideoDecoder(videoRef.current);
@@ -158,29 +177,60 @@ export function Intro() {
   );
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
-    } catch {
-      /* continue */
+    exitingRef.current = false;
+    hasStartedRef.current = false;
+    const debug = isIntroDebugMode();
+    debugRef.current = debug;
+
+    const perfTier = getPerfTier();
+    const initialTheme = detectInitialTheme();
+    const chosenSrc =
+      initialTheme === "dark" ? "/videos/intro-dark.mp4" : "/videos/intro-light.mp4";
+
+    if (!debug) {
+      try {
+        if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      } catch {
+        /* continue */
+      }
     }
 
-    if (shouldSkipIntroVideo()) {
+    const skipReason = getIntroSkipReason();
+    if (skipReason) {
+      if (debug) {
+        console.info("[Intro]", {
+          event: "skip",
+          reason: skipReason,
+          theme: initialTheme,
+          src: chosenSrc,
+          perfTier,
+        });
+      }
       return;
     }
 
-    setIntroTheme(detectInitialTheme());
-    markIntroSeen();
+    if (debug) {
+      console.info("[Intro]", {
+        event: "mount",
+        theme: initialTheme,
+        src: chosenSrc,
+        perfTier,
+        bypassSessionStorage: debug,
+      });
+    }
+
+    setIntroTheme(initialTheme);
     setPhase("play");
 
     startupTimerRef.current = window.setTimeout(() => {
       const video = videoRef.current;
       if (!hasStartedRef.current && (!video || video.currentTime === 0)) {
-        dismiss(false);
+        dismiss(false, "startup-timeout");
       }
     }, STARTUP_TIMEOUT_MS);
 
     fallbackTimerRef.current = window.setTimeout(() => {
-      dismiss(false);
+      dismiss(false, "fallback-timeout");
     }, FALLBACK_TIMEOUT_MS);
 
     return () => {
@@ -199,21 +249,21 @@ export function Intro() {
       video.playsInline = true;
       const playPromise = video.play?.();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          dismiss(true);
+        playPromise.catch((err: unknown) => {
+          dismiss(true, `play-rejected:${err instanceof Error ? err.name : "unknown"}`);
         });
       }
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        dismiss(false);
+        dismiss(false, "escape-key");
       }
     };
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        dismiss(true);
+        dismiss(true, "tab-hidden");
       }
     };
 
@@ -227,17 +277,21 @@ export function Intro() {
 
   const handlePlaying = () => {
     hasStartedRef.current = true;
+    markIntroSeen();
     if (startupTimerRef.current !== null) {
       window.clearTimeout(startupTimerRef.current);
       startupTimerRef.current = null;
     }
     clearStallTimer();
+    if (debugRef.current) {
+      console.info("[Intro]", { event: "playing" });
+    }
   };
 
   const handleStallOrWaiting = () => {
     if (!hasStartedRef.current || exitingRef.current || stallTimerRef.current !== null) return;
     stallTimerRef.current = window.setTimeout(() => {
-      dismiss(false);
+      dismiss(false, "stall-timeout");
     }, STALL_TIMEOUT_MS);
   };
 
@@ -250,11 +304,11 @@ export function Intro() {
     <div
       role="region"
       aria-label={`${BRAND.legalName} introduction`}
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex h-screen w-screen items-center justify-center overflow-hidden transition-opacity duration-500 ${
         isDark ? "bg-[#0B1F17]" : "bg-[#F7F8F7]"
       } ${phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"}`}
       style={{
-        contain: "strict",
+        contain: "layout paint",
         overscrollBehavior: "contain",
         transform: "translate3d(0, 0, 0)",
         backfaceVisibility: "hidden",
@@ -276,14 +330,14 @@ export function Intro() {
         onTimeUpdate={clearStallTimer}
         onWaiting={handleStallOrWaiting}
         onStalled={handleStallOrWaiting}
-        onEnded={() => dismiss(false)}
-        onError={() => dismiss(true)}
-        className="h-full max-h-[100dvh] w-full max-w-full object-contain"
+        onEnded={() => dismiss(false, "ended")}
+        onError={() => dismiss(true, "video-error")}
+        className="h-full max-h-full w-full max-w-full object-contain"
       />
 
       <button
         type="button"
-        onClick={() => dismiss(false)}
+        onClick={() => dismiss(false, "skip-button")}
         aria-label="Skip intro video"
         className={`fixed right-4 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-4 text-xs font-semibold tracking-[0.16em] uppercase transition-colors active:scale-[0.98] sm:right-8 ${
           isDark

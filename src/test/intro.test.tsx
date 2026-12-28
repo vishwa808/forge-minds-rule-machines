@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 
 import { Intro } from "@/components/site/Intro";
@@ -29,6 +29,7 @@ describe("Intro", () => {
   beforeEach(() => {
     sessionStorage.clear();
     localStorage.clear();
+    window.history.replaceState({}, "", "/");
     document.documentElement.classList.remove("dark");
     delete document.documentElement.dataset["theme"];
     delete document.documentElement.dataset["perf"];
@@ -44,6 +45,7 @@ describe("Intro", () => {
 
   afterEach(() => {
     cleanup();
+    window.history.replaceState({}, "", "/");
     vi.restoreAllMocks();
   });
 
@@ -84,7 +86,7 @@ describe("Intro", () => {
     expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
   });
 
-  it("plays MP4 on 3g or mid-range 4GB/4-core devices even if data-perf is lite", () => {
+  it("plays MP4 on 3g or mid-range 4GB/4-core devices and sets asi-intro-seen only when playing", () => {
     document.documentElement.dataset["perf"] = "lite";
     Object.defineProperty(navigator, "connection", {
       configurable: true,
@@ -94,8 +96,27 @@ describe("Intro", () => {
     Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 4 });
 
     const { container } = render(<Intro />);
-    expect(container.querySelector("video")).not.toBeNull();
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(sessionStorage.getItem("asi-intro-seen")).toBeNull();
+
+    fireEvent(video!, new Event("playing"));
     expect(sessionStorage.getItem("asi-intro-seen")).toBe("1");
+  });
+
+  it("bypasses sessionStorage when ?intro=1 is present while still respecting reduced-motion", () => {
+    sessionStorage.setItem("asi-intro-seen", "1");
+    window.history.replaceState({}, "", "/?intro=1");
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    const { container } = render(<Intro />);
+    expect(container.querySelector("video")).not.toBeNull();
+    expect(infoSpy).toHaveBeenCalled();
+
+    cleanup();
+    mockMatchMedia(true, false);
+    const { container: reducedContainer } = render(<Intro />);
+    expect(reducedContainer.querySelector("video")).toBeNull();
   });
 
   it("selects intro-dark.mp4 in dark mode and intro-light.mp4 in light mode", () => {
