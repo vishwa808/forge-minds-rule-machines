@@ -226,6 +226,53 @@ function ProjectsPage() {
         </div>
       </section>
 
+      {/* ---------------- Architecture Posters ---------------- */}
+      <section className="border-t border-border py-16 sm:py-20" aria-labelledby="posters-title">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Visual Architecture Diagrams"
+            title={<span id="posters-title">System blueprints at a glance</span>}
+            description="High-resolution vector architecture posters summarizing problem, flow, stack, and outcomes."
+          />
+          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+            {[
+              {
+                src: "/posters/operations-billing-architecture.svg",
+                title: "Operations, Billing & Inventory",
+                alt: "Architecture poster for Business Operations, Billing & Inventory Platform showing portal, PostgreSQL with RLS, invoice engine, and reports.",
+              },
+              {
+                src: "/posters/ai-advisor-intake-architecture.svg",
+                title: "AI Advisor & Intake Pipeline",
+                alt: "Architecture poster for AI Solution Advisor & Automated Intake Pipeline showing Zod schema, Gemini JSON, honeypot guard, and Supabase persistence.",
+              },
+              {
+                src: "/posters/iot-telemetry-architecture.svg",
+                title: "Shop-Floor IoT Telemetry",
+                alt: "Architecture poster for Shop-Floor IoT Telemetry & Downtime Monitor showing edge sensor nodes, store-and-forward gateway, telemetry API, and dashboard.",
+              },
+            ].map((poster, i) => (
+              <Reveal as="li" key={poster.src} delay={i * 70}>
+                <figure className="surface-card card-interactive overflow-hidden">
+                  <img
+                    src={poster.src}
+                    alt={poster.alt}
+                    width={1200}
+                    height={680}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[1200/680] w-full object-cover"
+                  />
+                  <figcaption className="border-t border-border px-4 py-3 text-xs font-medium text-muted-foreground">
+                    {poster.title}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ---------------- Section 2: Events & Hackathons ---------------- */}
       <section
         className="border-t border-border bg-surface py-16 sm:py-20"

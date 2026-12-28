@@ -278,8 +278,15 @@ function AboutPage() {
               </Reveal>
             ))}
           </ul>
-          <Reveal className="mt-12 text-center">
+          <Reveal className="mt-12 flex flex-wrap justify-center gap-3 text-center">
             <CtaPrimary to="/contact">Start a conversation</CtaPrimary>
+            <a
+              href="/docs/a2-capability-deck.pdf"
+              download
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/5 px-6 font-display text-sm font-semibold tracking-[0.08em] text-primary uppercase transition-colors hover:border-primary/60 hover:bg-primary/12"
+            >
+              Capability Deck (PDF · 44 KB)
+            </a>
           </Reveal>
         </div>
       </section>
