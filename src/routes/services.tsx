@@ -34,16 +34,16 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       {
-        title: "IT, AI, Automation, IoT & R&D Services in Tamil Nadu | A Square Innovations",
+        title: "IT, AI, Automation, IoT & Applied R&D Services | A Square Innovations",
       },
       {
         name: "description",
         content:
-          "Explore A Square Innovations services across Tamil Nadu: software & product engineering, AI workflow automation, IoT & smart industrial systems, cloud consulting, technical education, and engagement models.",
+          "Explore A Square Innovations services worldwide: software & product engineering, AI workflow automation, IoT & smart industrial systems, cloud consulting, technical education, and engagement models.",
       },
       {
         property: "og:title",
-        content: "IT, AI, Automation, IoT & R&D Services in Tamil Nadu | A Square Innovations",
+        content: "IT, AI, Automation, IoT & Applied R&D Services | A Square Innovations",
       },
       {
         property: "og:description",
@@ -435,7 +435,7 @@ function ServicesPage() {
             <SectionHeading
               eyebrow="Frequently Asked Questions"
               title={<span id="faq-heading">Clarity before we scope</span>}
-              description="Straight answers on timelines, proposals, IP ownership, and Tamil Nadu remote or on-site delivery."
+              description="Straight answers on timelines, proposals, IP ownership, and global remote or collaborative delivery."
             />
           </Reveal>
           <div className="mt-10 space-y-3">

@@ -14,15 +14,15 @@ const OG_IMAGE = absoluteUrl("/og-image.jpg");
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About A Square Innovations — Oddanchatram, Tamil Nadu" },
+      { title: "About A Square Innovations — Global AI, Automation & R&D" },
       {
         name: "description",
         content:
-          "A Square Innovations (A² Innovations) in Oddanchatram, Tamil Nadu engineers AI, industrial automation, IoT, smart industrial systems, R&D and hands-on technical education.",
+          "A Square Innovations (A² Innovations) engineers AI, industrial automation, IoT, smart industrial systems, applied R&D, and hands-on technical education for teams worldwide.",
       },
       {
         property: "og:title",
-        content: "About A Square Innovations — Oddanchatram, Tamil Nadu",
+        content: "About A Square Innovations — Global AI, Automation & R&D",
       },
       {
         property: "og:description",
@@ -90,7 +90,7 @@ function AboutPage() {
             Engineering that <span className="text-gradient-emerald">thinks</span> — and teaches
           </>
         }
-        description={`${BRAND.legalName} (${BRAND.name}) exists at the intersection of two commitments: building intelligent industrial systems that work in the field, and passing the craft on to the next generation of engineers across Tamil Nadu.`}
+        description={`${BRAND.legalName} (${BRAND.name}) exists at the intersection of two commitments: building intelligent industrial systems that work in the field, and passing engineering craft on to teams and learners worldwide.`}
       >
         <CtaPrimary to="/services">What we do</CtaPrimary>
         <CtaSecondary to="/contact">Talk to us</CtaSecondary>

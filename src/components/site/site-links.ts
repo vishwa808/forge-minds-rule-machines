@@ -8,7 +8,7 @@ export function absoluteUrl(path: string): string {
 export const BRAND = {
   name: "A² Innovations",
   legalName: "A Square Innovations",
-  alternateNames: ["A² Innovations", "asquareinnovations", "A Square Innovations Oddanchatram"],
+  alternateNames: ["A² Innovations", "asquareinnovations", "A Square Innovations"],
   tagline: "Forge the Mind. Rule the Machine.",
   udyam: "UDYAM-TN-18-0100597",
   founder: {
@@ -21,8 +21,8 @@ export const BRAND = {
     state: "Tamil Nadu",
     country: "India",
     countryCode: "IN",
-    display: "Based in Oddanchatram, Tamil Nadu, India · Operating virtually",
-    operatingModel: "Remote & on-site engagements across Tamil Nadu",
+    display: "Global remote delivery · Registered MSME (India)",
+    operatingModel: "Remote-first engineering & collaborative delivery worldwide",
   },
   serviceRegions: [
     "Oddanchatram",

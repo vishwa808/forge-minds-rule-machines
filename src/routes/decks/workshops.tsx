@@ -17,7 +17,7 @@ export const Route = createFileRoute("/decks/workshops")({
       {
         name: "description",
         content:
-          "Interactive technical workshops presentation for colleges and engineering teams across Tamil Nadu.",
+          "Interactive technical workshops presentation for colleges and engineering teams worldwide.",
       },
       { property: "og:url", content: PAGE_URL },
     ],

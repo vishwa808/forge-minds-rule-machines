@@ -99,7 +99,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 const DEFAULT_OG_IMAGE = absoluteUrl("/og-image.png");
 const DEFAULT_TITLE = `${BRAND.legalName} (${BRAND.name}) — ${BRAND.tagline}`;
 const DEFAULT_DESCRIPTION =
-  "A Square Innovations (asquareinnovations) in Oddanchatram, Tamil Nadu builds AI, industrial automation, IoT, smart industrial systems, R&D and technical education.";
+  "A Square Innovations (asquareinnovations) engineers AI systems, industrial automation, IoT telemetry, applied R&D, and practical technical education for teams worldwide.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: BRAND.legalName },
       { property: "og:title", content: DEFAULT_TITLE },
       { property: "og:description", content: DEFAULT_DESCRIPTION },
-      { property: "og:locale", content: "en_IN" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
@@ -122,9 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: DEFAULT_TITLE },
       { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
-      { name: "geo.region", content: "IN-TN" },
-      { name: "geo.placename", content: "Oddanchatram, Dindigul, Tamil Nadu" },
-      { name: "theme-color", content: "#F6F7F5", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#FAFBF9", media: "(prefers-color-scheme: light)" },
       { name: "theme-color", content: "#060B09", media: "(prefers-color-scheme: dark)" },
     ],
     links: [
@@ -155,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           email: CONTACT.emailGeneral,
           telephone: CONTACT.phoneE164,
           identifier: BRAND.udyam,
-          areaServed: "Tamil Nadu, India",
+          areaServed: "Worldwide",
         }),
       },
     ],

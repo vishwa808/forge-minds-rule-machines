@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 
 import { Intro } from "@/components/site/Intro";
-import { applyTheme, THEME_STORAGE_KEY } from "@/lib/theme";
+import { applyTheme, getEffectiveTheme, THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from "@/lib/theme";
 
 function mockMatchMedia({
   reducedMotion = false,
@@ -220,5 +220,31 @@ describe("Intro", () => {
     cleanup();
     const { container: secondMount } = render(<Intro />);
     expect(secondMount.querySelector("video")).toBeNull();
+  });
+
+  it("defaults fresh visits to light even on dark OS while preserving saved dark preference", () => {
+    mockMatchMedia({ prefersDark: true, portrait: false });
+    // Simulate <head> THEME_INIT_SCRIPT running before React hydration
+    new Function(THEME_INIT_SCRIPT)();
+    expect(getEffectiveTheme()).toBe("light");
+
+    const light = render(<Intro />);
+    expect(getSourceList(light.container)).toEqual([
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    ]);
+    cleanup();
+
+    sessionStorage.clear();
+    delete document.documentElement.dataset["theme"];
+    document.documentElement.classList.remove("dark");
+    localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    new Function(THEME_INIT_SCRIPT)();
+    expect(getEffectiveTheme()).toBe("dark");
+    const dark = render(<Intro />);
+    expect(getSourceList(dark.container)).toEqual([
+      { src: "/videos/intro-dark.webm", type: "video/webm" },
+      { src: "/videos/intro-dark.mp4", type: "video/mp4" },
+    ]);
   });
 });

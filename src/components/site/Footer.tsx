@@ -52,8 +52,8 @@ export function Footer() {
             {BRAND.tagline}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            {BRAND.legalName} builds AI, industrial automation, IoT, smart industrial systems, R&D
-            prototypes, and hands-on technical education across Tamil Nadu.
+            {BRAND.legalName} builds AI, industrial automation, IoT, smart industrial systems,
+            R&amp;D prototypes, and hands-on technical education for teams worldwide.
           </p>
           <p className="mt-4 inline-flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />

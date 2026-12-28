@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 
-import logoMark from "@/assets/logo-mark.webp";
 import { applyTheme, getEffectiveTheme, subscribeSystemTheme, type ThemeMode } from "@/lib/theme";
 import { BRAND, CONTACT, getWhatsAppHref, NAV_LINKS } from "./site-links";
 
@@ -111,15 +110,13 @@ export function Navbar() {
             className="flex min-w-0 items-center gap-2.5 rounded-md"
             aria-label={`${BRAND.legalName} — home`}
           >
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B1F17] p-1 ring-1 ring-primary/35">
-              <img
-                src={logoMark}
-                alt={`${BRAND.legalName} logo`}
-                width={32}
-                height={15}
-                className="h-auto w-full object-contain"
-              />
-            </span>
+            <img
+              src="/favicon.svg"
+              alt={`${BRAND.legalName} logo`}
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 rounded-lg"
+            />
             <span className="font-display truncate text-sm font-semibold tracking-[0.16em] text-foreground sm:text-base">
               A² INNOVATIONS
             </span>
@@ -127,7 +124,7 @@ export function Navbar() {
 
           <div className="flex shrink-0 items-center gap-2.5">
             <ul className="hidden items-center gap-1 lg:flex">
-              {NAV_LINKS.filter((link) => link.to !== "/" && link.to !== "/careers").map((link) => (
+              {NAV_LINKS.filter((link) => link.to !== "/careers").map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
@@ -141,7 +138,7 @@ export function Navbar() {
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-0.5 h-[1.5px] origin-left bg-primary transition-transform duration-300 ${
+                      className={`absolute inset-x-3 -bottom-0.5 h-[2px] origin-left rounded-full bg-primary transition-transform duration-300 ${
                         isActive(pathname, link.to) ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -153,7 +150,7 @@ export function Navbar() {
             <Link
               to="/contact"
               search={{}}
-              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-emerald-bright lg:inline-flex"
+              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_6px_18px_-6px_rgba(5,150,105,0.45)] transition-all hover:bg-emerald-bright lg:inline-flex"
             >
               Get a Quote
             </Link>

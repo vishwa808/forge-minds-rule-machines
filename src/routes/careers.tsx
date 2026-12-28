@@ -12,11 +12,11 @@ const OG_IMAGE = absoluteUrl("/og-image.jpg");
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers & Internships — A Square Innovations | Oddanchatram, Tamil Nadu" },
+      { title: "Careers & Internships — A Square Innovations" },
       {
         name: "description",
         content:
-          "Careers, internships and collaborations at A Square Innovations in Oddanchatram, Tamil Nadu. Work on AI, automation, IoT electronics and software builds.",
+          "Careers, internships and remote engineering collaborations at A Square Innovations. Work on AI, automation, IoT electronics and software builds.",
       },
       {
         property: "og:title",

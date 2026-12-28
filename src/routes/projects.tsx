@@ -27,7 +27,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Explore A Square Innovations solution architectures across business software, AI workflows, IoT systems, and our ASI FORGE 2026 engineering event gallery in Tamil Nadu.",
+          "Explore A Square Innovations solution architectures across business software, AI workflows, IoT systems, and our ASI FORGE 2026 engineering event gallery.",
       },
       {
         property: "og:title",

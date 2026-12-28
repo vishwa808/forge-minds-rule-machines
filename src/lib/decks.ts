@@ -14,10 +14,10 @@ export const COMPANY_INTRO_SLIDES: DeckSlide[] = [
     eyebrow: "A Square Innovations · UDYAM-TN-18-0100597",
     title: "A² Innovations — Company Capability Deck",
     subtitle:
-      "FORGE THE MIND. RULE THE MACHINE. Operating virtually from Oddanchatram, Tamil Nadu with remote & on-site engagements statewide.",
+      "FORGE THE MIND. RULE THE MACHINE. Global remote-first engineering delivery with collaborative architecture and hands-on technical execution.",
     highlightCards: [
       { label: "Domain", detail: "AI · Automation · IoT · R&D · Technical Education" },
-      { label: "Model", detail: "Remote-first engineering + on-site commissioning" },
+      { label: "Model", detail: "Remote-first global engineering + collaborative delivery" },
     ],
   },
   {
@@ -97,8 +97,8 @@ export const COMPANY_INTRO_SLIDES: DeckSlide[] = [
       { label: "General Email", detail: "asquareinnovationsinfo@gmail.com" },
       { label: "Website", detail: "https://www.asquareinnovations.in" },
       {
-        label: "Regions",
-        detail: "Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai & TN",
+        label: "Delivery",
+        detail: "Global Remote Delivery & Collaborative Engineering",
       },
     ],
     cta: { label: "Book Discovery Call", to: "/contact" },
@@ -109,12 +109,12 @@ export const WORKSHOP_DECK_SLIDES: DeckSlide[] = [
   {
     id: "ws-title",
     eyebrow: "A Square Innovations · Technical Education",
-    title: "Technical Workshops & Campus Lab Deck",
+    title: "Technical Workshops & Lab Deck",
     subtitle:
-      "Hands-on programming, systems, and hardware engineering workshops for colleges and engineering teams across Tamil Nadu.",
+      "Hands-on programming, systems, and hardware engineering workshops for colleges and engineering teams worldwide.",
     highlightCards: [
-      { label: "Formats", detail: "2–5 Day Campus Workshops · 4–12 Week Cohorts" },
-      { label: "Delivery", detail: "On-site across Tamil Nadu or live remote labs" },
+      { label: "Formats", detail: "2–5 Day Intensive Workshops · 4–12 Week Cohorts" },
+      { label: "Delivery", detail: "Live remote interactive labs & collaborative sessions" },
     ],
   },
   {

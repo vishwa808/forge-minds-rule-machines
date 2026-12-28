@@ -188,7 +188,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Technical Education, R&D Labs & Hiring Support",
     icon: GraduationCap,
     summary:
-      "College workshops, hackathons (ASI FORGE), hands-on engineering training, structured internships, and placement/talent coordination across Tamil Nadu.",
+      "College workshops, hackathons (ASI FORGE), hands-on engineering training, structured internships, and placement/talent coordination for institutions and teams.",
     deliverables: [
       "Campus workshops, bootcamps & hackathons",
       "Guided student R&D & lab training kits",
@@ -272,7 +272,7 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     bestFor: "Colleges, departments, and organizations running workshops, hackathons, or cohorts.",
     included: [
       "Custom syllabus tailored to student or technician level",
-      "Hands-on lab delivery (remote or on-site in Tamil Nadu)",
+      "Hands-on lab delivery (remote worldwide or collaborative on-site)",
       "Event coordination, mentorship & completion support",
     ],
     subject: "Institutional & Training Partnership",
@@ -318,8 +318,8 @@ export const DELIVERY_STANDARDS = {
       detail: "Mutual non-disclosure agreement signed on request before scoping.",
     },
     {
-      label: "Remote + On-Site",
-      detail: "Virtual engineering operations with on-site visits across Tamil Nadu.",
+      label: "Remote Worldwide",
+      detail: "Virtual engineering operations delivering for businesses and teams worldwide.",
     },
     {
       label: "Udyam Registered",
@@ -355,9 +355,9 @@ export const FAQS: FaqItem[] = [
       "For custom client builds, full source code, repository history, and project documentation are handed over to you upon completion of the final milestone payment. We also sign an NDA on request before you share proprietary specifications.",
   },
   {
-    question: "Do you work remotely or on-site in Tamil Nadu?",
+    question: "How do you collaborate with remote and global clients?",
     answer:
-      "We operate virtually from Oddanchatram, Tamil Nadu, delivering software, AI, and consulting remotely while supporting on-site industrial visits, hardware commissioning, and college workshops across Oddanchatram, Dindigul, Madurai, Coimbatore, Trichy, Chennai, Tirunelveli, Kanyakumari, and statewide.",
+      "We operate as a remote-first engineering team, delivering software, AI automation, IoT architecture, and technical training worldwide via async milestones, live sprint demos, and collaborative documentation.",
   },
   {
     question: "What happens after launch? Do you offer maintenance?",

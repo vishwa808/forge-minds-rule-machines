@@ -6,7 +6,7 @@ export const THEME_STORAGE_KEY = "a2-theme";
  * Inline script run in <head> before hydration to prevent light/dark flash.
  * Reads saved localStorage preference first, then falls back to OS prefers-color-scheme.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;d.classList.toggle("dark",t==="dark");}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="light";}var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;d.classList.toggle("dark",t==="dark");}catch(e){}})();`;
 
 export function getSavedTheme(): ThemeMode | null {
   if (typeof window === "undefined") return null;
@@ -25,12 +25,6 @@ export function getEffectiveTheme(): ThemeMode {
   }
   const saved = getSavedTheme();
   if (saved) return saved;
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
   return "light";
 }
 

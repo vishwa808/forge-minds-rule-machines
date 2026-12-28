@@ -10,6 +10,7 @@ interface BlueprintTab {
   to: "/services" | "/tools";
   nodes: readonly [string, string, string];
   sub: readonly [string, string, string];
+  accents: readonly [string, string, string];
 }
 
 const DEFAULT_TAB: BlueprintTab = {
@@ -20,6 +21,7 @@ const DEFAULT_TAB: BlueprintTab = {
   to: "/services",
   nodes: ["Input Schema", "Gemini Engine", "Action Pipeline"],
   sub: ["Zod Validation", "Structured JSON", "Verified Output"],
+  accents: ["#0D9488", "#059669", "#D97706"],
 };
 
 const BLUEPRINT_TABS: readonly BlueprintTab[] = [
@@ -32,6 +34,7 @@ const BLUEPRINT_TABS: readonly BlueprintTab[] = [
     to: "/tools",
     nodes: ["Edge Sensors", "Gateway Buffer", "Telemetry UI"],
     sub: ["Machine Signals", "Store & Forward", "Shift Alerts"],
+    accents: ["#059669", "#0D9488", "#D97706"],
   },
   {
     id: "web",
@@ -41,6 +44,7 @@ const BLUEPRINT_TABS: readonly BlueprintTab[] = [
     to: "/services",
     nodes: ["Client Portal", "Server RPC", "PostgreSQL"],
     sub: ["Type-Safe UI", "Strict Auth", "RLS Storage"],
+    accents: ["#0D9488", "#059669", "#D97706"],
   },
   {
     id: "labs",
@@ -50,6 +54,7 @@ const BLUEPRINT_TABS: readonly BlueprintTab[] = [
     to: "/services",
     nodes: ["Core Theory", "Hardware / Code", "Capstone Build"],
     sub: ["Guided Labs", "Real Tooling", "Verified Demo"],
+    accents: ["#D97706", "#059669", "#0D9488"],
   },
 ];
 
@@ -58,30 +63,21 @@ export function HeroBlueprintPanel() {
   const active = BLUEPRINT_TABS.find((t) => t.id === activeId) ?? DEFAULT_TAB;
 
   return (
-    <div className="surface-card relative w-full max-w-[460px] p-5 shadow-[var(--shadow-card)]">
-      {/* Subtle gold corner ticks */}
+    <div className="surface-card relative w-full max-w-[468px] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
+      {/* Subtle top specular accent */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 rounded-tl-2xl border-t border-l border-[var(--accent-gold)]/55"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-2.5 w-2.5 rounded-tr-2xl border-t border-r border-[var(--accent-gold)]/55"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 rounded-bl-2xl border-b border-l border-[var(--accent-gold)]/55"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-2.5 w-2.5 rounded-br-2xl border-r border-b border-[var(--accent-gold)]/55"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
       />
 
       <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-display text-[11px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
+        <span className="font-display text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">
           A² SYSTEM ARCHITECTURE
         </span>
-        <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          Interactive
+        </span>
       </div>
 
       {/* 4 capability tabs */}
@@ -99,10 +95,10 @@ export function HeroBlueprintPanel() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveId(tab.id)}
-              className={`min-h-9 rounded-lg px-2 font-display text-[11px] font-semibold tracking-[0.06em] transition-colors duration-200 ${
+              className={`min-h-9 rounded-lg px-2 font-display text-[11px] font-semibold tracking-[0.05em] transition-colors duration-200 ${
                 selected
-                  ? "bg-primary/14 text-primary ring-1 ring-inset ring-primary/40"
-                  : "bg-surface-elevated/70 text-muted-foreground hover:text-foreground"
+                  ? "bg-primary/12 text-primary ring-1 ring-inset ring-primary/35"
+                  : "bg-surface-elevated text-muted-foreground hover:text-foreground"
               }`}
             >
               {tab.tabLabel}
@@ -111,13 +107,13 @@ export function HeroBlueprintPanel() {
         })}
       </div>
 
-      {/* Inline SVG mini-diagram with GPU-only fade/translate key */}
+      {/* Inline SVG mini-diagram with vibrant emerald, teal & amber accents */}
       <div
         key={active.id}
-        className="page-transition mt-4 rounded-xl border border-border bg-surface-elevated/70 p-3.5"
+        className="page-transition mt-4 rounded-xl border border-border bg-surface-elevated/85 p-3.5"
       >
         <svg
-          viewBox="0 0 420 112"
+          viewBox="0 0 420 116"
           className="h-auto w-full"
           role="img"
           aria-label={`${active.tabLabel} architecture flow: ${active.nodes.join(" to ")}`}
@@ -125,55 +121,45 @@ export function HeroBlueprintPanel() {
           {/* Connector lines */}
           <line
             x1="122"
-            y1="56"
+            y1="58"
             x2="146"
-            y2="56"
-            stroke="var(--primary)"
-            strokeWidth="1.5"
-            strokeOpacity="0.65"
+            y2="58"
+            stroke="#059669"
+            strokeWidth="1.75"
+            strokeOpacity="0.7"
           />
-          <polygon points="144,52 152,56 144,60" fill="var(--primary)" />
+          <polygon points="144,54 152,58 144,62" fill="#059669" />
           <line
             x1="268"
-            y1="56"
+            y1="58"
             x2="292"
-            y2="56"
-            stroke="var(--primary)"
-            strokeWidth="1.5"
-            strokeOpacity="0.65"
+            y2="58"
+            stroke="#0D9488"
+            strokeWidth="1.75"
+            strokeOpacity="0.7"
           />
-          <polygon points="290,52 298,56 290,60" fill="var(--primary)" />
+          <polygon points="290,54 298,58 290,62" fill="#0D9488" />
 
           {active.nodes.map((node, idx) => {
             const x = idx * 146 + 6;
-            const isCenter = idx === 1;
+            const accent = active.accents[idx] ?? "#059669";
             return (
               <g key={node}>
                 <rect
                   x={x}
-                  y="18"
+                  y="16"
                   width="116"
-                  height="76"
-                  rx="10"
+                  height="84"
+                  rx="12"
                   fill="var(--surface-card)"
-                  stroke={isCenter ? "var(--primary)" : "var(--border)"}
-                  strokeOpacity={isCenter ? "0.7" : "1"}
+                  stroke={accent}
+                  strokeOpacity="0.45"
                   strokeWidth="1.25"
                 />
+                <circle cx={x + 58} cy="34" r="3" fill={accent} />
                 <text
                   x={x + 58}
-                  y="40"
-                  textAnchor="middle"
-                  fontSize="9"
-                  fontWeight="700"
-                  letterSpacing="1.2"
-                  fill="var(--accent-gold)"
-                >
-                  {`0${idx + 1}`}
-                </text>
-                <text
-                  x={x + 58}
-                  y="59"
+                  y="56"
                   textAnchor="middle"
                   fontSize="11.5"
                   fontWeight="700"
@@ -183,7 +169,7 @@ export function HeroBlueprintPanel() {
                 </text>
                 <text
                   x={x + 58}
-                  y="76"
+                  y="75"
                   textAnchor="middle"
                   fontSize="9.5"
                   fill="var(--muted-foreground)"
