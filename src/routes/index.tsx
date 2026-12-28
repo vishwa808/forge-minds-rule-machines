@@ -374,7 +374,7 @@ function HomePage() {
             <div className="group relative overflow-hidden rounded-2xl">
               <img
                 src={embeddedImage}
-                alt="Custom embedded microcontroller PCB with IoT telemetry electronics"
+                alt="Experimental embedded microcontroller R&D prototype with IoT telemetry electronics"
                 width={1280}
                 height={960}
                 loading="lazy"
@@ -389,21 +389,22 @@ function HomePage() {
           </Reveal>
           <Reveal>
             <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
-              Smart Industrial Systems
+              Applied Engineering R&amp;D
             </p>
             <h2
               id="home-iot-title"
               className="font-display mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
             >
-              Connected hardware &amp; software shaped for the shop floor
+              Experimental IoT prototypes &amp; connected telemetry
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              From industrial control panels and IoT monitoring nodes to HMI/SCADA interfaces and
-              cloud dashboards, we connect physical machines to clear operational software.
+              From experimental IoT sensor prototypes and proof-of-concept demos (NIC 72100) to
+              published telemetry dashboards and cloud platforms (NIC 58202 / 63119), we bridge
+              physical signals with clear operational software.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaPrimary to="/services">Browse product categories</CtaPrimary>
-              <CtaSecondary to="/contact">Discuss a system</CtaSecondary>
+              <CtaSecondary to="/contact">Discuss a prototype</CtaSecondary>
             </div>
           </Reveal>
         </div>
@@ -424,7 +425,7 @@ function HomePage() {
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Structured workshops, bootcamps, and collaborative engineering programs — bridging
-              classroom theory with PLC panels, embedded IoT boards, and production software.
+              classroom theory with embedded R&amp;D boards, algorithms, and production software.
             </p>
             <ul className="mt-8 space-y-3.5">
               {TRAINING_TRACKS.map((track) => (

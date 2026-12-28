@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ChevronDown, MessageCircle, ShieldCheck } from "lucide-react";
 
@@ -11,12 +12,16 @@ import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta"
 import { PageHero } from "@/components/site/PageHero";
 import { absoluteUrl, BRAND, getWhatsAppHref } from "@/components/site/site-links";
 import {
+  BUSINESS_TAX_CONFIG,
   DELIVERY_STANDARDS,
   ENGAGEMENT_MODELS,
   FAQS,
+  NIC_ACTIVITY_CATEGORIES,
   PRODUCT_CATEGORIES,
+  REGISTERED_NIC_ACTIVITIES,
   SERVICE_PILLARS,
   TECH_STACK_GROUPS,
+  type NicActivityCategory,
 } from "@/lib/content";
 
 const PILLAR_IMAGES = {
@@ -93,18 +98,38 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-function ServicesPage() {
+export function ServicesPage() {
+  const [selectedCategory, setSelectedCategory] = useState<"All" | NicActivityCategory>("All");
+
+  const filteredActivities = useMemo(() => {
+    if (selectedCategory === "All") return REGISTERED_NIC_ACTIVITIES;
+    return REGISTERED_NIC_ACTIVITIES.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
+
+  const groupedPillars = useMemo(() => {
+    const map = new Map<number, { pillarTitle: string; items: typeof filteredActivities }>();
+    for (const item of filteredActivities) {
+      const existing = map.get(item.pillarNumber);
+      if (existing) {
+        existing.items.push(item);
+      } else {
+        map.set(item.pillarNumber, { pillarTitle: item.pillarTitle, items: [item] });
+      }
+    }
+    return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
+  }, [filteredActivities]);
+
   return (
     <main id="main">
       <PageHero
-        eyebrow="Services"
+        eyebrow="Services & Registered Scope"
         title={
           <>
-            Five engineering divisions built for{" "}
-            <span className="text-gradient-emerald">real operations</span>
+            Capabilities backed by our{" "}
+            <span className="text-gradient-emerald">10 Udyam NIC codes</span>
           </>
         }
-        description={`${BRAND.baseRegion.display} (${BRAND.baseRegion.operatingModel}). Every capability below maps directly to our Udyam registration (${BRAND.udyam}) with transparent scoping.`}
+        description={`${BRAND.baseRegion.display} (${BRAND.baseRegion.operatingModel}). Every live service and product below maps strictly to our active Udyam Registration (${BRAND.udyam}).`}
       >
         <CtaPrimary to="/contact">Request a quote</CtaPrimary>
         <CtaSecondary to="/advisor">Try AI Advisor</CtaSecondary>
@@ -118,20 +143,194 @@ function ServicesPage() {
           <span className="shrink-0 font-semibold text-primary">Scope note</span>
           <p>
             Udyam registration records business activities and is not a sector-specific license.
-            Specialized compliance or enterprise requests (such as licensed ERP deployments or
-            external security audits) are scoped case-by-case or partner-enabled.
+            Capabilities are scoped strictly within our 10 registered NIC activities below; hardware
+            prototyping under NIC 72100 covers experimental R&amp;D and proof-of-concept demos
+            rather than commercial factory manufacturing.
           </p>
         </div>
       </section>
 
+      {/* ---------------- 10 Registered NIC Activities (Filterable) ---------------- */}
+      <section className="py-20 sm:py-24" aria-labelledby="nic-catalogue-heading">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Registered Services & Products"
+              title={
+                <span id="nic-catalogue-heading">
+                  Ten active NIC divisions grouped into five pillars
+                </span>
+              }
+              description="Filter by domain to inspect exact offerings, delivery formats, and Udyam NIC alignment."
+            />
+          </Reveal>
+
+          {/* Filter bar */}
+          <div
+            className="mt-8 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter registered NIC activities by category"
+          >
+            {NIC_ACTIVITY_CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              const label =
+                category === "All" ? `All (${REGISTERED_NIC_ACTIVITIES.length})` : category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`min-h-11 rounded-xl px-4 font-display text-xs font-semibold tracking-[0.06em] transition-colors ${
+                    active
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-card text-foreground hover:border-border-hover hover:text-primary"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Grouped Pillar Cards */}
+          <div className="mt-10 space-y-12">
+            {groupedPillars.map(([pillarNum, group]) => (
+              <div key={pillarNum}>
+                <h3 className="font-display border-b border-border pb-2.5 text-lg font-bold text-foreground sm:text-xl">
+                  {group.pillarTitle}
+                </h3>
+                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                  {group.items.map((item) => (
+                    <article
+                      key={item.nicCode}
+                      className="surface-card card-interactive flex h-full flex-col p-6"
+                      aria-labelledby={`nic-${item.nicCode}`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-display text-xs font-semibold text-primary tabular-nums">
+                          NIC {item.nicCode} · {item.activityType}
+                        </span>
+                        <span className="text-xs font-medium text-muted-foreground">
+                          {item.category}
+                        </span>
+                      </div>
+
+                      <h4
+                        id={`nic-${item.nicCode}`}
+                        className="font-display mt-4 text-lg font-bold text-foreground"
+                      >
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        Official NIC: {item.officialDescription}
+                      </p>
+
+                      <p className="mt-4 font-display text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                        What We Offer
+                      </p>
+                      <ul className="mt-2 flex-1 space-y-1.5">
+                        {item.offerings.map((offering) => (
+                          <li
+                            key={offering}
+                            className="flex items-start gap-2 text-sm text-foreground/90"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                            />
+                            {offering}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-5 border-t border-border/60 pt-4 text-xs text-muted-foreground">
+                        <span className="font-semibold text-foreground">Delivery:</span>{" "}
+                        {item.deliveryFormat}
+                        {item.complianceNote && (
+                          <p className="mt-1.5 text-[11px] text-muted-foreground">
+                            {item.complianceNote}
+                            {BUSINESS_TAX_CONFIG.gstin
+                              ? ` GSTIN: ${BUSINESS_TAX_CONFIG.gstin}`
+                              : ""}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        {item.ctaTo === "/contact" ? (
+                          <Link
+                            to="/contact"
+                            search={{ subject: item.title }}
+                            className="btn-sheen inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/35 bg-primary/8 px-4 text-sm font-semibold text-primary hover:border-primary/60 hover:bg-primary/15"
+                          >
+                            {item.ctaLabel}
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <Link
+                            to={item.ctaTo}
+                            className="btn-sheen inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/35 bg-primary/8 px-4 text-sm font-semibold text-primary hover:border-primary/60 hover:bg-primary/15"
+                          >
+                            {item.ctaLabel}
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Registered Activity Index (10 active NIC codes) */}
+          <div className="surface-card mt-14 overflow-hidden">
+            <div className="border-b border-border bg-surface-elevated px-5 py-4 sm:px-6">
+              <h3 className="font-display text-base font-bold text-foreground sm:text-lg">
+                Registered Activity Index ({BRAND.udyam})
+              </h3>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Strictly lists the 10 active NIC codes currently registered on our official Udyam
+                certificate.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-border bg-surface text-xs font-semibold text-muted-foreground uppercase">
+                  <tr>
+                    <th className="px-5 py-3 tabular-nums">S.No</th>
+                    <th className="px-5 py-3 tabular-nums">NIC Code</th>
+                    <th className="px-5 py-3">Activity Type</th>
+                    <th className="px-5 py-3">Official Description</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/70">
+                  {REGISTERED_NIC_ACTIVITIES.map((row) => (
+                    <tr key={row.nicCode} className="hover:bg-surface-elevated/50">
+                      <td className="px-5 py-3 text-muted-foreground tabular-nums">{row.sno}</td>
+                      <td className="px-5 py-3 font-display font-semibold text-primary tabular-nums">
+                        {row.nicCode}
+                      </td>
+                      <td className="px-5 py-3 text-foreground">{row.activityType}</td>
+                      <td className="px-5 py-3 text-muted-foreground">{row.officialDescription}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- 5-Pillar IT Architecture Grid ---------------- */}
-      <section className="py-20 sm:py-24" aria-labelledby="pillars-heading">
+      <section className="border-t border-border py-20 sm:py-24" aria-labelledby="pillars-heading">
         <div className="container-site">
           <Reveal>
             <SectionHeading
               eyebrow="Core Divisions"
               title={<span id="pillars-heading">Five IT &amp; engineering pillars</span>}
-              description="Clear deliverables, Udyam activity alignment, and direct scoping across software, AI, IoT, cloud, and technical education."
+              description="Clear deliverables, Udyam activity alignment, and direct scoping across software, AI, IoT R&D, cloud, and technical education."
             />
           </Reveal>
 

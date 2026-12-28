@@ -125,7 +125,7 @@ export const IOT_ARCHITECTURE_STAGES: IotStage[] = [
     summary:
       "Role-based web and tablet dashboards surface live machine status, historical trends, and exportable shift/maintenance reports for supervisors.",
     protocols: ["Responsive Web App", "CSV / PDF Export", "Role-Based Access"],
-    hardwareAndStack: ["React + TypeScript", "TanStack Start", "HMI / Operator Views"],
+    hardwareAndStack: ["React + TypeScript", "TanStack Start", "Live Operator Views"],
     securityBasics: [
       "Read-only operator views separated from admin config",
       "Audit trail for threshold edits and alarm acknowledgements",

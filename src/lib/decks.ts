@@ -46,8 +46,9 @@ export const COMPANY_INTRO_SLIDES: DeckSlide[] = [
         detail: "Structured LLM intake workflows, reporting pipelines, and internal tooling.",
       },
       {
-        label: "IoT & Smart Industrial",
-        detail: "Microcontroller nodes, sensor telemetry, downtime monitors, and HMI/SCADA.",
+        label: "IoT & Engineering R&D",
+        detail:
+          "Experimental sensor nodes, telemetry prototypes, downtime monitors, and operator dashboards.",
       },
       {
         label: "Cloud & Technical Education",

@@ -59,7 +59,7 @@ const PATHS = [
   {
     icon: Wrench,
     title: "Engineers & technicians",
-    text: "AI, automation, embedded, PCB and software roles. We hire for bench skill and curiosity first — degrees open doors, builds prove them.",
+    text: "AI, automation, embedded R&D and software roles. We hire for bench skill and curiosity first — degrees open doors, builds prove them.",
   },
   {
     icon: GraduationCap,
