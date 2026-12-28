@@ -4,7 +4,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import labImage from "@/assets/projects-lab.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
-import { HeroBlueprintPanel } from "@/components/site/HeroBlueprintPanel";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
@@ -131,51 +130,45 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="container-site relative my-auto py-8 sm:py-10 lg:py-12">
-          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
-            <Reveal immediate className="max-w-[600px]">
-              <p className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                AI · AUTOMATION · IOT · R&amp;D
-              </p>
-              <h1 className="font-display mt-5 text-[clamp(2.85rem,5.4vw,5.15rem)] leading-[0.98] font-bold tracking-[-0.04em] text-balance">
-                <span className="block text-foreground">Forge the Mind.</span>
-                <span className="block bg-clip-text text-primary [background-image:var(--hero-rule-gradient)] [-webkit-text-fill-color:transparent]">
-                  Rule the Machine.
-                </span>
-              </h1>
-              <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[var(--body)] sm:text-lg">
-                Intelligent software, industrial IoT, and applied R&amp;D engineered for ambitious
-                businesses and teams worldwide.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  to="/services"
-                  className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
-                >
-                  Explore Capabilities
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <Link
-                  to="/advisor"
-                  className="group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
-                >
-                  Try AI Solution Advisor
-                  <ArrowUpRight
-                    className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal immediate delay={80} className="hidden lg:flex lg:justify-end">
-              <HeroBlueprintPanel />
-            </Reveal>
-          </div>
+        <div className="container-site relative my-auto py-8 sm:py-12">
+          <Reveal immediate className="max-w-3xl">
+            <p className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              AI · AUTOMATION · IOT · R&amp;D
+            </p>
+            <h1 className="font-display mt-5 text-[clamp(2.85rem,5.4vw,5.15rem)] leading-[0.98] font-bold tracking-[-0.04em] text-balance">
+              <span className="block text-foreground">Forge the Mind.</span>
+              <span className="block bg-clip-text text-primary [background-image:var(--hero-rule-gradient)] [-webkit-text-fill-color:transparent]">
+                Rule the Machine.
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[var(--body)] sm:text-lg">
+              Intelligent software, industrial IoT, and applied R&amp;D engineered for ambitious
+              businesses and teams worldwide.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/services"
+                className="btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
+              >
+                Explore Capabilities
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                to="/advisor"
+                className="group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
+              >
+                Try AI Solution Advisor
+                <ArrowUpRight
+                  className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </Reveal>
         </div>
 
         {/* Bottom Fold Anchor Strip */}
