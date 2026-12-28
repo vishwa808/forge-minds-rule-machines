@@ -17,7 +17,7 @@ import { Footer } from "@/components/site/Footer";
 import { Intro } from "@/components/site/Intro";
 import { BackToTop } from "@/components/site/BackToTop";
 import { Toaster } from "@/components/ui/sonner";
-import { absoluteUrl, BRAND } from "@/components/site/site-links";
+import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
 import { initPerfTier } from "@/lib/device-tier";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -96,27 +96,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const DEFAULT_OG_IMAGE = absoluteUrl("/og-image.jpg");
+const DEFAULT_OG_IMAGE = absoluteUrl("/og-image.png");
+const DEFAULT_TITLE = `${BRAND.legalName} (${BRAND.name}) — ${BRAND.tagline}`;
+const DEFAULT_DESCRIPTION =
+  "A Square Innovations (asquareinnovations) in Oddanchatram, Tamil Nadu builds AI, industrial automation, IoT, smart industrial systems, R&D and technical education.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${BRAND.legalName} (${BRAND.name}) — ${BRAND.tagline}` },
-      {
-        name: "description",
-        content:
-          "A Square Innovations (asquareinnovations) in Oddanchatram, Tamil Nadu builds AI, industrial automation, IoT, smart industrial systems, R&D and technical education.",
-      },
+      { title: DEFAULT_TITLE },
+      { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "author", content: BRAND.legalName },
       { property: "og:site_name", content: BRAND.legalName },
+      { property: "og:title", content: DEFAULT_TITLE },
+      { property: "og:description", content: DEFAULT_DESCRIPTION },
       { property: "og:locale", content: "en_IN" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: DEFAULT_TITLE },
+      { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
       { name: "geo.region", content: "IN-TN" },
       { name: "geo.placename", content: "Oddanchatram, Dindigul, Tamil Nadu" },
@@ -125,12 +129,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: BRAND.legalName,
+          alternateName: BRAND.name,
+          url: SITE_URL,
+          logo: absoluteUrl("/icon-512.png"),
+          email: CONTACT.emailGeneral,
+          telephone: CONTACT.phoneE164,
+          identifier: BRAND.udyam,
+          areaServed: "Tamil Nadu, India",
+        }),
       },
     ],
   }),
