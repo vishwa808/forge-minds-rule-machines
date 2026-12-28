@@ -23,19 +23,37 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 function NotFoundComponent() {
   return (
-    <main id="main" className="flex min-h-[70vh] items-center justify-center px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 font-display text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <main id="main" className="flex min-h-[70vh] items-center justify-center px-4 py-16">
+      <div className="surface-card glow-emerald max-w-lg p-8 text-center sm:p-10">
+        <p className="font-display text-xs font-semibold tracking-[0.24em] text-primary uppercase">
+          404 · Route Not Found
         </p>
-        <div className="mt-6">
+        <h1 className="font-display mt-3 text-6xl font-bold tracking-tight text-foreground sm:text-7xl">
+          404
+        </h1>
+        <h2 className="mt-4 font-display text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved. Jump back to a core section
+          below.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-sheen inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 font-display text-sm font-semibold text-primary-foreground transition-colors hover:bg-emerald-bright"
           >
             Go home
+          </Link>
+          <Link
+            to="/projects"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/5 px-5 font-display text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/12"
+          >
+            View Projects
+          </Link>
+          <Link
+            to="/services"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-surface px-5 font-display text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            Explore Services
           </Link>
         </div>
       </div>

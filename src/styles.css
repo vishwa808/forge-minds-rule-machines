@@ -523,6 +523,11 @@
   background-image: radial-gradient(ellipse 75% 65% at 50% 50%, #e4e7e6 0%, #b4b9b7 78%);
 }
 
+.intro-overlay[data-intro-theme="light"][data-intro-orientation="portrait"] {
+  background-color: #d4d6d6;
+  background-image: radial-gradient(ellipse 75% 65% at 50% 50%, #e8eae9 0%, #d4d6d6 78%);
+}
+
 .intro-video {
   display: block;
   width: 100%;

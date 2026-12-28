@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, Loader2, RotateCcw, Sparkles } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { absoluteUrl } from "@/components/site/site-links";
@@ -11,6 +13,21 @@ import { recommendServices, type AdvisorResult } from "@/lib/advisor.functions";
 
 const PAGE_URL = absoluteUrl("/advisor");
 const OG_IMAGE = absoluteUrl("/og-image.jpg");
+
+const EXAMPLE_PROMPTS = [
+  {
+    label: "Shop-floor IoT & downtime",
+    text: "Our packaging line stops often and we have no visibility into why. We'd like IoT sensors and a dashboard showing machine downtime.",
+  },
+  {
+    label: "Billing & inventory portal",
+    text: "We manage wholesale orders and stock in spreadsheets and need a role-based web portal for invoicing, GST-ready reports, and inventory tracking.",
+  },
+  {
+    label: "Campus workshop & lab",
+    text: "Our engineering department wants a 3-day hands-on workshop on Python with Matplotlib and embedded IoT prototyping for final-year students.",
+  },
+] as const;
 
 export const Route = createFileRoute("/advisor")({
   head: () => ({
@@ -62,8 +79,7 @@ function AdvisorPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AdvisorResult | null>(null);
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function submitRequirement() {
     if (need.trim().length < 20) {
       setError("Please describe your need in at least 20 characters.");
       return;
@@ -81,6 +97,13 @@ function AdvisorPage() {
     }
   }
 
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    await submitRequirement();
+  }
+
+  const trimmedLength = need.trim().length;
+
   return (
     <main id="main">
       <PageHero
@@ -93,23 +116,45 @@ function AdvisorPage() {
         description="Tell us about the machine, IoT system, R&D prototype, software platform, or skill gap you're dealing with. Our AI advisor maps it to relevant services — an engineer confirms everything before any quote."
       />
       <section className="py-16 sm:py-20" aria-labelledby="advisor-form-heading">
-        <div className="container-site grid max-w-4xl gap-10">
+        <div className="container-site grid max-w-4xl gap-8">
           <SectionHeading
             align="left"
             eyebrow="Scope your requirement"
             title={<span id="advisor-form-heading">Tell us what you are building</span>}
           />
 
+          {/* Quick-start example chips */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-muted-foreground">Try an example:</span>
+            {EXAMPLE_PROMPTS.map((sample) => (
+              <button
+                key={sample.label}
+                type="button"
+                onClick={() => {
+                  setNeed(sample.text);
+                  setError(null);
+                }}
+                className="inline-flex min-h-9 items-center rounded-full border border-border bg-surface px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                {sample.label}
+              </button>
+            ))}
+          </div>
+
           <form onSubmit={onSubmit} className="surface-card grid gap-4 p-6 sm:p-8">
-            <label htmlFor="need" className="font-display text-sm font-semibold tracking-wide">
-              What do you want to build, automate, or learn?
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="need" className="font-display text-sm font-semibold tracking-wide">
+                What do you want to build, automate, or learn?
+              </label>
+              <span className="text-xs text-muted-foreground">{trimmedLength} / 2000</span>
+            </div>
             <textarea
               id="need"
               value={need}
               onChange={(e) => setNeed(e.target.value)}
               rows={6}
               maxLength={2000}
+              aria-describedby="advisor-hint"
               placeholder="e.g. Our packaging line stops often and we have no visibility into why. We'd like IoT sensors and a dashboard showing downtime."
               className="rounded-xl border border-input bg-background/60 p-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             />
@@ -123,33 +168,79 @@ function AdvisorPage() {
               onChange={(e) => setHp(e.target.value)}
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-muted-foreground">
-                AI suggestions are guidance only. Don't include confidential or personal data.
+              <p id="advisor-hint" className="text-xs text-muted-foreground">
+                Minimum 20 characters. AI suggestions are guidance only — avoid confidential data.
               </p>
-              <CtaPrimary type="submit" disabled={loading}>
-                {loading ? (
-                  <>
-                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                    Analysing…
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="size-4" aria-hidden="true" />
-                    Get recommendations
-                  </>
+              <div className="flex flex-wrap items-center gap-2">
+                {need.length > 0 && !loading && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNeed("");
+                      setError(null);
+                      setResult(null);
+                    }}
+                    className="inline-flex min-h-12 items-center rounded-xl border border-border px-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                  >
+                    Clear
+                  </button>
                 )}
-              </CtaPrimary>
+                <CtaPrimary type="submit" disabled={loading}>
+                  {loading ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                      Analysing…
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="size-4" aria-hidden="true" />
+                      Get recommendations
+                    </>
+                  )}
+                </CtaPrimary>
+              </div>
             </div>
             {error && (
-              <p role="alert" className="field-error-enter text-sm text-destructive">
-                {error}
-              </p>
+              <Alert variant="destructive" className="field-error-enter">
+                <AlertCircle className="h-4 w-4" aria-hidden="true" />
+                <AlertTitle>Unable to generate recommendations</AlertTitle>
+                <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+                  <span>{error}</span>
+                  <button
+                    type="button"
+                    onClick={() => void submitRequirement()}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-destructive/40 bg-background/80 px-3 text-xs font-semibold text-destructive transition-colors hover:bg-background"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Retry
+                  </button>
+                </AlertDescription>
+              </Alert>
             )}
           </form>
 
-          {result && (
+          {loading && (
+            <div
+              aria-busy="true"
+              aria-label="Generating recommendations"
+              className="surface-card grid gap-5 p-6 sm:p-8"
+            >
+              <div className="h-5 w-3/4 animate-pulse rounded-md bg-surface-elevated" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="h-36 animate-pulse rounded-xl border border-border bg-surface-elevated" />
+                <div className="h-36 animate-pulse rounded-xl border border-border bg-surface-elevated" />
+              </div>
+            </div>
+          )}
+
+          {!loading && result && (
             <div aria-live="polite" className="surface-card page-transition grid gap-6 p-6 sm:p-8">
-              <p className="text-lg leading-relaxed text-foreground">{result.summary}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Badge>Recommended Scope</Badge>
+              </div>
+              <p className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+                {result.summary}
+              </p>
               {result.outOfScope || result.recommendations.length === 0 ? (
                 <p className="text-muted-foreground">
                   This doesn't match our current services closely — feel free to contact us anyway.
@@ -161,9 +252,11 @@ function AdvisorPage() {
                     if (!s) return null;
                     const Icon = s.icon;
                     return (
-                      <div
+                      <Link
                         key={r.slug}
-                        className="card-interactive rounded-xl border border-primary/30 bg-background/50 p-5"
+                        to="/services"
+                        hash={s.slug}
+                        className="card-interactive group flex flex-col rounded-xl border border-primary/30 bg-background/50 p-5"
                         style={{
                           animation: `page-enter 380ms var(--ease-royal) ${i * 80}ms both`,
                         }}
@@ -172,10 +265,17 @@ function AdvisorPage() {
                           <Icon className="size-5" aria-hidden="true" />
                         </span>
                         <h3 className="mt-3 font-display font-bold text-foreground">{s.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                           {r.reason}
                         </p>
-                      </div>
+                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          Explore service
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </Link>
                     );
                   })}
                 </div>
