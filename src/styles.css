@@ -1278,5 +1278,54 @@
   }
 }
 
+/* ---------- Cookie Consent Banner & Preferences Modal ---------- */
+
+@keyframes cookie-banner-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cookie-modal-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.cookie-banner-enter {
+  animation: cookie-banner-slide-up 320ms var(--ease-out-expo) both;
+}
+
+.cookie-modal-enter {
+  animation: cookie-modal-settle 260ms var(--ease-out-expo) both;
+}
+
+[data-perf="lite"] .cookie-banner-enter,
+[data-perf="lite"] .cookie-modal-enter {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner-enter,
+  .cookie-modal-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
 
 

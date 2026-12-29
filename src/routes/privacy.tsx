@@ -55,10 +55,10 @@ const SECTIONS = [
     ],
   },
   {
-    title: "Cookies",
+    title: "Cookies & Browser Storage",
     body: [
-      "This website uses one session-level browser storage flag to remember whether you have already seen the brand introduction, so it does not replay on every page. This flag contains no personal information and is cleared when you close your browser.",
-      "We do not set advertising or tracking cookies.",
+      "This website uses strictly necessary browser storage to function reliably: a session flag (asi-intro-seen) so the brand intro does not replay on every page, your Light/Dark theme selection (a2-theme), and your privacy choice (a2-cookie-consent).",
+      "Optional preferences and analytics stay disabled unless you explicitly enable them through the Cookie Preferences panel. We do not use advertising trackers.",
     ],
   },
 ];

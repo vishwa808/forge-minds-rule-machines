@@ -17,6 +17,7 @@ import { Footer } from "@/components/site/Footer";
 import { Intro } from "@/components/site/Intro";
 import { KineticCursor } from "@/components/site/KineticCursor";
 import { BackToTop } from "@/components/site/BackToTop";
+import { CookieConsentBanner } from "@/components/site/CookieConsentBanner";
 import { Toaster } from "@/components/ui/sonner";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
 import { initPerfTier } from "@/lib/device-tier";
@@ -214,6 +215,7 @@ function RootComponent() {
         <Footer />
       </div>
       <BackToTop />
+      <CookieConsentBanner />
       <Toaster position="top-right" />
     </QueryClientProvider>
   );

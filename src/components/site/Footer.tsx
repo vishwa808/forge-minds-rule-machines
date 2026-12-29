@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 
+import { openCookiePreferences } from "@/lib/cookie-consent";
 import { BrandLogo } from "./BrandLogo";
 import { BRAND, CONTACT, getWhatsAppHref, LEGAL_LINKS, NAV_LINKS } from "./site-links";
 import { Reveal } from "./Reveal";
@@ -117,6 +118,15 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Cookie Preferences
+                </button>
+              </li>
             </ul>
           </nav>
         </Reveal>
