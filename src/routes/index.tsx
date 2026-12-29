@@ -85,11 +85,6 @@ export const Route = createFileRoute("/")({
                 },
               ],
               areaServed: "Worldwide",
-              identifier: {
-                "@type": "PropertyValue",
-                name: "Udyam Registration",
-                value: BRAND.udyam,
-              },
               knowsAbout: [
                 "Artificial intelligence and intelligent automation",
                 "Industrial automation and control systems",
@@ -344,18 +339,18 @@ function HomePage() {
               </div>
               <div>
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
-                  REGISTRATION
+                  APPROACH
                 </dt>
                 <dd className="mt-0.5 text-xs font-medium text-foreground sm:text-sm">
-                  MSME Verified (India)
+                  Milestone-Based
                 </dd>
               </div>
               <div>
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
-                  DOMAINS
+                  FOCUS
                 </dt>
                 <dd className="mt-0.5 text-xs font-medium text-foreground sm:text-sm">
-                  5 Core Divisions
+                  Build · Automate · Teach
                 </dd>
               </div>
               <div>
@@ -396,7 +391,7 @@ function HomePage() {
                   Five IT &amp; engineering pillars under one roof
                 </span>
               }
-              description="Software platforms, AI workflow automation, IoT & smart industrial systems, cloud consulting, and technical education — aligned with our Udyam registration."
+              description="Software platforms, AI workflow automation, IoT & embedded R&D prototypes, cloud consulting, and hands-on technical education."
             />
           </Reveal>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
@@ -557,9 +552,9 @@ function HomePage() {
               Experimental IoT prototypes &amp; connected telemetry
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              From experimental IoT sensor prototypes and proof-of-concept demos (NIC 72100) to
-              published telemetry dashboards and cloud platforms (NIC 58202 / 63119), we bridge
-              physical signals with clear operational software.
+              From experimental IoT sensor prototypes and proof-of-concept demos to published
+              telemetry dashboards and cloud platforms, we bridge physical signals with clear
+              operational software.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaPrimary to="/services">Browse product categories</CtaPrimary>

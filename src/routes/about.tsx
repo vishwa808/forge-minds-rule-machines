@@ -110,8 +110,8 @@ function AboutPage() {
               {BRAND.baseRegion.display} ({BRAND.baseRegion.operatingModel}), {BRAND.legalName}{" "}
               delivers software publishing and SaaS tools, AI workflow automation, IT consultancy,
               managed hosting, software AMC, and experimental IoT &amp; engineering R&amp;D
-              prototypes ({BRAND.udyam}). Alongside client engagements, we run structured technical
-              workshops, hackathon support, and talent coordination programs.
+              prototypes. Alongside client engagements, we run structured technical workshops,
+              hackathon support, and talent coordination programs.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               The name says it: <strong className="text-foreground">A²</strong> — the square of

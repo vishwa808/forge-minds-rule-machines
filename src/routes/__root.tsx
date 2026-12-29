@@ -152,7 +152,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           logo: absoluteUrl("/icon-512.png"),
           email: CONTACT.emailGeneral,
           telephone: CONTACT.phoneE164,
-          identifier: BRAND.udyam,
           areaServed: "Worldwide",
         }),
       },

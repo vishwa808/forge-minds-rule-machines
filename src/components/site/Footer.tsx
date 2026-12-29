@@ -196,7 +196,7 @@ export function Footer() {
       <div className="border-t border-border/60">
         <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
           <p>
-            © {year} {BRAND.legalName} ({BRAND.name}). Udyam: {BRAND.udyam}.
+            © {year} {BRAND.legalName} ({BRAND.name}). All rights reserved.
           </p>
           <p className="tracking-[0.14em] uppercase">{BRAND.tagline}</p>
         </div>

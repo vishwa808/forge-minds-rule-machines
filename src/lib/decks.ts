@@ -11,7 +11,7 @@ export interface DeckSlide {
 export const COMPANY_INTRO_SLIDES: DeckSlide[] = [
   {
     id: "company-title",
-    eyebrow: "A Square Innovations · UDYAM-TN-18-0100597",
+    eyebrow: "A Square Innovations · Global Remote Delivery",
     title: "A² Innovations — Company Capability Deck",
     subtitle:
       "FORGE THE MIND. RULE THE MACHINE. Global remote-first engineering delivery with collaborative architecture and hands-on technical execution.",

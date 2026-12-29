@@ -22,7 +22,6 @@ export interface ServiceItem {
   icon: LucideIcon;
   summary: string;
   details: string[];
-  registrationCodes: string[];
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -38,7 +37,6 @@ export const SERVICES: ServiceItem[] = [
       "IT systems architecture and consultancy",
       "Ongoing software maintenance and support",
     ],
-    registrationCodes: ["62013", "62020", "62099"],
   },
   {
     slug: "research-development",
@@ -52,7 +50,6 @@ export const SERVICES: ServiceItem[] = [
       "Embedded hardware and firmware R&D",
       "Technical documentation and evaluation reports",
     ],
-    registrationCodes: ["72100"],
   },
   {
     slug: "technical-education",
@@ -66,7 +63,6 @@ export const SERVICES: ServiceItem[] = [
       "Corporate and technician upskilling programs",
       "Practical lab curricula and training kits",
     ],
-    registrationCodes: ["85499", "85500"],
   },
   {
     slug: "internship-placement",
@@ -80,7 +76,6 @@ export const SERVICES: ServiceItem[] = [
       "Recruitment and placement assistance",
       "Technical portfolio and career-readiness guidance",
     ],
-    registrationCodes: ["78100"],
   },
   {
     slug: "software-publishing-hosting",
@@ -94,7 +89,6 @@ export const SERVICES: ServiceItem[] = [
       "Managed hosting and data-processing pipelines",
       "Reliable web-based software delivery",
     ],
-    registrationCodes: ["58202", "63119"],
   },
   {
     slug: "ecommerce-retail",
@@ -108,280 +102,301 @@ export const SERVICES: ServiceItem[] = [
       "Institutional and kit order enquiries",
       "Product specifications and usage guidance",
     ],
-    registrationCodes: ["47912"],
   },
 ];
 
-/**
- * FUTURE NOTE: Before scaling interstate online sales or listing on third-party
- * marketplaces, verify applicable GST registration requirements and set GSTIN here
- * once registered.
- */
-export const BUSINESS_TAX_CONFIG: { gstin?: string | undefined } = {
-  gstin: undefined,
-};
+export type ServiceSwitchCategory = "All" | "Build & Automate" | "R&D & Support" | "Courses";
 
-export type NicActivityCategory = "Software & IT" | "R&D" | "Education & Talent" | "E-Commerce";
-
-export interface NicActivity {
-  sno: number;
-  nicCode: string;
-  activityType: "Services" | "Trading";
-  officialDescription: string;
-  pillarNumber: 1 | 2 | 3 | 4 | 5;
-  pillarTitle: string;
-  category: NicActivityCategory;
+export interface CoreServiceCard {
+  id: string;
+  index: string;
+  category: "Build & Automate" | "R&D & Support";
+  tag: string;
   title: string;
-  offerings: string[];
-  deliveryFormat: string;
+  outcome: string;
+  deliverables: [string, string, string];
+  transparencyTag: string;
   ctaLabel: string;
   ctaTo: "/contact" | "/advisor" | "/tools";
-  complianceNote?: string;
-  isRegistered: boolean;
+  icon: LucideIcon;
 }
 
-export const NIC_ACTIVITIES: NicActivity[] = [
+export const CORE_SERVICES: CoreServiceCard[] = [
   {
-    sno: 1,
-    nicCode: "58202",
-    activityType: "Services",
-    officialDescription: "Publishing of operating business and other applications",
-    pillarNumber: 1,
-    pillarTitle: "Pillar 1 — Software Publishing & Application Products",
-    category: "Software & IT",
-    title: "Software Publishing & Application Products",
-    offerings: [
-      "Business operations & billing applications",
-      "Inventory & route tracking applications",
-      "SaaS platforms & packaged software tools",
-      "Web/desktop utility software, releases & licensing",
+    id: "software-saas",
+    index: "01",
+    category: "Build & Automate",
+    tag: "Software & SaaS",
+    title: "Software & SaaS Products",
+    outcome:
+      "Billing, inventory, route tracking, and web/desktop business tools built for fast everyday work.",
+    deliverables: [
+      "Operations & billing portals",
+      "Inventory & route tracking apps",
+      "Packaged SaaS & utility tools",
     ],
-    deliveryFormat: "Packaged web/SaaS releases & licensed deployments",
-    ctaLabel: "Discuss application scope",
+    transparencyTag: "Written scope · Full handover",
+    ctaLabel: "Start a Project",
     ctaTo: "/contact",
-    isRegistered: true,
+    icon: Code2,
   },
   {
-    sno: 2,
-    nicCode: "62099",
-    activityType: "Services",
-    officialDescription: "Other information technology and computer service activities n.e.c.",
-    pillarNumber: 2,
-    pillarTitle: "Pillar 2 — IT Services, Consultancy, Hosting & Maintenance",
-    category: "Software & IT",
-    title: "AI Workflow Automation & IT Integration",
-    offerings: [
-      "AI workflow automation & API integration",
-      "Software installation & configuration",
-      "Third-party tool integration & data migration scripting",
-      "IT troubleshooting & technical utilities",
+    id: "ai-automation",
+    index: "02",
+    category: "Build & Automate",
+    tag: "AI & Integration",
+    title: "AI Automation & IT Integration",
+    outcome:
+      "Workflow automation, Gemini/API integration, data scripts, and clear technical audits that cut manual effort.",
+    deliverables: [
+      "AI workflow & API integration",
+      "Data migration & ETL scripting",
+      "Stack & feasibility audits",
     ],
-    deliveryFormat: "Remote engineering sprints & documented handovers",
-    ctaLabel: "Try AI Solution Advisor",
+    transparencyTag: "Clear milestones · Zero lock-in",
+    ctaLabel: "Try AI Advisor",
     ctaTo: "/advisor",
-    isRegistered: true,
+    icon: Bot,
   },
   {
-    sno: 3,
-    nicCode: "62020",
-    activityType: "Services",
-    officialDescription: "Computer consultancy and computer facilities management activities",
-    pillarNumber: 2,
-    pillarTitle: "Pillar 2 — IT Services, Consultancy, Hosting & Maintenance",
-    category: "Software & IT",
-    title: "IT Architecture, Stack Consultancy & Audits",
-    offerings: [
-      "IT architecture & stack consultancy",
-      "Automation feasibility advisory",
-      "Cloud & deployment planning",
-      "Performance/SEO technical audits & remote IT facilities management",
-    ],
-    deliveryFormat: "Advisory retainers & written technical audit reports",
-    ctaLabel: "Book consultancy audit",
-    ctaTo: "/contact",
-    isRegistered: true,
-  },
-  {
-    sno: 4,
-    nicCode: "62013",
-    activityType: "Services",
-    officialDescription: "Providing software support and maintenance to the clients",
-    pillarNumber: 2,
-    pillarTitle: "Pillar 2 — IT Services, Consultancy, Hosting & Maintenance",
-    category: "Software & IT",
-    title: "Software Support, Updates & AMC",
-    offerings: [
-      "Annual Maintenance Contracts (AMC)",
-      "Bug fixing & defect resolution",
-      "Dependency & security patch updates",
-      "Uptime hygiene & ongoing web/app client support",
-    ],
-    deliveryFormat: "Monthly AMC retainers & SLA-tracked support",
-    ctaLabel: "Discuss an AMC retainer",
-    ctaTo: "/contact",
-    isRegistered: true,
-  },
-  {
-    sno: 5,
-    nicCode: "63119",
-    activityType: "Services",
-    officialDescription: "Other data processing, hosting and related activities n.e.c.",
-    pillarNumber: 2,
-    pillarTitle: "Pillar 2 — IT Services, Consultancy, Hosting & Maintenance",
-    category: "Software & IT",
-    title: "Managed Hosting & Data Processing Pipelines",
-    offerings: [
-      "Managed web & application hosting",
-      "Database/cloud hosting setup",
-      "Automated data processing, ETL scripts & scheduled reporting pipelines",
-      "Structured data handling & backup management",
-    ],
-    deliveryFormat: "Cloud-hosted infrastructure & automated pipelines",
-    ctaLabel: "Scope hosting & ETL",
-    ctaTo: "/contact",
-    isRegistered: true,
-  },
-  {
-    sno: 6,
-    nicCode: "72100",
-    activityType: "Services",
-    officialDescription:
-      "Research and experimental development on natural sciences and engineering",
-    pillarNumber: 3,
-    pillarTitle: "Pillar 3 — Scientific & Engineering R&D",
-    category: "R&D",
-    title: "Applied Engineering R&D & PoC Prototypes",
-    offerings: [
-      "Applied engineering R&D & technical research studies",
+    id: "rd-iot-prototypes",
+    index: "03",
+    category: "R&D & Support",
+    tag: "Applied R&D",
+    title: "Applied R&D & IoT Prototypes",
+    outcome:
+      "Working proof-of-concept builds, sensor/embedded demos, and feasibility tests so you validate ideas before scaling.",
+    deliverables: [
+      "Experimental IoT & sensor demos",
       "Proof-of-concept (PoC) prototypes",
-      "Experimental IoT/sensor & embedded R&D demos",
-      "Algorithm & simulation experiments",
+      "Simulation & feasibility studies",
     ],
-    deliveryFormat: "Experimental R&D sprints & PoC evaluation reports",
-    ctaLabel: "Explore IoT R&D & Tools",
+    transparencyTag: "Hardware-software PoC · Documented",
+    ctaLabel: "Explore R&D Tools",
     ctaTo: "/tools",
-    isRegistered: true,
+    icon: CircuitBoard,
   },
   {
-    sno: 7,
-    nicCode: "85499",
-    activityType: "Services",
-    officialDescription: "Other educational services n.e.c.",
-    pillarNumber: 4,
-    pillarTitle: "Pillar 4 — Education, Support & Placement",
-    category: "Education & Talent",
-    title: "Hands-On Technical Workshops & Cohorts",
-    offerings: [
-      "Python (with Matplotlib) & Java Full Stack",
-      "C++ & Data Structures & Algorithms (DSA)",
-      "Operating Systems & Verilog HDL",
-      "Practical engineering seminars, cohorts & bootcamps",
+    id: "cloud-hosting-amc",
+    index: "04",
+    category: "R&D & Support",
+    tag: "Cloud & Care",
+    title: "Cloud Hosting, Data & Maintenance",
+    outcome:
+      "Managed hosting, automated reporting pipelines, bug fixes, updates, and calm ongoing support retainers.",
+    deliverables: [
+      "Managed web & database hosting",
+      "Automated reporting & backup flows",
+      "Ongoing AMC patches & support",
     ],
-    deliveryFormat: "Live remote interactive labs & collaborative cohorts",
-    ctaLabel: "Explore workshop tracks",
-    ctaTo: "/tools",
-    isRegistered: true,
-  },
-  {
-    sno: 8,
-    nicCode: "85500",
-    activityType: "Services",
-    officialDescription: "Educational support services",
-    pillarNumber: 4,
-    pillarTitle: "Pillar 4 — Education, Support & Placement",
-    category: "Education & Talent",
-    title: "Curriculum Design, Mentoring & Event Systems",
-    offerings: [
-      "Technical curriculum & syllabus design",
-      "College lab & hackathon coordination",
-      "Mentoring programs & skill assessment frameworks",
-      "Automated e-certificate & academic event support systems",
-    ],
-    deliveryFormat: "Institutional partnerships & event support",
-    ctaLabel: "Partner with us",
+    transparencyTag: "Predictable retainers · SLA hygiene",
+    ctaLabel: "Book Support",
     ctaTo: "/contact",
-    isRegistered: true,
-  },
-  {
-    sno: 9,
-    nicCode: "78100",
-    activityType: "Services",
-    officialDescription: "Activities of employment placement agencies",
-    pillarNumber: 4,
-    pillarTitle: "Pillar 4 — Education, Support & Placement",
-    category: "Education & Talent",
-    title: "Technical Talent Sourcing & Placement Coordination",
-    offerings: [
-      "Technical talent sourcing & candidate screening",
-      "Candidate shortlisting & technical readiness review",
-      "Recruitment coordination for engineering roles",
-      "Internship & campus placement drive coordination",
-    ],
-    deliveryFormat: "Coordinated hiring & internship drives",
-    ctaLabel: "Coordinate hiring or internships",
-    ctaTo: "/contact",
-    isRegistered: true,
-  },
-  {
-    sno: 10,
-    nicCode: "47912",
-    activityType: "Trading",
-    officialDescription: "Retail sale via e-commerce",
-    pillarNumber: 5,
-    pillarTitle: "Pillar 5 — E-Commerce Retail & Trading",
-    category: "E-Commerce",
-    title: "E-Commerce Storefront & Catalog Trading",
-    offerings: [
-      "Online store & D2C storefront retail",
-      "Digital & physical product catalog trading via internet retail",
-      "Approved brand, educational & tech goods supply",
-      "Enquiry-backed catalog fulfillment",
-    ],
-    deliveryFormat: "Online retail channel & direct order enquiries",
-    ctaLabel: "Enquire about catalog",
-    ctaTo: "/contact",
-    complianceNote: "Invoicing and taxation apply as per applicable law.",
-    isRegistered: true,
+    icon: CloudCog,
   },
 ];
 
-export const REGISTERED_NIC_ACTIVITIES: NicActivity[] = NIC_ACTIVITIES.filter(
-  (activity) => activity.isRegistered,
-);
+export interface ExtendedServiceCard {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaTo: "/contact";
+  icon: LucideIcon;
+}
 
-/**
- * FUTURE NOTE: Add NIC 62011 on udyamregistration.gov.in first when taking on more
- * pure custom client software development projects, then move/toggle this entry into
- * the active list to publish it on /services.
- */
-export const FUTURE_NIC_ACTIVITIES: NicActivity[] = [
+export const EXTENDED_SERVICES: ExtendedServiceCard[] = [
   {
-    sno: 11,
-    nicCode: "62011",
-    activityType: "Services",
-    officialDescription: "Writing, modifying, testing of computer programs",
-    pillarNumber: 1,
-    pillarTitle: "Pillar 1 — Software Publishing & Application Products",
-    category: "Software & IT",
-    title: "Custom Client Software & Bespoke Web/App Engineering",
-    offerings: [
-      "Bespoke client software development",
-      "Custom web and mobile application engineering",
-      "End-to-end software testing and QA",
-    ],
-    deliveryFormat: "Fixed-scope client software builds",
-    ctaLabel: "Request custom build",
+    id: "talent-hiring",
+    tag: "Talent & Hiring",
+    title: "Technical Talent & Hiring Coordination",
+    description:
+      "Screening, shortlisting, and campus/internship hiring coordination — honest evaluation with zero fake placement guarantees.",
+    ctaLabel: "Enquire",
     ctaTo: "/contact",
-    isRegistered: false,
+    icon: Network,
+  },
+  {
+    id: "curated-catalog",
+    tag: "Curated Catalog",
+    title: "Online Store & Curated Catalog",
+    description:
+      "Direct online sales of approved brand, educational, and technical essentials with transparent specifications.",
+    ctaLabel: "Enquire",
+    ctaTo: "/contact",
+    icon: Building2,
   },
 ];
 
-export const NIC_ACTIVITY_CATEGORIES: readonly ("All" | NicActivityCategory)[] = [
-  "All",
-  "Software & IT",
-  "R&D",
-  "Education & Talent",
-  "E-Commerce",
+export interface CourseTrackCard {
+  id: string;
+  title: string;
+  level: "Beginner" | "Intermediate" | "College Workshop";
+  summary: string;
+  audience: string;
+  formatOptions: string;
+  miniProjectOutcome: string;
+  topics: string[];
+  enquirySubject: string;
+}
+
+export const COURSE_TRACKS: CourseTrackCard[] = [
+  {
+    id: "python-matplotlib",
+    title: "Python (with Matplotlib)",
+    level: "Beginner",
+    summary: "Automation scripts, clean data parsing, and visual charts from scratch.",
+    audience: "First-year students, non-CS learners & aspiring analysts",
+    formatOptions: "1-day intensive · 3-day bootcamp · Online or on-campus",
+    miniProjectOutcome:
+      "Build a CSV/log parser that cleans raw records and outputs publication-ready Matplotlib charts.",
+    topics: [
+      "Core Python syntax, functions & file handling",
+      "Parsing CSV/JSON operational datasets cleanly",
+      "Plotting line, bar & multi-panel Matplotlib figures",
+      "Debugging & structuring reusable automation scripts",
+    ],
+    enquirySubject: "Workshop Enquiry: Python (with Matplotlib)",
+  },
+  {
+    id: "java-full-stack",
+    title: "Java Full Stack",
+    level: "Intermediate",
+    summary: "Core Java OOP, REST APIs, SQL databases, and connected modern UIs.",
+    audience: "Engineering students & early-career developers",
+    formatOptions: "2–5 day hands-on cohort · Online or on-campus",
+    miniProjectOutcome:
+      "Ship a multi-screen CRUD web app backed by a structured Java REST API and SQL database.",
+    topics: [
+      "Object-oriented design & clean Java collections",
+      "REST API routing, validation & error handling",
+      "Relational SQL schema design & queries",
+      "Connecting frontend forms & state to backend endpoints",
+    ],
+    enquirySubject: "Workshop Enquiry: Java Full Stack",
+  },
+  {
+    id: "cpp-systems",
+    title: "C++ Systems",
+    level: "Beginner",
+    summary: "Modern C++, STL patterns, memory clarity, and structured state machines.",
+    audience: "CS/ECE undergraduates & embedded systems learners",
+    formatOptions: "2-day workshop · Online or on-campus",
+    miniProjectOutcome:
+      "Implement a deterministic CLI/embedded state-machine controller using modern C++ and STL.",
+    topics: [
+      "References, RAII & deterministic memory safety",
+      "STL containers, iterators & clean algorithms",
+      "Modular headers & structured state machines",
+      "Compiling, profiling & diagnosing runtime bugs",
+    ],
+    enquirySubject: "Workshop Enquiry: C++ Systems",
+  },
+  {
+    id: "dsa-problem-solving",
+    title: "Data Structures & Algorithms",
+    level: "Intermediate",
+    summary: "Problem-solving intuition, complexity analysis, and interview readiness.",
+    audience: "Placement-prep cohorts & competitive coding learners",
+    formatOptions: "3-day sprint or multi-week cohort · Online or on-campus",
+    miniProjectOutcome:
+      "Solve timed pattern challenges with verified Big-O time/space trade-off walkthroughs.",
+    topics: [
+      "Arrays, sliding windows, stacks & hash maps",
+      "Trees, graphs, BFS/DFS & shortest-path intuition",
+      "Recursion, backtracking & dynamic programming patterns",
+      "Live dry-runs & complexity trade-off analysis",
+    ],
+    enquirySubject: "Workshop Enquiry: Data Structures & Algorithms",
+  },
+  {
+    id: "operating-systems",
+    title: "Operating Systems",
+    level: "Intermediate",
+    summary: "Processes, threads, scheduling, synchronization, and memory internals.",
+    audience: "Pre-final/final year CS & systems engineering students",
+    formatOptions: "2-day technical deep-dive · Online or on-campus",
+    miniProjectOutcome:
+      "Simulate CPU scheduling and deadlock-free producer/consumer threads with clear trace logs.",
+    topics: [
+      "Processes vs. threads & context-switch mechanics",
+      "CPU scheduling policies & latency vs. throughput",
+      "Mutexes, semaphores & deadlock prevention",
+      "Virtual memory, paging & Linux process inspection",
+    ],
+    enquirySubject: "Workshop Enquiry: Operating Systems",
+  },
+  {
+    id: "verilog-hdl",
+    title: "Verilog HDL",
+    level: "College Workshop",
+    summary: "RTL design, simulation testbenches, FSMs, and digital hardware fundamentals.",
+    audience: "ECE / EEE / VLSI college departments & lab cohorts",
+    formatOptions: "1–3 day campus lab workshop · On-campus or hybrid",
+    miniProjectOutcome:
+      "Design, simulate, and verify a finite-state-machine digital controller with waveform testbenches.",
+    topics: [
+      "Combinational & sequential RTL modeling in Verilog",
+      "Clocking, reset discipline & blocking vs. non-blocking",
+      "Finite State Machines (Mealy & Moore) from spec",
+      "Writing self-checking testbenches & waveform debugging",
+    ],
+    enquirySubject: "Workshop Enquiry: Verilog HDL",
+  },
+];
+
+export interface TeachingPillar {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+export const TEACHING_PILLARS: TeachingPillar[] = [
+  {
+    title: "Hands-On First",
+    description: "Live coding & lab exercises, zero passive slide reading.",
+    icon: Code2,
+  },
+  {
+    title: "Real Mini-Project",
+    description: "Every learner builds, debugs, and demos a working project.",
+    icon: Wrench,
+  },
+  {
+    title: "Honest Mentorship",
+    description: "Clear Q&A, practical feedback, and transparent outcomes.",
+    icon: ShieldCheck,
+  },
+];
+
+export interface DeliveryStep {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export const DELIVERY_STEPS: DeliveryStep[] = [
+  {
+    step: "01",
+    title: "Written Scope",
+    detail: "Exact deliverables, stack, and milestones agreed upfront.",
+  },
+  {
+    step: "02",
+    title: "Live Progress",
+    detail: "Working sprint demos you can test directly, not vague updates.",
+  },
+  {
+    step: "03",
+    title: "Full Ownership",
+    detail: "Clean code, documentation, and transparent handover.",
+  },
+  {
+    step: "04",
+    title: "Clear Support",
+    detail: "Flexible ongoing maintenance when you actually need it.",
+  },
 ];
 
 export interface ServicePillar {
@@ -390,7 +405,6 @@ export interface ServicePillar {
   icon: LucideIcon;
   summary: string;
   deliverables: string[];
-  registrationCodes: string[];
   imageKey: "automation" | "ai" | "iot" | "cloud" | "education";
 }
 
@@ -400,14 +414,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Software Publishing & Application Products",
     icon: Code2,
     summary:
-      "Published business operations and billing applications, SaaS platforms, inventory/route tracking tools, and e-commerce retail channels.",
+      "Published business operations and billing applications, SaaS platforms, inventory/route tracking tools, and curated e-commerce channels.",
     deliverables: [
-      "Business operations & billing applications (NIC 58202)",
-      "SaaS platforms & packaged utility tools (NIC 58202)",
-      "Application releases & software licensing (NIC 58202)",
-      "Online storefront & catalog trading (NIC 47912)",
+      "Business operations & billing applications",
+      "SaaS platforms & packaged utility tools",
+      "Application releases & software licensing",
+      "Online storefront & curated catalog trading",
     ],
-    registrationCodes: ["58202", "47912"],
     imageKey: "automation",
   },
   {
@@ -415,14 +428,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "AI Workflow Automation & IT Integration",
     icon: Bot,
     summary:
-      "AI workflow automation, API and third-party tool integration, data migration scripting, and IT troubleshooting aligned with NIC 62099.",
+      "AI workflow automation, API and third-party tool integration, data migration scripting, and IT troubleshooting.",
     deliverables: [
-      "AI workflow automation & structured intake (NIC 62099)",
-      "Third-party tool & REST API integration (NIC 62099)",
-      "Data migration scripting & technical utilities (NIC 62099)",
-      "Automation feasibility advisory (NIC 62020)",
+      "AI workflow automation & structured intake",
+      "Third-party tool & REST API integration",
+      "Data migration scripting & technical utilities",
+      "Automation feasibility advisory",
     ],
-    registrationCodes: ["62099", "62020"],
     imageKey: "ai",
   },
   {
@@ -432,12 +444,11 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "Experimental engineering R&D, proof-of-concept (PoC) prototypes, experimental IoT/sensor demos, and algorithm simulation studies.",
     deliverables: [
-      "Experimental IoT & embedded R&D demos (NIC 72100)",
-      "Proof-of-concept (PoC) prototypes (NIC 72100)",
-      "Algorithm & simulation experiments (NIC 72100)",
-      "Technical feasibility & research studies (NIC 72100)",
+      "Experimental IoT & embedded R&D demos",
+      "Proof-of-concept (PoC) prototypes",
+      "Algorithm & simulation experiments",
+      "Technical feasibility & research studies",
     ],
-    registrationCodes: ["72100"],
     imageKey: "iot",
   },
   {
@@ -447,12 +458,11 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "IT architecture consultancy, performance/SEO technical audits, managed cloud hosting, ETL data pipelines, and ongoing software AMC.",
     deliverables: [
-      "IT architecture & stack consultancy (NIC 62020)",
-      "Managed web, app & database hosting (NIC 63119)",
-      "Automated ETL & reporting pipelines (NIC 63119)",
-      "Software support, patches & AMC (NIC 62013)",
+      "IT architecture & stack consultancy",
+      "Managed web, app & database hosting",
+      "Automated ETL & reporting pipelines",
+      "Software support, patches & AMC",
     ],
-    registrationCodes: ["62020", "62013", "63119"],
     imageKey: "cloud",
   },
   {
@@ -462,12 +472,11 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "Hands-on workshops (Python, Java Full Stack, C++, DSA, OS, Verilog), curriculum and hackathon support, and technical placement coordination.",
     deliverables: [
-      "Hands-on workshops & cohorts (NIC 85499)",
-      "Curriculum design & hackathon coordination (NIC 85500)",
-      "Automated e-certificate & event systems (NIC 85500)",
-      "Internship & placement coordination (NIC 78100)",
+      "Hands-on workshops & cohorts",
+      "Curriculum design & hackathon coordination",
+      "Automated e-certificate & event systems",
+      "Internship & placement coordination",
     ],
-    registrationCodes: ["85499", "85500", "78100"],
     imageKey: "education",
   },
 ];
@@ -594,8 +603,8 @@ export const DELIVERY_STANDARDS = {
       detail: "Virtual engineering operations delivering for businesses and teams worldwide.",
     },
     {
-      label: "Udyam Registered",
-      detail: "Registered MSME under UDYAM-TN-18-0100597.",
+      label: "Clear Milestones",
+      detail: "Written scope, sprint demos, and transparent milestone sign-off.",
     },
   ],
 } as const;
@@ -718,24 +727,22 @@ export interface ProductCategory {
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     name: "Published Software & SaaS Tools",
-    description: "Packaged business operations, billing, and workflow applications (NIC 58202).",
+    description: "Packaged business operations, billing, and workflow applications.",
     icon: MonitorCog,
   },
   {
     name: "IoT R&D Prototype Kits",
-    description: "Experimental sensor nodes and telemetry proof-of-concept prototypes (NIC 72100).",
+    description: "Experimental sensor nodes and telemetry proof-of-concept prototypes.",
     icon: Network,
   },
   {
     name: "Telemetry & Operations Dashboards",
-    description:
-      "Web-based monitoring portals and automated reporting pipelines (NIC 58202 / 63119).",
+    description: "Web-based monitoring portals and automated reporting pipelines.",
     icon: Cpu,
   },
   {
     name: "Training & Workshop Kits",
-    description:
-      "Educational lab kits and approved technical products supplied via e-commerce (NIC 85499 / 47912).",
+    description: "Educational lab kits and approved technical products supplied via e-commerce.",
     icon: GraduationCap,
   },
 ];

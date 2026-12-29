@@ -10,7 +10,6 @@ export const BRAND = {
   legalName: "A Square Innovations",
   alternateNames: ["A² Innovations", "asquareinnovations", "A Square Innovations"],
   tagline: "Forge the Mind. Rule the Machine.",
-  udyam: "UDYAM-TN-18-0100597",
   founder: {
     name: "Vishwa M",
     role: "Founder & Director",
@@ -21,7 +20,7 @@ export const BRAND = {
     state: "Tamil Nadu",
     country: "India",
     countryCode: "IN",
-    display: "Global remote delivery · Registered MSME (India)",
+    display: "Global remote delivery · Virtual engineering studio",
     operatingModel: "Remote-first engineering & collaborative delivery worldwide",
   },
   serviceRegions: [
