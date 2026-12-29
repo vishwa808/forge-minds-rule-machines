@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  checkAdvisorRateLimit,
   DEFAULT_GEMINI_MODEL,
   parseGeminiAdvisorResponse,
   requestAdvisorRecommendations,
+  resetAdvisorRateLimiter,
 } from "@/lib/advisor.functions";
 import { SERVICES } from "@/lib/content";
 
@@ -74,5 +76,17 @@ describe("advisor Gemini integration", () => {
       ok: false,
       error: "The advisor is busy right now. Please try again in a minute.",
     });
+  });
+
+  it("enforces best-effort 10 requests per 10 minutes sliding window per IP", () => {
+    resetAdvisorRateLimiter();
+    const base = 1_700_000_000_000;
+    for (let i = 0; i < 10; i += 1) {
+      expect(checkAdvisorRateLimit("203.0.113.10", base + i * 1000)).toBe(true);
+    }
+    expect(checkAdvisorRateLimit("203.0.113.10", base + 20_000)).toBe(false);
+    expect(checkAdvisorRateLimit("203.0.113.11", base + 20_000)).toBe(true);
+    expect(checkAdvisorRateLimit("203.0.113.10", base + 10 * 60 * 1000 + 1000)).toBe(true);
+    resetAdvisorRateLimiter();
   });
 });

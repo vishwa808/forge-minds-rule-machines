@@ -152,9 +152,66 @@ export async function requestAdvisorRecommendations(
   }
 }
 
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 10;
+const RATE_MAX_ENTRIES = 500;
+const rateBuckets = new Map<string, number[]>();
+
+export function resetAdvisorRateLimiter() {
+  rateBuckets.clear();
+}
+
+export function checkAdvisorRateLimit(clientKey: string, now = Date.now()): boolean {
+  const cutoff = now - RATE_WINDOW_MS;
+
+  if (rateBuckets.size >= RATE_MAX_ENTRIES) {
+    for (const [key, timestamps] of rateBuckets) {
+      const fresh = timestamps.filter((t) => t > cutoff);
+      if (fresh.length === 0) rateBuckets.delete(key);
+      else rateBuckets.set(key, fresh);
+    }
+    while (rateBuckets.size >= RATE_MAX_ENTRIES) {
+      const oldest = rateBuckets.keys().next().value;
+      if (oldest === undefined) break;
+      rateBuckets.delete(oldest);
+    }
+  }
+
+  const existing = (rateBuckets.get(clientKey) ?? []).filter((t) => t > cutoff);
+  if (existing.length >= RATE_MAX_REQUESTS) {
+    rateBuckets.set(clientKey, existing);
+    return false;
+  }
+
+  existing.push(now);
+  rateBuckets.set(clientKey, existing);
+  return true;
+}
+
+async function resolveClientIpKey(): Promise<string> {
+  try {
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    const xff = getRequestHeader("x-forwarded-for");
+    const firstHop = xff?.split(",")[0]?.trim();
+    if (firstHop) return firstHop;
+    const realIp = getRequestHeader("x-real-ip")?.trim();
+    if (realIp) return realIp;
+  } catch {
+    /* outside request context */
+  }
+  return "unknown";
+}
+
 export const recommendServices = createServerFn({ method: "POST" })
   .inputValidator((data) => advisorInputSchema.parse(data))
   .handler(async ({ data }): Promise<AdvisorResponse> => {
     if (data.website) return { ok: false, error: "Unable to process this request." };
+    const ipKey = await resolveClientIpKey();
+    if (!checkAdvisorRateLimit(ipKey)) {
+      return {
+        ok: false,
+        error: "Too many advisor requests from your connection. Please try again in a few minutes.",
+      };
+    }
     return requestAdvisorRecommendations(data.need);
   });
