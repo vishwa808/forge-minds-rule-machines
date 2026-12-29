@@ -116,7 +116,7 @@ function getIntroSources(theme: ThemeMode, orientation: IntroOrientation) {
   if (orientation === "portrait") {
     return theme === "dark"
       ? [{ src: "/videos/intro-dark-mobile.mp4", type: "video/mp4" }]
-      : [{ src: "/videos/intro-light-mobile.mp4", type: "video/mp4" }];
+      : [{ src: "/videos/intro-light-mobile.mp4?v=2", type: "video/mp4" }];
   }
   return theme === "dark"
     ? [

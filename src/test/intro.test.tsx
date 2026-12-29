@@ -178,7 +178,7 @@ describe("Intro", () => {
 
     const lightMobile = render(<Intro />);
     expect(getSourceList(lightMobile.container)).toEqual([
-      { src: "/videos/intro-light-mobile.mp4", type: "video/mp4" },
+      { src: "/videos/intro-light-mobile.mp4?v=2", type: "video/mp4" },
     ]);
     expect(
       lightMobile.container
