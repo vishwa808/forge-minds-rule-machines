@@ -830,3 +830,119 @@
   }
 }
 
+/* ---------- Dual-Theme Responsive Studio Hero Banners ---------- */
+
+.hero-banner-layer {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+.hero-banner-light {
+  opacity: 1;
+}
+
+.hero-banner-dark {
+  opacity: 0;
+}
+
+.dark .hero-banner-light,
+[data-theme="dark"] .hero-banner-light {
+  opacity: 0;
+}
+
+.dark .hero-banner-dark,
+[data-theme="dark"] .hero-banner-dark {
+  opacity: 1;
+}
+
+/* Mobile (< 768px): vertical top-to-bottom scrim keeping lower robotic arm sharp */
+.hero-banner-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 251, 249, 0.92) 0%,
+    rgba(250, 251, 249, 0.72) 38%,
+    rgba(250, 251, 249, 0.18) 58%,
+    rgba(250, 251, 249, 0.04) 78%,
+    rgba(250, 251, 249, 0.32) 100%
+  );
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+.dark .hero-banner-scrim,
+[data-theme="dark"] .hero-banner-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 11, 9, 0.9) 0%,
+    rgba(6, 11, 9, 0.64) 38%,
+    rgba(6, 11, 9, 0.18) 58%,
+    rgba(6, 11, 9, 0.06) 78%,
+    rgba(6, 11, 9, 0.4) 100%
+  );
+}
+
+/* Desktop (>= 768px): left-to-right matte wall feather + gentle top/bottom seam fades */
+@media (min-width: 768px) {
+  .hero-banner-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(250, 251, 249, 0.35) 0%,
+        transparent 14%,
+        transparent 80%,
+        rgba(250, 251, 249, 0.42) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(250, 251, 249, 0.88) 0%,
+        rgba(250, 251, 249, 0.58) 34%,
+        rgba(250, 251, 249, 0.18) 52%,
+        rgba(250, 251, 249, 0) 66%
+      );
+  }
+
+  .dark .hero-banner-scrim,
+  [data-theme="dark"] .hero-banner-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 11, 9, 0.4) 0%,
+        transparent 14%,
+        transparent 80%,
+        rgba(6, 11, 9, 0.48) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(6, 11, 9, 0.88) 0%,
+        rgba(6, 11, 9, 0.56) 34%,
+        rgba(6, 11, 9, 0.16) 52%,
+        rgba(6, 11, 9, 0) 66%
+      );
+  }
+}
+
+/* Masked grid + HeroFieldCanvas overlay so particles fade before the robotic arm */
+.hero-canvas-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 68%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 68%);
+}
+
+@media (min-width: 768px) {
+  .hero-canvas-mask {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 72%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 72%);
+  }
+}
+
+[data-perf="lite"] .hero-banner-layer,
+[data-perf="lite"] .hero-banner-scrim {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-layer,
+  .hero-banner-scrim {
+    transition-duration: 0ms !important;
+  }
+}
+
+

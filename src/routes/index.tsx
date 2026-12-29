@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
@@ -6,6 +7,8 @@ import embeddedImage from "@/assets/embedded-iot.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
 import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { Reveal } from "@/components/site/Reveal";
+import { getGpuMotionConfig, getGpuTier } from "@/lib/device-tier";
+import { getEffectiveTheme } from "@/lib/theme";
 import { useCipherReveal } from "@/lib/use-motion";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
@@ -114,32 +117,147 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const eyebrowText = useCipherReveal("AI · AUTOMATION · IOT · R&D", 440);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const parallaxRef = useRef<HTMLDivElement | null>(null);
+  const [activeTheme, setActiveTheme] = useState<"light" | "dark">("light");
+
+  // Sync active theme for fetchPriority and warm only orientation-matched opposite banner when idle.
+  useEffect(() => {
+    const theme = getEffectiveTheme();
+    setActiveTheme(theme);
+
+    const tier = getGpuTier();
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+      true;
+    if (tier === "lite" || saveData) return;
+
+    const warmOpposite = () => {
+      const opp = theme === "dark" ? "light" : "dark";
+      const isMobile = window.matchMedia?.("(max-width: 767px)").matches === true;
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = isMobile ? `/images/hero-${opp}-mobile.webp` : `/images/hero-${opp}.webp`;
+    };
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(warmOpposite);
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(warmOpposite, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Subtle ±5px damped pointer parallax on ultra fine-pointer desktop only.
+  useEffect(() => {
+    const hero = heroRef.current;
+    const layer = parallaxRef.current;
+    if (!hero || !layer || typeof window === "undefined") return;
+
+    const fine = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches === true;
+    if (!fine) return;
+
+    let settleTimer = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch" || !getGpuMotionConfig(getGpuTier()).enableMagnetic) return;
+      const rect = hero.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / (rect.width || 1) - 0.5;
+      const ny = (e.clientY - rect.top) / (rect.height || 1) - 0.5;
+      layer.style.willChange = "transform";
+      layer.style.transform = `translate3d(${(-nx * 10).toFixed(2)}px, ${(-ny * 8).toFixed(2)}px, 0) scale(1.02)`;
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        layer.style.willChange = "auto";
+      }, 280);
+    };
+
+    const onLeave = () => {
+      layer.style.transform = "";
+      layer.style.willChange = "auto";
+    };
+
+    hero.addEventListener("pointermove", onMove, { passive: true });
+    hero.addEventListener("pointerleave", onLeave, { passive: true });
+    return () => {
+      window.clearTimeout(settleTimer);
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
 
   return (
     <main id="main">
       {/* ---------------- Hero ---------------- */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-background">
+      <section
+        ref={heroRef}
+        className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-background transition-colors duration-300"
+      >
+        {/* Layer 0: Dual-theme responsive studio banners */}
+        <div
+          ref={parallaxRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 select-none transition-transform duration-300 ease-[var(--ease-out-expo)]"
+        >
+          <picture className="hero-banner-layer hero-banner-light pointer-events-none absolute inset-0 block h-full w-full">
+            <source media="(max-width: 767px)" srcSet="/images/hero-light-mobile.webp" />
+            <img
+              src="/images/hero-light.webp"
+              srcSet="/images/hero-light-960.webp 960w, /images/hero-light.webp 1600w"
+              sizes="100vw"
+              width={1600}
+              height={900}
+              alt=""
+              decoding="async"
+              fetchPriority={activeTheme === "light" ? "high" : "low"}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom md:object-[78%_center]"
+            />
+          </picture>
+          <picture className="hero-banner-layer hero-banner-dark pointer-events-none absolute inset-0 block h-full w-full">
+            <source media="(max-width: 767px)" srcSet="/images/hero-dark-mobile.webp" />
+            <img
+              src="/images/hero-dark.webp"
+              srcSet="/images/hero-dark-960.webp 960w, /images/hero-dark.webp 1600w"
+              sizes="100vw"
+              width={1600}
+              height={900}
+              alt=""
+              decoding="async"
+              fetchPriority={activeTheme === "dark" ? "high" : "low"}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom md:object-[78%_center]"
+            />
+          </picture>
+        </div>
+
+        {/* Layer 1: Calibrated theme & breakpoint content-blend scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{ background: "var(--hero-scrim)" }}
+          className="hero-banner-scrim pointer-events-none absolute inset-0 z-[1]"
         />
-        {/* Crisp daylight architectural hairline grid + adaptive 2D force-field lattice */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="bg-grid absolute inset-0 opacity-60" />
+
+        {/* Layer 2: Masked blueprint grid + adaptive 2D force-field lattice */}
+        <div
+          aria-hidden="true"
+          className="hero-canvas-mask pointer-events-none absolute inset-0 z-[2] overflow-hidden"
+        >
+          <div className="bg-grid absolute inset-0 opacity-45" />
           <div className="container-site relative h-full">
             <span className="absolute inset-y-0 left-5 w-px bg-foreground/[0.045] sm:left-8" />
             <span className="absolute inset-y-0 left-1/2 hidden w-px bg-foreground/[0.035] lg:block" />
             <span className="absolute inset-y-0 right-5 w-px bg-foreground/[0.045] sm:right-8" />
           </div>
+          <HeroFieldCanvas />
         </div>
-        <HeroFieldCanvas />
 
-        <div className="container-site relative my-auto py-8 sm:py-12">
+        {/* Layer 3: Seamless Hero content */}
+        <div className="container-site relative z-10 my-auto py-8 sm:py-12">
           <Reveal immediate className="max-w-3xl">
             <p
               aria-label="AI · AUTOMATION · IOT · R&D"
-              className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase tabular-nums"
+              className="font-display inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase transition-colors duration-300 tabular-nums"
             >
               <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               <span aria-hidden="true">{eyebrowText}</span>
@@ -147,7 +265,7 @@ function HomePage() {
             <h1 className="font-display mt-5 text-[clamp(2.85rem,5.4vw,5.15rem)] leading-[0.98] font-bold tracking-[-0.04em] text-balance">
               <span className="hero-mask-line">
                 <span
-                  className="hero-mask-inner text-foreground"
+                  className="hero-mask-inner text-foreground transition-colors duration-300"
                   style={{ "--mask-delay": "60ms" } as React.CSSProperties}
                 >
                   Forge the Mind.
@@ -162,9 +280,9 @@ function HomePage() {
                 </span>
               </span>
             </h1>
-            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[var(--body)] sm:text-lg">
-              Intelligent software, industrial IoT, and applied R&amp;D engineered for ambitious
-              businesses and teams worldwide.
+            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[var(--body)] transition-colors duration-300 sm:text-lg">
+              Intelligent software, IoT &amp; embedded R&amp;D, and applied engineering built for
+              ambitious businesses and teams worldwide.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
@@ -204,7 +322,7 @@ function HomePage() {
         </div>
 
         {/* Bottom Fold Anchor Strip */}
-        <div className="relative border-t border-border/80 bg-card/70">
+        <div className="relative z-10 border-t border-border/80 bg-[#FAFBF9]/80 transition-colors duration-300 dark:bg-[#060B09]/80">
           <div className="container-site flex items-center justify-between gap-6 py-3.5 sm:py-4">
             <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
               <div>
