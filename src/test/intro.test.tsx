@@ -222,29 +222,29 @@ describe("Intro", () => {
     expect(secondMount.querySelector("video")).toBeNull();
   });
 
-  it("defaults fresh visits to light even on dark OS while preserving saved dark preference", () => {
+  it("follows OS dark preference on fresh visits while preserving saved light preference", () => {
     mockMatchMedia({ prefersDark: true, portrait: false });
     // Simulate <head> THEME_INIT_SCRIPT running before React hydration
     new Function(THEME_INIT_SCRIPT)();
-    expect(getEffectiveTheme()).toBe("light");
+    expect(getEffectiveTheme()).toBe("dark");
 
-    const light = render(<Intro />);
-    expect(getSourceList(light.container)).toEqual([
-      { src: "/videos/intro-light.webm", type: "video/webm" },
-      { src: "/videos/intro-light.mp4", type: "video/mp4" },
+    const dark = render(<Intro />);
+    expect(getSourceList(dark.container)).toEqual([
+      { src: "/videos/intro-dark.webm", type: "video/webm" },
+      { src: "/videos/intro-dark.mp4", type: "video/mp4" },
     ]);
     cleanup();
 
     sessionStorage.clear();
     delete document.documentElement.dataset["theme"];
     document.documentElement.classList.remove("dark");
-    localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    localStorage.setItem(THEME_STORAGE_KEY, "light");
     new Function(THEME_INIT_SCRIPT)();
-    expect(getEffectiveTheme()).toBe("dark");
-    const dark = render(<Intro />);
-    expect(getSourceList(dark.container)).toEqual([
-      { src: "/videos/intro-dark.webm", type: "video/webm" },
-      { src: "/videos/intro-dark.mp4", type: "video/mp4" },
+    expect(getEffectiveTheme()).toBe("light");
+    const light = render(<Intro />);
+    expect(getSourceList(light.container)).toEqual([
+      { src: "/videos/intro-light.webm", type: "video/webm" },
+      { src: "/videos/intro-light.mp4", type: "video/mp4" },
     ]);
   });
 });

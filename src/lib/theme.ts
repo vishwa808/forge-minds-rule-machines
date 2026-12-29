@@ -6,7 +6,7 @@ export const THEME_STORAGE_KEY = "a2-theme";
  * Inline script run in <head> before hydration to prevent light/dark flash.
  * Reads saved localStorage preference first, then falls back to OS prefers-color-scheme.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="light";}var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;d.classList.toggle("dark",t==="dark");}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){var t=null;try{t=localStorage.getItem("${THEME_STORAGE_KEY}");}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}try{var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;d.classList.toggle("dark",t==="dark");}catch(e){}})();`;
 
 export function getSavedTheme(): ThemeMode | null {
   if (typeof window === "undefined") return null;
@@ -18,6 +18,13 @@ export function getSavedTheme(): ThemeMode | null {
   }
 }
 
+export function getSystemTheme(): ThemeMode {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  return "light";
+}
+
 export function getEffectiveTheme(): ThemeMode {
   if (typeof document !== "undefined") {
     const attr = document.documentElement.dataset["theme"];
@@ -25,7 +32,7 @@ export function getEffectiveTheme(): ThemeMode {
   }
   const saved = getSavedTheme();
   if (saved) return saved;
-  return "light";
+  return getSystemTheme();
 }
 
 export function applyTheme(theme: ThemeMode, persist = true): void {
@@ -45,7 +52,7 @@ export function applyTheme(theme: ThemeMode, persist = true): void {
 }
 
 export function subscribeSystemTheme(onChange: (theme: ThemeMode) => void): () => void {
-  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const handler = (e: MediaQueryListEvent) => {
     if (getSavedTheme() !== null) return;
@@ -53,6 +60,13 @@ export function subscribeSystemTheme(onChange: (theme: ThemeMode) => void): () =
     applyTheme(next, false);
     onChange(next);
   };
-  media.addEventListener("change", handler);
-  return () => media.removeEventListener("change", handler);
+  if (typeof media.addEventListener === "function") {
+    media.addEventListener("change", handler);
+    return () => media.removeEventListener("change", handler);
+  }
+  if (typeof media.addListener === "function") {
+    media.addListener(handler);
+    return () => media.removeListener(handler);
+  }
+  return () => {};
 }
