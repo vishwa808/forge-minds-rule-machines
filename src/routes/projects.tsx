@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/components/site/site-links";
 import { CASE_STUDIES, type CaseStudy } from "@/lib/content";
 
 const PAGE_URL = absoluteUrl("/projects");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 type CategoryFilter = "All" | CaseStudy["category"];
 const CATEGORIES: CategoryFilter[] = [

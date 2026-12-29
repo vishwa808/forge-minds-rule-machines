@@ -12,7 +12,7 @@ import { SERVICES } from "@/lib/content";
 import { recommendServices, type AdvisorResult } from "@/lib/advisor.functions";
 
 const PAGE_URL = absoluteUrl("/advisor");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 const EXAMPLE_PROMPTS = [
   {

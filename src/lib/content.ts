@@ -481,38 +481,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   },
 ];
 
-export interface TechStackGroup {
-  category: string;
-  items: string[];
-}
-
-export const TECH_STACK_GROUPS: TechStackGroup[] = [
-  {
-    category: "Frontend & Web",
-    items: ["React", "TypeScript", "Vite", "TanStack Start", "Tailwind CSS"],
-  },
-  {
-    category: "Backend & Databases",
-    items: ["Node.js", "Python", "Java", "PostgreSQL / Supabase", "REST APIs"],
-  },
-  {
-    category: "Mobile Apps",
-    items: ["React Native", "Responsive PWAs", "Cross-Platform UI"],
-  },
-  {
-    category: "Cloud & Deployment",
-    items: ["Cloudflare", "Vercel", "Git & CI/CD", "Managed Web Hosting"],
-  },
-  {
-    category: "AI & Automation",
-    items: ["LLM Integrations", "Structured JSON Workflows", "Process Scripting"],
-  },
-  {
-    category: "Embedded & IoT R&D",
-    items: ["C / C++", "Microcontrollers & Sensors", "Telemetry Dashboards", "R&D Prototypes"],
-  },
-];
-
 export interface EngagementModel {
   title: string;
   icon: LucideIcon;
@@ -560,54 +528,6 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     ctaLabel: "Partner with us",
   },
 ];
-
-export const DELIVERY_STANDARDS = {
-  steps: [
-    {
-      step: "01",
-      title: "Discover",
-      detail: "Align on goals, constraints, and operational context.",
-    },
-    {
-      step: "02",
-      title: "Scope & Quote",
-      detail: "Written architecture, milestones, and transparent estimate.",
-    },
-    {
-      step: "03",
-      title: "Sprint Build",
-      detail: "Iterative engineering with regular working demos.",
-    },
-    {
-      step: "04",
-      title: "QA & Launch",
-      detail: "Cross-device testing, deployment, and documentation.",
-    },
-    {
-      step: "05",
-      title: "Support Window",
-      detail: "Agreed post-launch handover and maintenance support.",
-    },
-  ],
-  trustMarkers: [
-    {
-      label: "Source-Code Handover",
-      detail: "Clean repository & asset ownership upon final milestone payment.",
-    },
-    {
-      label: "NDA Available",
-      detail: "Mutual non-disclosure agreement signed on request before scoping.",
-    },
-    {
-      label: "Remote Worldwide",
-      detail: "Virtual engineering operations delivering for businesses and teams worldwide.",
-    },
-    {
-      label: "Clear Milestones",
-      detail: "Written scope, sprint demos, and transparent milestone sign-off.",
-    },
-  ],
-} as const;
 
 export interface FaqItem {
   question: string;
@@ -715,35 +635,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcome:
       "Representative Architecture — hardware-software prototype architecture available for industrial scoping.",
     status: "template",
-  },
-];
-
-export interface ProductCategory {
-  name: string;
-  description: string;
-  icon: LucideIcon;
-}
-
-export const PRODUCT_CATEGORIES: ProductCategory[] = [
-  {
-    name: "Published Software & SaaS Tools",
-    description: "Packaged business operations, billing, and workflow applications.",
-    icon: MonitorCog,
-  },
-  {
-    name: "IoT R&D Prototype Kits",
-    description: "Experimental sensor nodes and telemetry proof-of-concept prototypes.",
-    icon: Network,
-  },
-  {
-    name: "Telemetry & Operations Dashboards",
-    description: "Web-based monitoring portals and automated reporting pipelines.",
-    icon: Cpu,
-  },
-  {
-    name: "Training & Workshop Kits",
-    description: "Educational lab kits and approved technical products supplied via e-commerce.",
-    icon: GraduationCap,
   },
 ];
 

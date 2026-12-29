@@ -9,7 +9,7 @@ import { absoluteUrl, BRAND } from "@/components/site/site-links";
 import { ENGAGEMENT_MODES } from "@/lib/content";
 
 const PAGE_URL = absoluteUrl("/about");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 export const Route = createFileRoute("/about")({
   head: () => ({

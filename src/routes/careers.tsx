@@ -7,7 +7,7 @@ import { CareersForm } from "@/components/forms/CareersForm";
 import { absoluteUrl, BRAND, CONTACT } from "@/components/site/site-links";
 
 const PAGE_URL = absoluteUrl("/careers");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 export const Route = createFileRoute("/careers")({
   head: () => ({

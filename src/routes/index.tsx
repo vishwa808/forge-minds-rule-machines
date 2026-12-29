@@ -21,7 +21,7 @@ import {
 
 const PAGE_URL = absoluteUrl("/");
 const OG_IMAGE = absoluteUrl("/og-image.png");
-const LOGO_URL = absoluteUrl("/logo.png");
+const LOGO_URL = absoluteUrl("/logo-white.png");
 
 export const Route = createFileRoute("/")({
   head: () => ({

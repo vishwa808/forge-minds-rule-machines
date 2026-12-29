@@ -19,7 +19,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { absoluteUrl, BRAND, CONTACT, getWhatsAppHref } from "@/components/site/site-links";
 
 const PAGE_URL = absoluteUrl("/contact");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): { subject?: string } => {

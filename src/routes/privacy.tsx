@@ -4,7 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { absoluteUrl, BRAND } from "@/components/site/site-links";
 
 const PAGE_URL = absoluteUrl("/privacy");
-const OG_IMAGE = absoluteUrl("/og-image.jpg");
+const OG_IMAGE = absoluteUrl("/og-image.png");
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
