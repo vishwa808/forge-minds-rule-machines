@@ -260,7 +260,7 @@ export function ServicesPage() {
                       </span>
                       <Link
                         to={item.ctaTo}
-                        className="group inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary-foreground uppercase transition-colors hover:bg-emerald-bright"
+                        className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-primary px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary-foreground uppercase transition-colors hover:bg-emerald-bright sm:min-h-10"
                       >
                         {item.ctaLabel}
                         <ArrowRight
@@ -298,7 +298,7 @@ export function ServicesPage() {
                       <Link
                         to={ext.ctaTo}
                         search={{ subject: ext.title }}
-                        className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 font-display text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 font-display text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
                       >
                         {ext.ctaLabel}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -428,13 +428,13 @@ export function ServicesPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold">
             <Link
               to="/tools"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
             >
               ROI Estimator
             </Link>
             <Link
               to="/decks"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
             >
               <Layers className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Interactive Decks
@@ -442,7 +442,7 @@ export function ServicesPage() {
             <a
               href="/docs/a2-capability-deck.pdf"
               download
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
             >
               <FileDown className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Download Capability PDF
@@ -450,7 +450,7 @@ export function ServicesPage() {
             <a
               href="/docs/a2-workshop-brochure.pdf"
               download
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
             >
               <FileDown className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Download Workshop Brochure
