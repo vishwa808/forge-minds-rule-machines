@@ -35,6 +35,7 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  trailingIcon?: React.ReactNode;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -44,6 +45,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       asChild = false,
+      trailingIcon,
       onPointerEnter,
       onPointerMove,
       onPointerDown,
@@ -81,7 +83,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const Comp = asChild ? Slot : "button";
-    const wrappedChildren =
+    const labelNode =
       !asChild && typeof children === "string" && size !== "icon" ? (
         <span className="kinetic-label">
           <span className="kinetic-label-primary">{children}</span>
@@ -91,6 +93,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         </span>
       ) : (
         children
+      );
+
+    const wrappedChildren =
+      !asChild && trailingIcon && size !== "icon" ? (
+        <>
+          {labelNode}
+          <span className="btn-arrow-relay" aria-hidden="true">
+            <span className="btn-arrow-primary inline-flex">{trailingIcon}</span>
+            <span className="btn-arrow-twin">{trailingIcon}</span>
+          </span>
+        </>
+      ) : (
+        labelNode
       );
 
     return (

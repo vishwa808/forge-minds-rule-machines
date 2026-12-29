@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 
@@ -11,23 +12,102 @@ function isActive(pathname: string, to: string) {
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
+type ViewTransitionDoc = Document & {
+  startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+};
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState<ThemeMode | null>(null);
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const [glide, setGlide] = useState<{ x: number; w: number } | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const navListRef = useRef<HTMLUListElement>(null);
+  const navLinkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
   useEffect(() => {
     setTheme(getEffectiveTheme());
     return subscribeSystemTheme(setTheme);
   }, []);
 
-  const toggleTheme = () => {
+  const measureNavGlide = useCallback(() => {
+    const list = navListRef.current;
+    if (!list) return;
+    const desktopLinks = NAV_LINKS.filter((link) => link.to !== "/careers");
+    const targetLink =
+      desktopLinks.find((link) => link.to === hoveredPath) ??
+      desktopLinks.find((link) => isActive(pathname, link.to));
+    if (!targetLink) {
+      setGlide(null);
+      return;
+    }
+    const anchor = navLinkRefs.current.get(targetLink.to);
+    if (!anchor) {
+      setGlide(null);
+      return;
+    }
+    const listRect = list.getBoundingClientRect();
+    const linkRect = anchor.getBoundingClientRect();
+    if (linkRect.width <= 0) {
+      setGlide(null);
+      return;
+    }
+    const inset = 12;
+    const width = Math.max(16, linkRect.width - inset * 2);
+    setGlide({ x: linkRect.left - listRect.left + inset, w: width });
+  }, [hoveredPath, pathname]);
+
+  useLayoutEffect(() => {
+    measureNavGlide();
+  }, [measureNavGlide]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onResize = () => measureNavGlide();
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [measureNavGlide]);
+
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     const current = theme ?? getEffectiveTheme();
     const next: ThemeMode = current === "dark" ? "light" : "dark";
+    const doc = document as ViewTransitionDoc;
+    const root = document.documentElement;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+
+    if (
+      typeof doc.startViewTransition === "function" &&
+      root.dataset["perf"] === "high" &&
+      !reduced
+    ) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = Math.hypot(
+        Math.max(cx, window.innerWidth - cx),
+        Math.max(cy, window.innerHeight - cy),
+      );
+      root.style.setProperty("--iris-x", `${cx.toFixed(1)}px`);
+      root.style.setProperty("--iris-y", `${cy.toFixed(1)}px`);
+      root.style.setProperty("--iris-r", `${maxR.toFixed(1)}px`);
+      root.classList.add("theme-iris-active");
+
+      const transition = doc.startViewTransition(() => {
+        flushSync(() => {
+          applyTheme(next, true);
+          setTheme(next);
+        });
+      });
+      transition.finished.finally(() => {
+        root.classList.remove("theme-iris-active");
+      });
+      return;
+    }
+
     applyTheme(next, true);
     setTheme(next);
   };
@@ -118,11 +198,20 @@ export function Navbar() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <ul className="hidden items-center gap-1 lg:flex">
+            <ul
+              ref={navListRef}
+              onMouseLeave={() => setHoveredPath(null)}
+              className="relative hidden items-center gap-1 lg:flex"
+            >
               {NAV_LINKS.filter((link) => link.to !== "/careers").map((link) => (
                 <li key={link.to}>
                   <Link
+                    ref={(el) => {
+                      if (el) navLinkRefs.current.set(link.to, el);
+                      else navLinkRefs.current.delete(link.to);
+                    }}
                     to={link.to}
+                    onMouseEnter={() => setHoveredPath(link.to)}
                     aria-current={isActive(pathname, link.to) ? "page" : undefined}
                     className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                       isActive(pathname, link.to)
@@ -131,15 +220,18 @@ export function Navbar() {
                     }`}
                   >
                     {link.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-0.5 h-[2px] origin-left rounded-full bg-primary transition-transform duration-300 ${
-                        isActive(pathname, link.to) ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
                   </Link>
                 </li>
               ))}
+              {glide && (
+                <span
+                  aria-hidden="true"
+                  className="nav-glide-indicator"
+                  style={{
+                    transform: `translate3d(${glide.x.toFixed(1)}px, 0, 0) scaleX(${(glide.w / 100).toFixed(4)})`,
+                  }}
+                />
+              )}
             </ul>
 
             <Link

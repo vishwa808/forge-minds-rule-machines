@@ -8,6 +8,7 @@ import labImage from "@/assets/projects-lab.jpg";
 import productsImage from "@/assets/products-device.jpg";
 import trainingImage from "@/assets/training-lab.jpg";
 import { Reveal } from "@/components/site/Reveal";
+import { LiquidFilterBar } from "@/components/site/LiquidFilterBar";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { absoluteUrl, BRAND, getWhatsAppHref } from "@/components/site/site-links";
@@ -166,32 +167,16 @@ export function ServicesPage() {
           </Reveal>
 
           {/* Filter bar */}
-          <div
-            className="mt-8 flex flex-wrap gap-2"
-            role="group"
-            aria-label="Filter registered NIC activities by category"
-          >
-            {NIC_ACTIVITY_CATEGORIES.map((category) => {
-              const active = selectedCategory === category;
-              const label =
-                category === "All" ? `All (${REGISTERED_NIC_ACTIVITIES.length})` : category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`min-h-11 rounded-xl px-4 font-display text-xs font-semibold tracking-[0.06em] transition-colors ${
-                    active
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-border bg-card text-foreground hover:border-border-hover hover:text-primary"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          <LiquidFilterBar
+            className="mt-8"
+            ariaLabel="Filter registered NIC activities by category"
+            value={selectedCategory}
+            onChange={setSelectedCategory}
+            options={NIC_ACTIVITY_CATEGORIES.map((category) => ({
+              value: category,
+              label: category === "All" ? `All (${REGISTERED_NIC_ACTIVITIES.length})` : category,
+            }))}
+          />
 
           {/* Grouped Pillar Cards */}
           <div className="mt-10 space-y-12">

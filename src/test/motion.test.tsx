@@ -1,6 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 import {
   detectPerfTier,
@@ -13,7 +15,10 @@ import { useCipherReveal } from "@/lib/use-motion";
 import { Button } from "@/components/ui/button";
 import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { KineticCursor } from "@/components/site/KineticCursor";
+import { LiquidFilterBar } from "@/components/site/LiquidFilterBar";
+import { Navbar } from "@/components/site/Navbar";
 import { DeckViewer } from "@/components/decks/DeckViewer";
+import { RoiEstimator } from "@/components/tools/RoiEstimator";
 
 vi.mock("@tanstack/react-router", async () => {
   const actual =
@@ -34,6 +39,8 @@ vi.mock("@tanstack/react-router", async () => {
         {children}
       </a>
     ),
+    useRouterState: ({ select }: { select: (s: { location: { pathname: string } }) => string }) =>
+      select({ location: { pathname: "/" } }),
   };
 });
 
@@ -154,5 +161,50 @@ describe("Adaptive GPU engine & kinetic motion system", () => {
     emitPointer("pointermove", 180);
     emitPointer("pointerup", 180);
     expect(container.querySelector("article")?.textContent).toContain("Slide Two");
+  });
+
+  it("keeps exact accessible savings strings in RoiEstimator alongside odometer reels", () => {
+    document.documentElement.dataset["perf"] = "high";
+    const { container } = render(<RoiEstimator />);
+    expect(container.querySelectorAll(".odometer-reel").length).toBeGreaterThan(0);
+    expect(screen.getByText("132 hrs")).toBeInTheDocument();
+
+    cleanup();
+    document.documentElement.dataset["perf"] = "lite";
+    const liteView = render(<RoiEstimator />);
+    expect(liteView.container.querySelectorAll(".odometer-reel").length).toBe(0);
+    expect(screen.getByText("132 hrs")).toBeInTheDocument();
+  });
+
+  it("renders LiquidFilterBar and handles resize/click cleanly in jsdom", () => {
+    const onChange = vi.fn();
+    render(
+      <LiquidFilterBar
+        ariaLabel="Test filter"
+        value="all"
+        onChange={onChange}
+        options={[
+          { value: "all", label: "All" },
+          { value: "ai", label: "AI" },
+        ]}
+      />,
+    );
+    fireEvent(window, new Event("resize"));
+    fireEvent.click(screen.getByRole("button", { name: "AI" }));
+    expect(onChange).toHaveBeenCalledWith("ai");
+  });
+
+  it("falls back cleanly on Navbar theme toggle when startViewTransition is absent or tier is lite", () => {
+    document.documentElement.dataset["perf"] = "lite";
+    render(<Navbar />);
+    const toggle = screen.getByRole("button", { name: /switch to (dark|light) theme/i });
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains("theme-iris-active")).toBe(false);
+  });
+
+  it("keeps zero dead [data-perf='ultra'] selectors and zero cursor:none in src/styles.css", () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "src/styles.css"), "utf8");
+    expect(css).not.toContain('data-perf="ultra"');
+    expect(css).not.toContain("cursor: none");
   });
 });

@@ -1,16 +1,39 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Cpu, ShieldCheck } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { IOT_ARCHITECTURE_STAGES } from "@/lib/tools";
+import { useGpuTier } from "@/lib/use-motion";
 
 export function IotArchitectureExplorer() {
   const [activeId, setActiveId] = useState(IOT_ARCHITECTURE_STAGES[0]!.id);
-  const stage =
-    IOT_ARCHITECTURE_STAGES.find((item) => item.id === activeId) ?? IOT_ARCHITECTURE_STAGES[0]!;
+  const [inView, setInView] = useState(true);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { tier } = useGpuTier();
+
+  const activeIdx = Math.max(
+    0,
+    IOT_ARCHITECTURE_STAGES.findIndex((item) => item.id === activeId),
+  );
+  const stage = IOT_ARCHITECTURE_STAGES[activeIdx] ?? IOT_ARCHITECTURE_STAGES[0]!;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        setInView(entries[0]?.isIntersecting ?? true);
+      },
+      { threshold: 0.1 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const signalActive = tier !== "lite" && inView;
 
   return (
-    <div className="surface-card grid gap-6 p-6 sm:p-8">
+    <div ref={containerRef} className="surface-card grid gap-6 p-6 sm:p-8">
       <div>
         <Badge>IoT &amp; Smart System Architecture Explorer</Badge>
         <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-foreground">
@@ -20,6 +43,46 @@ export function IotArchitectureExplorer() {
           Select any stage in the 4-layer industrial telemetry pipeline to review protocols,
           hardware choices, security practices, and shop-floor use-cases.
         </p>
+      </div>
+
+      {/* Optical telemetry signal bus (desktop) */}
+      <div aria-hidden="true" className="-mb-3 hidden px-12 md:block">
+        <svg viewBox="0 0 900 18" className="h-4.5 w-full overflow-visible">
+          <line
+            x1="40"
+            y1="9"
+            x2="860"
+            y2="9"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="text-border"
+          />
+          {activeIdx > 0 && (
+            <line
+              x1="40"
+              y1="9"
+              x2={40 + (820 / 3) * activeIdx}
+              y2="9"
+              stroke="var(--primary)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className={signalActive ? "iot-signal-pulse" : "iot-signal-pulse iot-signal-paused"}
+            />
+          )}
+          {IOT_ARCHITECTURE_STAGES.map((item, idx) => {
+            const cx = 40 + (820 / 3) * idx;
+            const lit = idx <= activeIdx;
+            return (
+              <circle
+                key={item.id}
+                cx={cx}
+                cy="9"
+                r={idx === activeIdx ? 4.5 : 3}
+                fill={lit ? "var(--primary)" : "var(--border)"}
+              />
+            );
+          })}
+        </svg>
       </div>
 
       {/* 4-stage interactive flow */}

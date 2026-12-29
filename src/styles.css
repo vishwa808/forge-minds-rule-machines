@@ -954,4 +954,271 @@
   }
 }
 
+/* ---------- View Transitions API Radial Iris Theme Switch ---------- */
+
+:root.theme-iris-active::view-transition-old(root),
+:root.theme-iris-active::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.theme-iris-active::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-iris-reveal 480ms var(--ease-out-expo) both;
+}
+
+@keyframes theme-iris-reveal {
+  from {
+    clip-path: circle(0px at var(--iris-x, 50%) var(--iris-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--iris-r, 150vmax) at var(--iris-x, 50%) var(--iris-y, 50%));
+  }
+}
+
+/* ---------- Shared-Element Gliding Indicators & Liquid Filter Pills ---------- */
+
+.nav-glide-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary), var(--emerald-bright));
+  transform-origin: left center;
+  transition:
+    transform 320ms var(--ease-out-expo),
+    opacity 200ms ease-out;
+  pointer-events: none;
+}
+
+.liquid-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  border-radius: 0.75rem;
+  background: var(--primary);
+  transform-origin: left center;
+  transition:
+    transform 320ms var(--ease-out-expo),
+    opacity 180ms ease-out;
+  pointer-events: none;
+}
+
+/* ---------- Optical Precision Card Hairline & Drafting Dividers ---------- */
+
+.card-optical {
+  position: relative;
+  transition:
+    transform 280ms var(--ease-out-expo),
+    border-color 280ms var(--ease-out-expo);
+}
+
+.card-optical::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 185, 106, 0.45),
+    rgba(201, 169, 110, 0.22) 45%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-optical:hover::before {
+    opacity: 1;
+  }
+}
+
+.hairline-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-out-expo);
+}
+
+.reveal-visible .hairline-draw,
+.hairline-draw.hairline-draw-visible {
+  transform: scaleX(1);
+}
+
+/* ---------- Button Trailing Arrow Relay ---------- */
+
+.btn-arrow-relay {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  width: 1rem;
+  height: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-arrow-primary,
+.btn-arrow-twin {
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.btn-arrow-twin {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(-135%, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .btn-arrow-primary,
+  .btn-kinetic:hover .btn-arrow-primary {
+    transform: translate3d(135%, 0, 0);
+  }
+  .group:hover .btn-arrow-twin,
+  .btn-kinetic:hover .btn-arrow-twin {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Mechanical Odometer Reels & ROI Slider ---------- */
+
+.odometer-reel {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.2em;
+}
+
+.odometer-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 420ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+.odometer-digit {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 2px 10px rgba(0, 185, 106, 0.35);
+  cursor: pointer;
+  transition: transform 180ms var(--ease-spring);
+}
+
+.roi-slider:active::-webkit-slider-thumb,
+.roi-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.roi-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 2px 10px rgba(0, 185, 106, 0.35);
+  cursor: pointer;
+}
+
+/* ---------- IoT Optical Signal Pulse ---------- */
+
+@keyframes iot-signal-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.iot-signal-pulse {
+  stroke-dasharray: 6 12;
+  animation: iot-signal-flow 1.3s linear infinite;
+}
+
+.iot-signal-paused {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Reduced Motion & Lite Tier Safety Overrides ---------- */
+
+[data-perf="lite"] .nav-glide-indicator,
+[data-perf="lite"] .liquid-pill-indicator,
+[data-perf="lite"] .odometer-track {
+  transition-duration: 0ms !important;
+}
+
+[data-perf="lite"] .hairline-draw {
+  transform: scaleX(1) !important;
+  transition: none !important;
+}
+
+[data-perf="lite"] .card-optical::before,
+[data-perf="lite"] .iot-signal-pulse {
+  animation: none !important;
+  display: none !important;
+}
+
+[data-perf="lite"] .btn-arrow-primary,
+[data-perf="lite"] .btn-arrow-twin {
+  transition: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glide-indicator,
+  .liquid-pill-indicator,
+  .odometer-track,
+  .card-optical,
+  .btn-arrow-primary,
+  .btn-arrow-twin {
+    transition: none !important;
+  }
+  .hairline-draw {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+  .card-optical::before,
+  .iot-signal-pulse {
+    animation: none !important;
+    display: none !important;
+  }
+  :root.theme-iris-active::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+
 

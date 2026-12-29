@@ -9,7 +9,7 @@ import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { Reveal } from "@/components/site/Reveal";
 import { getGpuMotionConfig, getGpuTier } from "@/lib/device-tier";
 import { getEffectiveTheme } from "@/lib/theme";
-import { useCipherReveal } from "@/lib/use-motion";
+import { useCipherReveal, useScrollDepth } from "@/lib/use-motion";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
 import {
@@ -116,9 +116,10 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const eyebrowText = useCipherReveal("AI · AUTOMATION · IOT · R&D", 440);
+  const eyebrowText = useCipherReveal("AI · AUTOMATION · IOT · R&D", 320);
   const heroRef = useRef<HTMLElement | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
+  const iotShowcaseRef = useScrollDepth<HTMLDivElement>(10);
   const [activeTheme, setActiveTheme] = useState<"light" | "dark">("light");
 
   // Sync active theme for fetchPriority and warm only orientation-matched opposite banner when idle.
@@ -296,10 +297,14 @@ function HomePage() {
                     Explore Capabilities
                   </span>
                 </span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+                <span className="btn-arrow-relay" aria-hidden="true">
+                  <span className="btn-arrow-primary inline-flex">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                  <span className="btn-arrow-twin">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </span>
               </Link>
               <Link
                 to="/advisor"
@@ -312,10 +317,14 @@ function HomePage() {
                     Try AI Solution Advisor
                   </span>
                 </span>
-                <ArrowUpRight
-                  className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <span className="btn-arrow-relay text-primary" aria-hidden="true">
+                  <span className="btn-arrow-primary inline-flex">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                  <span className="btn-arrow-twin">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </span>
               </Link>
             </div>
           </Reveal>
@@ -521,7 +530,7 @@ function HomePage() {
       >
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal delay={100} className="order-last lg:order-first">
-            <div className="group relative overflow-hidden rounded-2xl">
+            <div ref={iotShowcaseRef} className="group relative overflow-hidden rounded-2xl">
               <img
                 src={embeddedImage}
                 alt="Experimental embedded microcontroller R&D prototype with IoT telemetry electronics"

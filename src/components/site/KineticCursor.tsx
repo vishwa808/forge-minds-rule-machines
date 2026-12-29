@@ -79,7 +79,8 @@ export function KineticCursor() {
       idleTimer = window.setTimeout(() => {
         active = false;
         ring.style.opacity = "0";
-      }, 1800);
+        ring.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.65)`;
+      }, 1400);
     };
 
     const onLeave = () => {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, X } from "lucide-react";
 
+import { LiquidFilterBar } from "@/components/site/LiquidFilterBar";
 import { Badge } from "@/components/ui/badge";
 import { filterWorkshops, type WorkshopLevel, type WorkshopTrack } from "@/lib/tools";
 
@@ -36,26 +37,13 @@ export function WorkshopHub() {
           </p>
         </div>
 
-        <div role="group" aria-label="Filter workshops by level" className="flex flex-wrap gap-2">
-          {LEVELS.map((item) => {
-            const active = level === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setLevel(item)}
-                className={`min-h-10 rounded-full border px-4 text-xs font-semibold transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-surface text-muted-foreground hover:border-primary/45 hover:text-foreground"
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
+        <LiquidFilterBar
+          ariaLabel="Filter workshops by level"
+          value={level}
+          onChange={setLevel}
+          pillRadiusClass="rounded-full"
+          options={LEVELS.map((item) => ({ value: item, label: item }))}
+        />
       </div>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
