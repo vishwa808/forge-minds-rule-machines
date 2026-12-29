@@ -9,7 +9,12 @@ import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { Reveal } from "@/components/site/Reveal";
 import { getGpuMotionConfig, getGpuTier } from "@/lib/device-tier";
 import { getEffectiveTheme } from "@/lib/theme";
-import { useCipherReveal, useScrollDepth } from "@/lib/use-motion";
+import {
+  useCipherReveal,
+  useScrollDepth,
+  spawnKineticShockwave,
+  updateKineticOrigin,
+} from "@/lib/use-motion";
 import { CtaPrimary, CtaSecondary, SectionHeading } from "@/components/site/Cta";
 import { absoluteUrl, BRAND, CONTACT, SITE_URL } from "@/components/site/site-links";
 import {
@@ -284,6 +289,9 @@ function HomePage() {
               <Link
                 to="/services"
                 data-cursor="EXPLORE"
+                onPointerEnter={updateKineticOrigin}
+                onPointerMove={updateKineticOrigin}
+                onPointerDown={spawnKineticShockwave}
                 className="btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
               >
                 <span className="kinetic-label">
@@ -304,7 +312,10 @@ function HomePage() {
               <Link
                 to="/advisor"
                 data-cursor="OPEN"
-                className="btn-kinetic group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
+                onPointerEnter={updateKineticOrigin}
+                onPointerMove={updateKineticOrigin}
+                onPointerDown={spawnKineticShockwave}
+                className="btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground shadow-xs transition-colors duration-200 hover:border-border-hover hover:bg-surface-elevated"
               >
                 <span className="kinetic-label">
                   <span className="kinetic-label-primary">Try AI Solution Advisor</span>

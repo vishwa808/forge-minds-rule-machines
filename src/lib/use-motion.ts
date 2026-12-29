@@ -3,9 +3,11 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   getGpuMotionConfig,
   getGpuTier,
+  gpuToPerfTier,
   subscribeGpuTier,
   type GpuMotionConfig,
   type GpuTier,
+  type PerfTier,
 } from "./device-tier";
 
 /** Refresh-rate independent exponential smoothing factor (identical feel across 60/90/120/144Hz). */
@@ -22,11 +24,48 @@ export function useGpuTier(): { tier: GpuTier; config: GpuMotionConfig } {
   const [tier, setTier] = useState<GpuTier>("balanced");
 
   useEffect(() => {
-    setTier(getGpuTier());
-    return subscribeGpuTier(setTier);
+    const sync = () => setTier(getGpuTier());
+    sync();
+    const unsub = subscribeGpuTier(setTier);
+    window.addEventListener("a2-perf-change", sync);
+    return () => {
+      unsub();
+      window.removeEventListener("a2-perf-change", sync);
+    };
   }, []);
 
   return { tier, config: getGpuMotionConfig(tier) };
+}
+
+/** Reactive PerfTier hook ("high" | "balanced" | "lite") synced with dataset.perf. */
+export function usePerfTier(): PerfTier {
+  const { tier } = useGpuTier();
+  return gpuToPerfTier(tier);
+}
+
+/** Shared cursor-origin radial bloom (--bx/--by) + click shockwave handlers for buttons and <Link> CTAs. */
+export function updateKineticOrigin(e: React.PointerEvent<HTMLElement>): void {
+  if (typeof window === "undefined" || !getGpuMotionConfig(getGpuTier()).enableLiquidBloom) {
+    return;
+  }
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--bx", `${(e.clientX - rect.left).toFixed(1)}px`);
+  e.currentTarget.style.setProperty("--by", `${(e.clientY - rect.top).toFixed(1)}px`);
+}
+
+export function spawnKineticShockwave(e: React.PointerEvent<HTMLElement>): void {
+  if (typeof window === "undefined" || !getGpuMotionConfig(getGpuTier()).enableLiquidBloom) {
+    return;
+  }
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const wave = document.createElement("span");
+  wave.className = "btn-shockwave";
+  wave.setAttribute("aria-hidden", "true");
+  wave.style.setProperty("--sx", `${(e.clientX - rect.left).toFixed(1)}px`);
+  wave.style.setProperty("--sy", `${(e.clientY - rect.top).toFixed(1)}px`);
+  wave.addEventListener("animationend", () => wave.remove(), { once: true });
+  el.appendChild(wave);
 }
 
 /** Subtle damped magnetic pull toward pointer on ultra + fine-pointer desktops. */
@@ -76,11 +115,10 @@ const CIPHER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·";
  */
 export function useCipherReveal(text: string, durationMs = 320): string {
   const [display, setDisplay] = useState(text);
+  const { config } = useGpuTier();
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const config = getGpuMotionConfig(getGpuTier());
-    if (!config.enableCipher) {
+    if (typeof window === "undefined" || !config.enableCipher) {
       setDisplay(text);
       return;
     }
@@ -113,7 +151,7 @@ export function useCipherReveal(text: string, durationMs = 320): string {
       cancelAnimationFrame(rafId);
       setDisplay(text);
     };
-  }, [durationMs, text]);
+  }, [config.enableCipher, durationMs, text]);
 
   return display;
 }
@@ -216,11 +254,12 @@ export function useDragRail<T extends HTMLElement>() {
  */
 export function useScrollDepth<T extends HTMLElement>(maxPx = 10): RefObject<T | null> {
   const ref = useRef<T | null>(null);
+  const { tier, config } = useGpuTier();
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof window === "undefined") return;
-    if (!getGpuMotionConfig(getGpuTier()).enableScrollShear) return;
+    if (!config.enableScrollShear) return;
 
     let rafId = 0;
 
@@ -251,7 +290,7 @@ export function useScrollDepth<T extends HTMLElement>(maxPx = 10): RefObject<T |
       window.removeEventListener("scroll", onScroll);
       el.style.transform = "";
     };
-  }, [maxPx]);
+  }, [maxPx, tier, config.enableScrollShear]);
 
   return ref;
 }

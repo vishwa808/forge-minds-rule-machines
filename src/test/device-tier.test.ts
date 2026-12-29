@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { detectPerfTier } from "@/lib/device-tier";
+import { detectPerfTier, isFinePointerDevice } from "@/lib/device-tier";
 
 describe("detectPerfTier", () => {
   it("returns lite when prefers-reduced-motion is enabled", () => {
@@ -36,5 +36,21 @@ describe("detectPerfTier", () => {
 
   it("defaults to balanced when RAM/network hints are omitted on touch devices", () => {
     expect(detectPerfTier({ finePointer: false })).toBe("balanced");
+  });
+
+  it("treats Windows 11 touchscreen laptops with any-pointer: fine as fine-pointer high tier", () => {
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes("any-pointer: fine") || query.includes("any-hover: hover"),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      expect(isFinePointerDevice()).toBe(true);
+      expect(detectPerfTier({ finePointer: isFinePointerDevice() })).toBe("high");
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
   });
 });

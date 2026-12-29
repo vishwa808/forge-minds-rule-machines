@@ -8,10 +8,11 @@ import {
   detectPerfTier,
   getGpuMotionConfig,
   getGpuTier,
+  initPerfTier,
   reportFrameDelta,
   resetGpuTierGovernor,
 } from "@/lib/device-tier";
-import { useCipherReveal } from "@/lib/use-motion";
+import { useCipherReveal, usePerfTier } from "@/lib/use-motion";
 import { Button } from "@/components/ui/button";
 import { HeroFieldCanvas } from "@/components/site/HeroFieldCanvas";
 import { KineticCursor } from "@/components/site/KineticCursor";
@@ -47,6 +48,11 @@ vi.mock("@tanstack/react-router", async () => {
 function CipherProbe({ text }: { text: string }) {
   const value = useCipherReveal(text);
   return <span data-testid="cipher">{value}</span>;
+}
+
+function TierProbe() {
+  const tier = usePerfTier();
+  return <span data-testid="tier">{tier}</span>;
 }
 
 describe("Adaptive GPU engine & kinetic motion system", () => {
@@ -89,30 +95,88 @@ describe("Adaptive GPU engine & kinetic motion system", () => {
     expect(detectPerfTier({ finePointer: true, hardwareConcurrency: 8 })).toBe("high");
   });
 
-  it("auto-downgrades tier on sustained slow frames (> 30ms) while ignoring tab-switch spikes (> 100ms)", () => {
-    document.documentElement.dataset["perf"] = "high";
-    expect(getGpuTier()).toBe("ultra");
+  it("auto-downgrades tier on sustained slow frames (> 45ms) while ignoring tab-switch spikes (> 80ms) and never persisting lite", () => {
+    const focusSpy = vi.spyOn(document, "hasFocus").mockReturnValue(true);
+    try {
+      document.documentElement.dataset["perf"] = "high";
+      expect(getGpuTier()).toBe("ultra");
 
-    // Background tab spikes > 100ms must be ignored
-    for (let i = 0; i < 60; i += 1) {
-      expect(reportFrameDelta(250)).toBe("ultra");
-    }
+      // Background tab spikes > 80ms must be ignored
+      for (let i = 0; i < 150; i += 1) {
+        expect(reportFrameDelta(250)).toBe("ultra");
+      }
 
-    // 50 consecutive slow frames (~42ms) step ultra -> balanced
-    let tier = getGpuTier();
-    for (let i = 0; i < 50; i += 1) {
-      tier = reportFrameDelta(42);
+      // 120 consecutive slow frames (52ms) step ultra -> balanced (never lite, never persisted to sessionStorage)
+      let tier = getGpuTier();
+      for (let i = 0; i < 120; i += 1) {
+        tier = reportFrameDelta(52);
+      }
+      expect(tier).toBe("balanced");
+      expect(document.documentElement.dataset["perf"]).toBe("balanced");
+      expect(sessionStorage.getItem("a2-gpu-tier-override")).toBeNull();
+
+      // Even further slow frames stay at balanced (never drop to lite)
+      for (let i = 0; i < 150; i += 1) {
+        tier = reportFrameDelta(55);
+      }
+      expect(tier).toBe("balanced");
+    } finally {
+      focusSpy.mockRestore();
     }
-    expect(tier).toBe("balanced");
-    expect(document.documentElement.dataset["perf"]).toBe("balanced");
   });
 
-  it("renders Button with accessible label and aria-hidden kinetic twin", () => {
+  it("ignores slow frames during 3000ms startup grace period after initPerfTier", () => {
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes("pointer: fine") || query.includes("hover: hover"),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    const cleanupInit = initPerfTier();
+    try {
+      let tier = getGpuTier();
+      for (let i = 0; i < 150; i += 1) {
+        tier = reportFrameDelta(60);
+      }
+      expect(tier).toBe("ultra");
+      expect(document.documentElement.dataset["perf"]).toBe("high");
+    } finally {
+      cleanupInit();
+      window.matchMedia = origMatchMedia;
+    }
+  });
+
+  it("renders Button with accessible label, aria-hidden kinetic twin, and asChild Link bloom/shockwave", () => {
     const { getByRole, container } = render(<Button>Launch</Button>);
     const btn = getByRole("button", { name: "Launch" });
     expect(btn).toBeTruthy();
     const twin = container.querySelector(".kinetic-label-twin");
     expect(twin?.getAttribute("aria-hidden")).toBe("true");
+
+    cleanup();
+    const asChildView = render(
+      <Button asChild>
+        <a href="/services">Explore</a>
+      </Button>,
+    );
+    const link = asChildView.getByRole("link", { name: "Explore" });
+    fireEvent.pointerEnter(link, { clientX: 20, clientY: 10 });
+    expect(link.style.getPropertyValue("--bx")).not.toBe("");
+    fireEvent.pointerDown(link, { clientX: 20, clientY: 10 });
+    expect(link.querySelector(".btn-shockwave")).not.toBeNull();
+  });
+
+  it("updates usePerfTier reactively when a2-perf-change fires", () => {
+    document.documentElement.dataset["perf"] = "balanced";
+    const { getByTestId } = render(<TierProbe />);
+    expect(getByTestId("tier").textContent).toBe("balanced");
+
+    act(() => {
+      document.documentElement.dataset["perf"] = "high";
+      window.dispatchEvent(new CustomEvent("a2-perf-change", { detail: "high" }));
+    });
+    expect(getByTestId("tier").textContent).toBe("high");
   });
 
   it("preserves exact readable text in useCipherReveal when tier is lite", () => {

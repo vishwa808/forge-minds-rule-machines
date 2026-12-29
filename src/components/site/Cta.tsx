@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-/** Primary emerald CTA — GPU-composited hover sheen + mobile tactile press. */
+import { spawnKineticShockwave, updateKineticOrigin } from "@/lib/use-motion";
+
+/** Primary emerald CTA — GPU-composited hover sheen, kinetic bloom, shockwave & mobile tactile press. */
 export function CtaPrimary({
   to,
   children,
@@ -18,27 +20,34 @@ export function CtaPrimary({
   className?: string;
   disabled?: boolean;
 }) {
-  const cls = `btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 ${className}`;
+  const cls = `btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary-foreground uppercase hover:bg-emerald-bright disabled:pointer-events-none disabled:opacity-60 ${className}`;
   if (to) {
     return (
-      <Link to={to} {...(to === "/contact" ? { search: {} } : {})} className={cls}>
+      <Link
+        to={to}
+        {...(to === "/contact" ? { search: {} } : {})}
+        onPointerEnter={updateKineticOrigin}
+        onPointerMove={updateKineticOrigin}
+        onPointerDown={spawnKineticShockwave}
+        className={cls}
+      >
         {children}
-        <ArrowRight
-          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          aria-hidden="true"
-        />
+        <ArrowRight className="btn-arrow-glide h-4 w-4" aria-hidden="true" />
       </Link>
     );
   }
   return (
-    <button type={type ?? "button"} onClick={onClick} disabled={disabled} className={cls}>
+    <button
+      type={type ?? "button"}
+      onClick={onClick}
+      disabled={disabled}
+      onPointerEnter={updateKineticOrigin}
+      onPointerMove={updateKineticOrigin}
+      onPointerDown={spawnKineticShockwave}
+      className={cls}
+    >
       {children}
-      {type !== "submit" && (
-        <ArrowRight
-          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          aria-hidden="true"
-        />
-      )}
+      {type !== "submit" && <ArrowRight className="btn-arrow-glide h-4 w-4" aria-hidden="true" />}
     </button>
   );
 }
@@ -57,7 +66,10 @@ export function CtaSecondary({
     <Link
       to={to}
       {...(to === "/contact" ? { search: {} } : {})}
-      className={`btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary/35 bg-primary/5 px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary uppercase hover:border-primary/60 hover:bg-primary/12 ${className}`}
+      onPointerEnter={updateKineticOrigin}
+      onPointerMove={updateKineticOrigin}
+      onPointerDown={spawnKineticShockwave}
+      className={`btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary/35 bg-primary/5 px-6 font-display text-sm font-semibold tracking-[0.1em] text-primary uppercase hover:border-primary/60 hover:bg-primary/12 ${className}`}
     >
       {children}
     </Link>

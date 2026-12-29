@@ -107,7 +107,7 @@ export function HeroFieldCanvas() {
     const drawFrame = (now: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
       const dark = isDark();
-      const baseAlpha = dark ? 0.24 : 0.19;
+      const baseAlpha = dark ? 0.3 : 0.24;
       const emerald = dark ? "0, 185, 106" : "5, 150, 105";
       const teal = dark ? "45, 212, 191" : "13, 148, 136";
       const amber = dark ? "201, 169, 110" : "217, 119, 6";

@@ -308,29 +308,32 @@
   transform: scale(0.985);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .card-interactive:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-hover);
-  }
+:root[data-pointer="fine"] .card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+}
 
-  .group:hover .media-zoom {
-    transform: scale(1.03);
-  }
+:root[data-pointer="fine"] .group:hover .media-zoom {
+  transform: scale(1.03);
+}
 
-  .btn-sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-120%) skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-    transition: transform 560ms var(--ease-royal);
-    pointer-events: none;
-  }
+:root[data-pointer="fine"] .btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(5, 150, 105, 0.16), transparent);
+  transition: transform 560ms var(--ease-royal);
+  pointer-events: none;
+}
 
-  .btn-sheen:hover::after {
-    transform: translateX(120%) skewX(-18deg);
-  }
+:root[data-theme="dark"][data-pointer="fine"] .btn-sheen::after,
+:root[data-pointer="fine"] .bg-primary.btn-sheen::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+:root[data-pointer="fine"] .btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
 }
 
 /* ---------- Progressive scroll reveal (SSR-safe: never hides SSR HTML) ---------- */
@@ -656,7 +659,13 @@
     transform 220ms var(--ease-spring),
     background-color 220ms var(--ease-spring),
     border-color 220ms var(--ease-spring),
-    color 220ms var(--ease-spring);
+    color 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring);
+}
+
+:root[data-pointer="fine"] .btn-kinetic:hover {
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow: 0 10px 26px -10px rgba(5, 150, 105, 0.36);
 }
 
 .btn-kinetic:active {
@@ -671,7 +680,7 @@
   width: 240%;
   aspect-ratio: 1;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 62%);
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.2) 0%, transparent 62%);
   transform: translate(-50%, -50%) scale(0);
   opacity: 0;
   pointer-events: none;
@@ -680,11 +689,31 @@
     opacity 420ms var(--ease-out-expo);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .btn-kinetic:hover::before {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-  }
+:root[data-theme="dark"] .btn-kinetic::before,
+.bg-primary.btn-kinetic::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, transparent 62%);
+}
+
+:root[data-pointer="fine"] .btn-kinetic:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.btn-arrow-glide {
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+:root[data-pointer="fine"] .group:hover .btn-arrow-glide,
+:root[data-pointer="fine"] .btn-kinetic:hover .btn-arrow-glide {
+  transform: translate3d(4px, 0, 0);
+}
+
+.theme-toggle-btn .theme-toggle-icon {
+  transition: transform 320ms var(--ease-spring);
+}
+
+:root[data-pointer="fine"] .theme-toggle-btn:hover .theme-toggle-icon {
+  transform: rotate(15deg) scale(1.08);
 }
 
 .btn-shockwave {
@@ -731,15 +760,14 @@
   transform: translate3d(0, 115%, 0);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .kinetic-label-primary,
-  .btn-kinetic:hover .kinetic-label-primary {
-    transform: translate3d(0, -115%, 0);
-  }
-  .group:hover .kinetic-label-twin,
-  .btn-kinetic:hover .kinetic-label-twin {
-    transform: translate3d(0, 0, 0);
-  }
+:root[data-pointer="fine"] .group:hover .kinetic-label-primary,
+:root[data-pointer="fine"] .btn-kinetic:hover .kinetic-label-primary {
+  transform: translate3d(0, -115%, 0);
+}
+
+:root[data-pointer="fine"] .group:hover .kinetic-label-twin,
+:root[data-pointer="fine"] .btn-kinetic:hover .kinetic-label-twin {
+  transform: translate3d(0, 0, 0);
 }
 
 /* Aperture / blueprint iris reveal (GPU clip-path + transform + opacity) */
@@ -798,9 +826,25 @@
   opacity: 1 !important;
 }
 
+[data-perf="lite"] .btn-kinetic:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 [data-perf="lite"] .btn-kinetic::before,
+[data-perf="lite"] .btn-sheen::after,
 [data-perf="lite"] .btn-shockwave {
   display: none !important;
+}
+
+[data-perf="lite"] .kinetic-label-primary,
+[data-perf="lite"] .kinetic-label-twin,
+[data-perf="lite"] .btn-arrow-primary,
+[data-perf="lite"] .btn-arrow-twin,
+[data-perf="lite"] .btn-arrow-glide,
+[data-perf="lite"] .theme-toggle-icon {
+  transition: none !important;
+  transform: none !important;
 }
 
 [data-perf="lite"] .reveal-iris {
@@ -818,9 +862,23 @@
     transform: none !important;
     opacity: 1 !important;
   }
+  .btn-kinetic:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
   .btn-kinetic::before,
+  .btn-sheen::after,
   .btn-shockwave {
     display: none !important;
+  }
+  .kinetic-label-primary,
+  .kinetic-label-twin,
+  .btn-arrow-primary,
+  .btn-arrow-twin,
+  .btn-arrow-glide,
+  .theme-toggle-icon {
+    transition: none !important;
+    transform: none !important;
   }
   .reveal-iris {
     clip-path: none !important;
@@ -1081,15 +1139,14 @@
   transform: translate3d(-135%, 0, 0);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .btn-arrow-primary,
-  .btn-kinetic:hover .btn-arrow-primary {
-    transform: translate3d(135%, 0, 0);
-  }
-  .group:hover .btn-arrow-twin,
-  .btn-kinetic:hover .btn-arrow-twin {
-    transform: translate3d(0, 0, 0);
-  }
+:root[data-pointer="fine"] .group:hover .btn-arrow-primary,
+:root[data-pointer="fine"] .btn-kinetic:hover .btn-arrow-primary {
+  transform: translate3d(135%, 0, 0);
+}
+
+:root[data-pointer="fine"] .group:hover .btn-arrow-twin,
+:root[data-pointer="fine"] .btn-kinetic:hover .btn-arrow-twin {
+  transform: translate3d(0, 0, 0);
 }
 
 /* ---------- Mechanical Odometer Reels & ROI Slider ---------- */

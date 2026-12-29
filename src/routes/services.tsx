@@ -13,6 +13,7 @@ import {
 
 import { LiquidFilterBar } from "@/components/site/LiquidFilterBar";
 import { Reveal } from "@/components/site/Reveal";
+import { spawnKineticShockwave, updateKineticOrigin } from "@/lib/use-motion";
 import { absoluteUrl, getWhatsAppHref } from "@/components/site/site-links";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -153,6 +154,9 @@ export function ServicesPage() {
                 to="/contact"
                 search={{}}
                 data-cursor="QUOTE"
+                onPointerEnter={updateKineticOrigin}
+                onPointerMove={updateKineticOrigin}
+                onPointerDown={spawnKineticShockwave}
                 className="btn-kinetic btn-sheen group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-display text-sm font-semibold tracking-[0.03em] text-primary-foreground shadow-[0_12px_28px_-10px_rgba(5,150,105,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-bright"
               >
                 <span className="kinetic-label">
@@ -173,7 +177,10 @@ export function ServicesPage() {
               <a
                 href="#courses"
                 onClick={() => setSelectedCategory("All")}
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground transition-colors hover:border-border-hover hover:bg-surface-elevated"
+                onPointerEnter={updateKineticOrigin}
+                onPointerMove={updateKineticOrigin}
+                onPointerDown={spawnKineticShockwave}
+                className="btn-kinetic btn-sheen inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-card px-5 font-display text-sm font-semibold text-foreground transition-colors hover:border-border-hover hover:bg-surface-elevated"
               >
                 Explore Courses
               </a>
@@ -260,13 +267,13 @@ export function ServicesPage() {
                       </span>
                       <Link
                         to={item.ctaTo}
-                        className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-primary px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary-foreground uppercase transition-colors hover:bg-emerald-bright sm:min-h-10"
+                        onPointerEnter={updateKineticOrigin}
+                        onPointerMove={updateKineticOrigin}
+                        onPointerDown={spawnKineticShockwave}
+                        className="btn-kinetic btn-sheen group inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-primary px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary-foreground uppercase transition-colors hover:bg-emerald-bright sm:min-h-10"
                       >
                         {item.ctaLabel}
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
+                        <ArrowRight className="btn-arrow-glide h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </Card>
@@ -298,10 +305,13 @@ export function ServicesPage() {
                       <Link
                         to={ext.ctaTo}
                         search={{ subject: ext.title }}
-                        className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 font-display text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
+                        onPointerEnter={updateKineticOrigin}
+                        onPointerMove={updateKineticOrigin}
+                        onPointerDown={spawnKineticShockwave}
+                        className="btn-kinetic btn-sheen group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 font-display text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:min-h-10"
                       >
                         {ext.ctaLabel}
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="btn-arrow-glide h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </article>
                   </Reveal>
@@ -355,7 +365,10 @@ export function ServicesPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedCourse(course)}
-                      className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-primary/35 bg-card px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary uppercase transition-colors hover:border-primary/65 hover:bg-primary/10"
+                      onPointerEnter={updateKineticOrigin}
+                      onPointerMove={updateKineticOrigin}
+                      onPointerDown={spawnKineticShockwave}
+                      className="btn-kinetic btn-sheen mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-primary/35 bg-card px-4 font-display text-xs font-semibold tracking-[0.06em] text-primary uppercase transition-colors hover:border-primary/65 hover:bg-primary/10"
                     >
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       View Details

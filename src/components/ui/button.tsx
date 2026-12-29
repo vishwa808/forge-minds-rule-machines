@@ -2,7 +2,7 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { getGpuMotionConfig, getGpuTier } from "@/lib/device-tier";
+import { spawnKineticShockwave, updateKineticOrigin } from "@/lib/use-motion";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
@@ -55,31 +55,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const updateOrigin = (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (typeof window === "undefined" || !getGpuMotionConfig(getGpuTier()).enableLiquidBloom) {
-        return;
-      }
-      const rect = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty("--bx", `${e.clientX - rect.left}px`);
-      e.currentTarget.style.setProperty("--by", `${e.clientY - rect.top}px`);
+      updateKineticOrigin(e);
     };
 
     const spawnShockwave = (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (
-        asChild ||
-        typeof window === "undefined" ||
-        !getGpuMotionConfig(getGpuTier()).enableLiquidBloom
-      ) {
-        return;
-      }
-      const el = e.currentTarget;
-      const rect = el.getBoundingClientRect();
-      const wave = document.createElement("span");
-      wave.className = "btn-shockwave";
-      wave.setAttribute("aria-hidden", "true");
-      wave.style.setProperty("--sx", `${e.clientX - rect.left}px`);
-      wave.style.setProperty("--sy", `${e.clientY - rect.top}px`);
-      wave.addEventListener("animationend", () => wave.remove(), { once: true });
-      el.appendChild(wave);
+      spawnKineticShockwave(e);
     };
 
     const Comp = asChild ? Slot : "button";

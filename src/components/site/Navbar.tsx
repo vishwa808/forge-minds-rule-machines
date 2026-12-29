@@ -4,6 +4,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 
 import { applyTheme, getEffectiveTheme, subscribeSystemTheme, type ThemeMode } from "@/lib/theme";
+import { spawnKineticShockwave, updateKineticOrigin } from "@/lib/use-motion";
 import { BrandLogo } from "./BrandLogo";
 import { BRAND, CONTACT, getWhatsAppHref, NAV_LINKS } from "./site-links";
 
@@ -237,7 +238,10 @@ export function Navbar() {
             <Link
               to="/contact"
               search={{}}
-              className="btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_6px_18px_-6px_rgba(5,150,105,0.45)] transition-all hover:bg-emerald-bright lg:inline-flex"
+              onPointerEnter={updateKineticOrigin}
+              onPointerMove={updateKineticOrigin}
+              onPointerDown={spawnKineticShockwave}
+              className="btn-kinetic btn-sheen hidden shrink-0 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_6px_18px_-6px_rgba(5,150,105,0.45)] transition-all hover:bg-emerald-bright lg:inline-flex"
             >
               Get a Quote
             </Link>
@@ -245,6 +249,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
+              onPointerEnter={updateKineticOrigin}
+              onPointerMove={updateKineticOrigin}
+              onPointerDown={spawnKineticShockwave}
               aria-label={
                 theme === "dark"
                   ? "Switch to light theme"
@@ -260,14 +267,14 @@ export function Navbar() {
                     ? "Switch to dark theme"
                     : "Toggle color theme"
               }
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card/80 text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-[0.96]"
+              className="btn-kinetic theme-toggle-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card/80 text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-[0.96]"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" aria-hidden="true" />
+                <Sun className="theme-toggle-icon h-4 w-4" aria-hidden="true" />
               ) : theme === "light" ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
+                <Moon className="theme-toggle-icon h-4 w-4" aria-hidden="true" />
               ) : (
-                <Sun className="h-4 w-4 opacity-0" aria-hidden="true" />
+                <Sun className="theme-toggle-icon h-4 w-4 opacity-0" aria-hidden="true" />
               )}
             </button>
 

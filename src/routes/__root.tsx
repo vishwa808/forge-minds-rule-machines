@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
@@ -184,7 +184,7 @@ function RootComponent() {
   const initialPathname = useRef(pathname);
   const [hasNavigated, setHasNavigated] = useState(false);
 
-  useEffect(() => initPerfTier(), []);
+  useLayoutEffect(() => initPerfTier(), []);
 
   useEffect(() => {
     if (pathname !== initialPathname.current) {
