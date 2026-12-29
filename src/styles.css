@@ -857,14 +857,23 @@
 
 /* Mobile (< 768px): vertical top-to-bottom scrim keeping lower robotic arm sharp */
 .hero-banner-scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(250, 251, 249, 0.92) 0%,
-    rgba(250, 251, 249, 0.72) 38%,
-    rgba(250, 251, 249, 0.18) 58%,
-    rgba(250, 251, 249, 0.04) 78%,
-    rgba(250, 251, 249, 0.32) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(250, 251, 249, 0.36) 0%,
+      rgba(250, 251, 249, 0.08) 16%,
+      transparent 35%,
+      transparent 84%,
+      rgba(250, 251, 249, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(250, 251, 249, 0.94) 0%,
+      rgba(250, 251, 249, 0.74) 38%,
+      rgba(250, 251, 249, 0.2) 58%,
+      rgba(250, 251, 249, 0.04) 78%,
+      rgba(250, 251, 249, 0.34) 100%
+    );
   transition: opacity 320ms var(--ease-out-expo);
 }
 

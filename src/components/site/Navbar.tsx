@@ -98,8 +98,8 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-border bg-background/92 shadow-[var(--shadow-header)]"
-            : "border-transparent bg-transparent"
+            ? "border-border bg-background/95 shadow-[var(--shadow-header)]"
+            : "border-transparent bg-background"
         }`}
       >
         <nav

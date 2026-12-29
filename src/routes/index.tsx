@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Intelligent software, industrial IoT, and applied R&D engineered for ambitious businesses and teams worldwide.",
+          "Intelligent software, IoT & embedded R&D, and applied engineering built for ambitious businesses and teams worldwide.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
