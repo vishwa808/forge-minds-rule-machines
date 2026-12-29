@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 import labImage from "@/assets/projects-lab.jpg";
 import embeddedImage from "@/assets/embedded-iot.jpg";
@@ -338,9 +338,9 @@ function HomePage() {
 
         {/* Bottom Fold Anchor Strip */}
         <div className="relative z-10 border-t border-border/80 bg-[#FAFBF9]/80 transition-colors duration-300 dark:bg-[#060B09]/80">
-          <div className="container-site flex items-center justify-between gap-6 py-3.5 sm:py-4">
-            <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-              <div>
+          <div className="container-site py-5">
+            <dl className="grid grid-cols-2 items-center gap-x-6 gap-y-5 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-border/60">
+              <div className="lg:px-6 lg:first:pl-0">
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
                   DELIVERY
                 </dt>
@@ -348,7 +348,7 @@ function HomePage() {
                   Remote Worldwide
                 </dd>
               </div>
-              <div>
+              <div className="lg:px-6">
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
                   APPROACH
                 </dt>
@@ -356,7 +356,7 @@ function HomePage() {
                   Milestone-Based
                 </dd>
               </div>
-              <div>
+              <div className="lg:px-6">
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
                   FOCUS
                 </dt>
@@ -364,29 +364,24 @@ function HomePage() {
                   Build · Automate · Teach
                 </dd>
               </div>
-              <div>
+              <div className="lg:px-6 lg:last:pr-0">
                 <dt className="font-display text-[10px] font-semibold tracking-[0.2em] text-[var(--accent-gold)] uppercase">
                   RESOURCES
                 </dt>
                 <dd className="mt-0.5">
                   <Link
                     to="/tools"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-emerald-bright sm:text-sm"
+                    className="group inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-primary transition-colors hover:text-emerald-bright focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-sm sm:whitespace-nowrap"
                   >
                     AI Advisor &amp; ROI Tools
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="btn-arrow-glide h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </dd>
               </div>
             </dl>
-
-            <div
-              aria-hidden="true"
-              className="hidden shrink-0 items-center gap-1.5 text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase xl:inline-flex"
-            >
-              Scroll
-              <ArrowDown className="h-3 w-3 text-primary" />
-            </div>
           </div>
         </div>
       </section>
